@@ -1,6 +1,6 @@
 # UMBRA · 宇宙观测站
 
-[从宇宙飞向地球](https://cogniflux.me/universe/?v=4.1.0#journey) · [开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [在线观测](SKY.md) · [离线影像](OBSERVATIONS.md) · [数据与许可](DATA.md)
+[从星系群出发](https://cogniflux.me/universe/?v=4.2.0#local) · [开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [在线观测](SKY.md) · [离线影像](OBSERVATIONS.md) · [数据与许可](DATA.md)
 
 ![ESO 从地球拍摄的银河全景，摄影 S. Brunier](assets/galaxy-cover.jpg)
 
@@ -8,12 +8,22 @@
 
 沿星表从类星体和星系群放大到一颗恒星。选择目标后继续放大，观测站会按取景坐标调取韦布、哈勃或巡天影像。左上角显示当前画面的仪器和波段，点“观测档案”可对照滤镜与 NASA / STScI 的 MAST 档案。按需访问的在线图层不受本地照片数量限制。
 
-## 一路飞到地球
+## 指向星点，自由飞行
 
-打开[连续飞行](https://cogniflux.me/universe/?v=4.1.0#journey)，用约 26 秒从可观测宇宙的巡天分布穿过本星系群和银河系，经过太阳附近的恒星，沿太阳系轨道接近地球。想自己掌握节奏，可以从[宇宙远景](https://cogniflux.me/universe/#universe)开始，滚动、双指缩放或拖动底部刻度。
+把鼠标移到星点或它的名称上，向上滚动飞近。反向滚动可以在途中掉头，也可以在抵达后退回原视角。放大过照片时，先缩回全图，再向外滚动。手机上对准目标张开双指，捏合返回。
 
-- 点击「飞向地球」从当前位置出发。按 `G` 暂停或继续，按 `Esc` 停在当前尺度。点击倍速可选 0.5×、1×、1.5×、2×。
-- 缩放或拖动可随时接管镜头。停下后，地址栏记住沿途所在的视野尺度。到达地球后，点击「飞回宇宙」沿原路返回。
+- 从[本星系群](https://cogniflux.me/universe/?v=4.2.0#local)进入仙女座星系，再放大标出的哈勃变星 V1。连续退两层，试试另一侧的银河系。
+- 在[太阳系](https://cogniflux.me/universe/?v=4.2.0#solar-system)选择土星或冥王星。对准「内太阳系」放大，水星、金星、地球和火星的轨道会分开。
+- 从[近邻恒星](https://cogniflux.me/universe/?v=4.2.0#nearby)或[深空巡天](https://cogniflux.me/universe/?v=4.2.0#universe)出发。无标签的星表光点也能选取，悬停时可查看匹配名称。
+- 在[银河全景](https://cogniflux.me/universe/)里选择一颗星。在线版放大到约 2.2 倍后，对准未匹配的位置再次滚动，就会按全天照片的估计方向打开巡天图。星表中没有对应目标时只标天区。
+- 在空白处滚动可围绕指针缩放。星点密集时，按住 `Shift` 滚动可只调视野，按住 `Shift` 拖动可平移星图。`Backspace` 或「返回」可退回上一层。开启系统「减少动态效果」会直接到达选中的目标。
+
+## 可选的地球导览
+
+打开[连续飞行](https://cogniflux.me/universe/?v=4.2.0#journey)，用约 26 秒从可观测宇宙的巡天分布穿过本星系群和银河系，经过太阳附近的恒星，沿太阳系轨道接近地球。想自己掌握节奏，可以从[宇宙远景](https://cogniflux.me/universe/#universe)开始，滚动、双指缩放或拖动底部刻度。
+
+- 点击「地球导览」从当前位置出发。按 `G` 暂停或继续，按 `Esc` 停在当前尺度。点击倍速可选 0.5×、1×、1.5×、2×。
+- 缩放或拖动可随时接管镜头。自由选择新目标后，地址栏改为该目标的链接。到达地球后，点击「飞回宇宙」沿原路返回。
 - 从其他天体出发，可点「宇宙飞行」先回到远景再开始全程。系统开启「减少动态效果」时，打开飞行链接会停在起点，按 `G` 主动出发。
 
 镜头沿星表和 JPL 星历构建的三维坐标移动。银河使用 [ESO / S. Brunier 在地球上拍摄的全天拼图](https://www.eso.org/public/images/eso0932a/)，地球使用 [DSCOVR 卫星 EPIC 相机的观测](https://science.nasa.gov/earth/earth-observatory/an-epic-new-view-of-earth-86257/)。视角与速度为导航设计。各幅观测的日期、观测点与分辨率各不相同。
@@ -56,7 +66,7 @@
 
 ## 离线使用
 
-在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v4.1.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。点击底部「宇宙」后按 `G`，即可离线飞完全程。黑洞专题可直接打开 `blackhole.html`。离线包内置图像与星表，不会发起在线观测查询。要获取新的天区影像，请打开[在线版](https://cogniflux.me/universe/)。
+在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v4.2.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。直接在图上选取天体，用滚轮或双指往返。点击底部「宇宙」后按 `G`，也可离线观看地球导览。黑洞专题可直接打开 `blackhole.html`。离线包内置图像与星表，不会发起在线观测查询。要获取新的天区影像，请打开[在线版](https://cogniflux.me/universe/)。
 
 ## 本地运行
 

@@ -224,6 +224,9 @@ export function candidates(o,choice,available,extent){
   if(choice==='hst')return hst;
   if(choice==='survey')return survey;
   if(layers[choice])return [choice];
+  // A wide direction picked from the all-sky mosaic needs continuous
+  // coverage. Do not replace the reference with a partial survey edge.
+  if(o.kind==='field'&&extent>1.05&&!o.gaia)return ['dss'];
   if(extent>1.05)return survey;
   if(extent>.15&&hub.length)return [...hub,...jw,...bands,...survey];
   return [...jw,...hub,...bands,...survey];

@@ -43,6 +43,17 @@ export function milkyPlate(pos){
   const z=.0305662482*a-.0172530864*b+.9993838279*c;
   return {x:.5-Math.atan2(y,x)/(2*Math.PI),y:1498.7/3000-Math.atan2(z,Math.hypot(x,y))/Math.PI};
 }
+// Reverse the rigid plate calibration, using the transpose of the same
+// rotation. This identifies a sky direction, never a distance or a star.
+export function directionOnMilkyPlate(u,v){
+  const az=(.5-u)*2*Math.PI,lat=(1498.7/3000-v)*Math.PI;
+  if(!Number.isFinite(az+lat)||Math.abs(lat)>Math.PI/2)return;
+  const x=Math.cos(lat)*Math.cos(az),y=Math.cos(lat)*Math.sin(az),z=Math.sin(lat);
+  const a=.9979781449*x-.0557254583*y+.0305662482*z;
+  const b=.0562699905*x+.9982665071*y-.0172530864*z;
+  const c=-.0295518257*x+.0189381656*y+.9993838279*z;
+  return equatorial([-a,-b,c]);
+}
 // Flat LCDM comoving radii, Planck 2018 H0 and Omega_m. The measured z
 // and sky position are preserved separately. Units in the output are ly.
 const zStep=.001, integral=new Float64Array(7502);

@@ -117,4 +117,5 @@ for(const file of ['index.html','blackhole.html']){
 await import('./observations.mjs');
 await import('./check-sky.mjs');
 await import('./check-flight.mjs');
+const {checkExplore}=await import('./check-explore.mjs');await checkExplore(atlas,base);
 console.log('OK · 232,585 catalog records, coordinates, aliases, camera paths, orbital samples, image registration and page dependencies');

@@ -27,14 +27,14 @@ export function recognizable(input){
   const name=(Object.hasOwn(aliases,input)?aliases[input]:input).trim().replace(/\s+/g,' ');
   return nameRE.test(name)&&/[a-zA-Z]/.test(name)?name:'';
 }
-function field(ra,dec,fov,label='',lookup=''){
+export function field(ra,dec,fov,label='',lookup=''){
   if(!Number.isFinite(ra)||ra<0||ra>=360||!Number.isFinite(dec)||Math.abs(dec)>90||!Number.isFinite(fov)||fov<.003||fov>12)return;
   const valid=recognizable(label);
-  const name=valid||Number(roundRA(ra))+'° '+Number(roundDec(dec))+'°';
+  const name=valid==='ESO sky'?'银河天区':valid||Number(roundRA(ra))+'° '+Number(roundDec(dec))+'°';
   const id=['sky',roundRA(ra),roundDec(dec),Number(fov.toFixed(6)),valid].join('~');
   // A direction has no measured distance. It is never plotted in 3-D.
   const gaia=/^Gaia DR3 (\d{5,20})$/.exec(valid)?.[1];
-  return {id,ra,dec,fov,kind:'field',type:gaia?'Gaia 星源':'天区',gaia,latin:gaia?'ICRS · J2016.0':'ICRS · J2000',name,pos:[0,0,0],size:1,lookup,
+  return {id,ra,dec,fov,kind:'field',type:gaia?'Gaia 星源':valid==='ESO sky'?'全天图估计方向':'天区',gaia,latin:gaia?'ICRS · J2016.0':'ICRS · J2000',name,pos:[0,0,0],size:1,lookup,
     aliases:lookup||'',key:valid||'ICRS'};
 }
 export function parseDirection(raw){

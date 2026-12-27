@@ -1,6 +1,6 @@
 // Every vertex corresponds to a catalog row or a single ephemeris vector.
 // Sizes and colours below are chart symbols for picking, not surface maps.
-import {MW,SUN,PLANETS,HOLES,starColor,clamp} from './atlas.js';
+import {MW,SUN,PLANETS,HOLES,view,starColor,clamp,blend,mag} from './atlas.js';
 
 export const planetColors=[[.79,.75,.7],[1,.85,.56],[.45,.76,1],[1,.46,.31],[1,.8,.65],[1,.89,.6],[.57,.94,1],[.4,.65,1],[1,.83,.71],[.89,.91,.95]];
 export function starField(atlas){
@@ -38,6 +38,11 @@ export function surveyPoints(set){
   }
   return data;
 }
+// At a distance the Sun and the planets occupy a single chart symbol.
+// Offer a closer chart before individual disks are far enough apart.
+export function solarFocus(f){
+  return f.scope>-.98?view('solar-system'):f.scope>-3.58?view('inner-system'):SUN;
+}
 export function focusMarks(f){
   const marks=[[SUN,[1,.79,.44],74]];
   if(f.L>-.9&&f.L<6.3)marks.push([HOLES[0],[1,.75,.44],49],[HOLES[2],[.54,.73,1],32]);
@@ -68,4 +73,18 @@ export function quickFields(buffer){
   }
   if(pos!==buffer.byteLength)throw Error('Unexpected first-pass version');
   return result;
+}
+
+// Share layer visibility with the CPU picker so hidden data never intercepts
+// a gesture. Keep off-centre galaxy fields available during a free dive.
+export function weights(f){
+  const L=f.scope,d=mag(f.pos),wide=!!(f.plane||f.free)&&d>3e5;
+  const disk=f.plate?.limb?f.plate.zoom:0;
+  const starfield=d<37000||d/f.span<5;
+  return {
+    qsos:blend(8.24,9.37,L),
+    islands:(wide?1:blend(5.02,5.75,L))*blend(10.22,8.47,L),
+    stars:starfield?blend(5.1,3.22,L)*(.034+.966*blend(4.06,2.6,L))*blend(-1.58,.96,L):0,
+    background:starfield?blend(3.77,1.86,L)*(.87-.47*blend(-.48,-3.32,L))*(1-.76*blend(.13,1.25,disk)):0
+  };
 }

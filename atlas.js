@@ -57,6 +57,8 @@ export const VIEWS=[
     story:'太阳和最近的恒星之间隔着几光年的空间。天文学家推测这里分布着遥远的冰质天体。由于没有直接观测到奥尔特云的整体形状，星图保留这片留白。'},
   {id:'kuiper-belt',name:'柯伊伯带',latin:'Kuiper Belt',type:'太阳系外缘',span:139*AU,pos:ORIGIN,
     story:'海王星轨道外侧有大量冰质小天体。这里可查看冥王星在这一区域的轨道。只显示收录的天体。'},
+  {id:'inner-system',name:'内太阳系',latin:'Inner Solar System',type:'行星系统',span:5.1*AU,pos:ORIGIN,aliases:'内行星 | 类地行星 | inner planets',
+    story:'拉近太阳周围的轨道，分别查看水星、金星、地球和火星。坐标采用与太阳系全景相同的 JPL Horizons 星历。'},
   {id:'solar-system',name:'太阳系',latin:'Solar System',type:'行星系统',span:85*AU,pos:ORIGIN,aliases:'行星 | 八大行星 | 月球轨道',
     story:'星图采用 NASA 喷气推进实验室的 Horizons 星历。位置固定于 2026 年 12 月 27 日 00:00 TDB，连线取自约一个公转周期的星历采样，冥王星的轨道相对黄道面明显倾斜。'}
 ].map(v=>({...v,kind:'view'}));

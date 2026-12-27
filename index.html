@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#03050a">
   <meta name="color-scheme" content="dark">
   <title>UMBRA · 宇宙观测站</title>
-  <meta name="description" content="从可观测宇宙连续飞向银河系、太阳系和地球。沿星表和 JPL 星历缩放，按坐标查看韦布、哈勃与 NASA/IPAC 观测影像。">
+  <meta name="description" content="指向星系、恒星或行星，滚动飞入，反向滚动返回原来的星空。沿星表和 JPL 星历缩放，按坐标查看韦布、哈勃与 NASA/IPAC 观测影像。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UMBRA · 宇宙观测站">
-  <meta property="og:description" content="从宇宙远景一路飞到地球，沿途探索银河、星系和太阳系天体的观测影像。">
+  <meta property="og:description" content="自由穿行于星系、恒星与行星之间。查看真实星表与望远镜影像。">
   <meta property="og:image" content="https://cogniflux.me/universe/assets/galaxy-cover.jpg">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="./assets/umbra.svg" type="image/svg+xml">
@@ -23,6 +23,10 @@
   </script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/galaxy-cover.jpg" as="image">
+  <link rel="modulepreload" href="./focus.js">
+  <link rel="modulepreload" href="./picking.js">
+  <link rel="modulepreload" href="./crossing.js">
+  <link rel="modulepreload" href="./exploration.js">
   <link rel="modulepreload" href="./passage.js">
   <link rel="modulepreload" href="./navigation.js">
   <link rel="modulepreload" href="./engine.js">
@@ -74,7 +78,7 @@
     </defs>
   </svg>
   <main id="observatory" aria-label="UMBRA 宇宙观测站">
-    <div id="viewport" tabindex="0" aria-label="三维星图。拖动旋转，滚轮或双指缩放，点击星标飞近天体。">
+    <div id="viewport" tabindex="0" aria-label="三维星图。指向天体，滚动放大飞入，缩小退回。拖动旋转，按住 Shift 拖动平移。">
       <img id="poster" alt="" src="./assets/galaxy-cover.jpg" fetchpriority="high" draggable="false">
       <canvas id="space" aria-hidden="true"></canvas>
       <canvas id="plates" aria-hidden="true" hidden></canvas>
@@ -82,6 +86,7 @@
       <div class="shade"></div>
       <div id="markers"></div>
       <div id="guideStar" aria-hidden="true" hidden><i></i><span></span></div>
+      <div id="aim" aria-hidden="true" hidden></div>
       <div id="cursor" hidden></div>
     </div>
     <header class="top chrome">
@@ -153,7 +158,7 @@
     </section>
     <section id="navigator" class="chrome" aria-label="宇宙尺度">
       <div id="instructions">
-        <span><svg><use href="#i-mouse"/></svg><b id="zoomHint">滚轮缩放</b></span>
+        <span><svg><use href="#i-mouse"/></svg><b id="zoomHint">指向星点，滚动飞入</b></span>
         <span><svg><use href="#i-rotate"/></svg><b id="dragHint">拖动平移</b></span>
         <span><svg><use href="#i-pointer"/></svg><b id="clickHint">双击放大</b></span>
       </div>
@@ -163,7 +168,7 @@
           <div id="journey" role="group" aria-label="连续飞行">
             <button id="pace" hidden title="切换飞行速度" aria-label="切换飞行速度">1×</button>
             <button id="cruise" title="沿当前视野飞向地球 · G">
-              <svg aria-hidden="true"><use href="#i-play"/></svg><span>飞向地球</span>
+              <svg aria-hidden="true"><use href="#i-play"/></svg><span>地球导览</span>
             </button>
           </div>
         </div>
@@ -235,8 +240,11 @@
       <button class="close" data-close aria-label="关闭指南"><svg><use href="#i-close"/></svg></button>
       <div class="kicker">OBSERVATION GUIDE</div>
       <h2 id="guideTitle">观测指南</h2>
-      <p>点击下方“飞向地球”，沿当前视野飞进太阳系。按 G 暂停或继续，点击倍速可放慢或加快。滚动或双指缩放可随时接管镜头。到达地球后可按原路返回宇宙。</p>
-      <p>滚动鼠标、双指捏合或拖动底部刻度缩放。拖动星图可转动视角，拖动照片可平移。点图上的标记查看天体，再点左下角名称打开档案。</p>
+      <p>把鼠标指向星点或名称，向上滚动飞入，向下滚动退回原视角。途中反向滚动即可掉头。进入影像后，还能对准里面有星表记录的目标继续飞近。手机上用双指对准目标张开或捏合。</p>
+      <p>试试在“星系群”里找到仙女座星系，再飞向哈勃变星 V1。也可以进入“太阳系”，飞向土星，退回来再选海王星。按退格键或点击返回按钮可逐层退回。</p>
+      <p>在空白处滚动可围绕指针缩放。在密集星场按住 Shift 再滚动，可以只调视野。拖动星图可转动视角，按住 Shift 拖动可平移。拖动照片可查看局部，点左下角名称打开档案。</p>
+      <p>在银河全景放大到约 2.2 倍后，对空白处再次放大，可按拼图上的大致方向查询在线巡天图。</p>
+      <p>按 G 开始、暂停或继续飞往地球的导览。点击倍速可放慢或加快。滚动或双指缩放可随时接管镜头。</p>
       <p>选择星系或恒星，继续放大会按坐标调取更细的影像。选择“自动”让网站匹配图层，或手动切换韦布、哈勃、巡天与原图。“观测档案”列出不同波段、公开资料和 MAST 单次观测。档案中的“复制链接”会保留在线图层、倍率和取景方向。</p>
       <p>在线影像中的“星源”会检索当前视野内较亮的 Gaia DR3 星源。点蓝圈或在圆圈上向前滚动可进入该方向。搜索也支持 Gaia DR3 星源编号。星源坐标的参考历元为 2016.0，与照片的观测日期可能相差多年。</p>
       <p>搜索支持赤经和赤纬的十进制度数，例如 202.4696, 47.1953。也可用 M42、TRAPPIST-1 等名称查询 MAST。没有距离的天区仅按方向显示。</p>

@@ -2,7 +2,7 @@ import {FlightPlates} from './flight-gl.js';
 import {MW,SUN,PLANETS,HOLES,AU,ORIGIN,sub,mag,scale,blend,clamp,view} from './atlas.js';
 import {EARTH} from './passage.js';
 import {pointVertex,pointFragment} from './space-gl.js';
-import {starField,islands,surveyPoints,focusMarks,quickFields} from './fields.js';
+import {starField,islands,surveyPoints,focusMarks,quickFields,weights,solarFocus} from './fields.js';
 
 export function picksFor(f,a) {
   const L=f.scope,marks=[];
@@ -12,6 +12,7 @@ export function picksFor(f,a) {
     return marks;
   }
   if(L>5.19) {
+    if(L>7.57&&L<9.26)marks.push(view('local'));
     if(L<6.45)marks.push(MW,a.get('lmc'),a.get('smc'));
     else if(L<7.5)marks.push(MW,a.get('m31'),a.get('m33'),a.get('m81'));
     else marks.push(a.get('m87-galaxy'),MW,a.get('m51'),a.get('m101'),a.get('m104'),a.get('m81'));
@@ -20,11 +21,11 @@ export function picksFor(f,a) {
   if(f.host===MW) {
     if(L>3.1&&L<5.9)marks.push(HOLES[0],view('solar-system'),HOLES[2]);
     if(L<4.1&&L>-.81){
-      marks.push(SUN,HOLES[2]);
+      marks.push(solarFocus(f),HOLES[2]);
       for(const id of ['sirius','proximacentauri','vega','altair','barnardsstar','betelgeuse','polaris','rigel','arcturus','capella','antares','deneb','procyon','pollux','ross128','wolf359'])marks.push(a.get(id));
       marks.push(...a.stars);
     }
-    if(L<-.5&&L>-7.2)marks.push(SUN,PLANETS[5],PLANETS[8],PLANETS[2],PLANETS[4],PLANETS[7],PLANETS[6],PLANETS[3],PLANETS[1],PLANETS[0],PLANETS[9]);
+    if(L<-.5&&L>-7.2)marks.push(solarFocus(f),PLANETS[5],PLANETS[8],PLANETS[2],PLANETS[4],PLANETS[7],PLANETS[6],PLANETS[3],PLANETS[1],PLANETS[0],PLANETS[9]);
   } else if(f.host.m===87)marks.push(HOLES[1]);
   if(f.target.kind!=='view'&&f.target.kind!=='field'&&f.target!==MW&&!f.target.sourceId)marks.unshift(f.target);
   return [...new Set(marks)].filter(Boolean);
@@ -33,7 +34,7 @@ export function picksFor(f,a) {
 // Only submit measured positions. Brightness and size are display encodings.
 export class Engine{
   constructor(canvas,atlas,light=false,invalidate=()=>{}){
-    this.canvas=canvas;this.atlas=atlas;this.batches={};
+    this.canvas=canvas;this.atlas=atlas;this.batches={};this.previewData={};
     const gl=this.gl=light?null:canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
     if(!gl){this.ctx=canvas.getContext('2d',{alpha:false});this.light=true;return}
     const program=this.program=gl.createProgram();
@@ -56,7 +57,7 @@ export class Engine{
   preview(buffer){
     if(!buffer)return;
     for(const [key,points] of Object.entries(quickFields(buffer))){
-      if(!this.batches[key])this.upload('quick-'+key,points);
+      if(!this.batches[key]){this.previewData[key]=points;this.upload('quick-'+key,points)}
     }
     this.hasPreview=true;
   }
@@ -100,7 +101,7 @@ export class Engine{
         this.refining=true;alpha*=t;
       }else{
         if(this.gl){this.gl.deleteBuffer(old.vbo);this.gl.deleteVertexArray(old.vao)}
-        delete this.batches['quick-'+key];
+        delete this.batches['quick-'+key];delete this.previewData[key];
       }
     }
     if(b){
@@ -159,25 +160,13 @@ export class Engine{
     if(f.texture&&f.plate.sky&&f.plate.alpha===1&&!f.plate.reveal){
       this.photos.draw(f);return;
     }
-    const narrow=f.narrow?.72:1,local=mag(f.pos);
-    const distant=blend(8.24,9.37,L);
-    if(L>7.8)this.layer(f,'qsos',distant*1.03,5.5,narrow*1.14);
-    if(L>5.05&&L<10.22){
-      const opacity=blend(5.02,5.75,L)*blend(10.22,8.47,L);
-      this.layer(f,'twomrs',opacity*.95,5,narrow);
-      this.layer(f,'islands',opacity,5.6,narrow);
-    }
-    if(L<5.56&&(local<37000||local/f.span<5)){
-      const disk=f.plate?.limb?f.plate.zoom:0;
-      const bg=blend(3.77,1.86,L)*(.87-.47*blend(-.48,-3.32,L))*(1-.76*blend(.13,1.25,disk));
-      // Avoid bleaching a dense unresolved stellar neighbourhood to white.
-      // The fades are continuous in both directions and independent of FPS.
-      const density=.034+.966*blend(4.06,2.6,L);
-      const opacity=blend(5.1,3.22,L)*density*blend(-1.58,.96,L);
-      const boost=.91+.38*blend(2.44,.28,L);
-      this.layer(f,'stars',opacity,7,boost);
-      this.layer(f,'stars',bg,7,boost,true);
-    }
+    const narrow=f.narrow?.72:1,v=weights(f);
+    this.layer(f,'qsos',v.qsos*1.03,5.5,narrow*1.14);
+    this.layer(f,'twomrs',v.islands*.95,5,narrow);
+    this.layer(f,'islands',v.islands,5.6,narrow);
+    const boost=.91+.38*blend(2.44,.28,L);
+    this.layer(f,'stars',v.stars,7,boost);
+    this.layer(f,'stars',v.background,7,boost,true);
     const marks=[];
     for(const [o,c,size] of focusMarks(f)){
       const offset=scale(sub(o.pos,f.pos),1/f.span);
@@ -200,6 +189,7 @@ export class Engine{
       this.upload('marks',new Float32Array(marks));
       this.layer(f,'marks',1,6,f.narrow?.79:1,false,true);
     }
+    if(f.departure)this.photos.draw(f,f.departure);
     if(f.texture)this.photos.draw(f);
   }
 }

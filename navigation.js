@@ -1,3 +1,4 @@
+import {EYE,advance,applyPose,cameraPose,planeStep,region,resizeLink} from './focus.js';
 import {onEarthPath,inSystem,destination,routePosition,routeAngles,passage,settle,smooth} from './passage.js';
 import {isSky,connected} from './archive.js';
 import {clamp,blend,mix,mag,sub,add,dot,cross,scale,ORIGIN,CENTER,AU,MW,SUN,view,HOLES,PLANETS} from './atlas.js';
@@ -8,9 +9,10 @@ const DEFAULT=[-.56,.506,.237];
 const ease=t=>blend(0,1,t);
 const nearAngle=(start,end)=>start+Math.atan2(Math.sin(end-start),Math.cos(end-start));
 const lerp3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
-export const EYE=2.9;
+export {EYE};
 
 export function positionFor(target,L) {
+  if(target.id==='inner-system'&&L<0)return scale(routePosition(target,L),blend(-4.12,-5.4,L));
   return inSystem(target)?routePosition(target,L):target.pos;
 }
 export function hostFor(obj,atlas) {
@@ -24,6 +26,7 @@ export function innerFor(target,atlas) {
 }
 export function displayFor(target,L,atlas) {
   const host=hostFor(target,atlas),near=mag(host.pos);
+  if(target.id==='inner-system'&&L<-3.58&&L>-4.48)return target;
   if(target.kind==='field'&&L<.6)return target;
   if(target.catalog&&L<log(target.size)+1.47)return target;
   if(target.sourceId&&L<log(target.size)+.83)return target;
@@ -123,6 +126,16 @@ export class Camera {
     const band=this.fit(MW),oldA=this.attitude(oldSpan);
     this.w=w;this.h=h;
     const next=this.fit(this.target);
+    for(const step of this.history)if(step.link)resizeLink(this,step.link);
+    if(f?.link){
+      this.goal=f.sign>0?f.link.to.L:f.link.from.L;
+      return;
+    }
+    if(this.plane){
+      const d=this.fit(MW)-band;
+      this.logSpan+=d;this.goal+=d;
+      return;
+    }
     if(this.route&&(!f||f.path)){
       // Keep the same field on rotation, including mid-flight and paused
       // views. The Earth and the wide survey each have their own framing.
@@ -148,7 +161,7 @@ export class Camera {
   }
   remember(){
     if(this.history.length>22)this.history.shift();
-    this.history.push({o:this.target,L:this.goal,a:this.angles.slice(),yaw:this.yaw,pitch:this.pitch});
+    this.history.push(cameraPose(this));
   }
   continuePassage(original){
     const start=this.logSpan,from=this.pos.slice(),fromA=this.angles.slice();
@@ -167,7 +180,7 @@ export class Camera {
     const {snap=false,save=true,yaw=0,pitch=0,auto=false,rate=1}=options;
     const was=this.target;
     if(save&&(was!==o||Math.abs(this.goal-this.fit(o))>.02))this.remember();
-    this.target=o;
+    this.target=o;this.skyChart=false;this.plane=null;this.landed=null;
     this.goal=clamp(options.L??this.fit(o),this.min,this.max);
     const to=this.place(o,this.goal);
     const a=options.a||(this.route?this.attitude(this.goal):orientation(o));
@@ -193,7 +206,9 @@ export class Camera {
   }
   back(snap){
     const entry=this.history.pop();
-    if(entry)this.go(entry.o,{...entry,save:false,snap});else this.go(MW,{snap,save:false});
+    if(entry?.plane){
+      this.flight=null;applyPose(this,entry);
+    }else if(entry)this.go(entry.o,{...entry,save:false,snap});else this.go(MW,{snap,save:false});
   }
   interrupt() {
     if(this.flight){
@@ -202,6 +217,7 @@ export class Camera {
       this.goal=this.logSpan;
       this.flight=null;this.velocity=0;
       [this.az,this.el,this.roll]=this.angles;
+      if(f.link){this.plane=[0,0,0];this.offset=null;return}
       const diff=sub(this.pos,this.place(this.target,this.logSpan));
       this.offset=mag(diff)>1e-6*10**this.logSpan?diff:null;
     }
@@ -210,8 +226,10 @@ export class Camera {
     this.interrupt();this.input=input;
     this.goal=clamp(L,this.min,this.max);
     if(immediate){
-      if(this.route)this.advanceAngles(this.logSpan,this.goal);
+      const prev=this.logSpan;
+      if(!this.plane&&this.route)this.advanceAngles(this.logSpan,this.goal);
       this.logSpan=this.goal;this.velocity=0;
+      if(this.plane)planeStep(this,prev);
     }
   }
   advanceAngles(from,to){
@@ -234,7 +252,10 @@ export class Camera {
   update(dt,now,orbit=false,reduced=false) {
     const f=this.flight;
     const before=this.logSpan;
-    if(f?.path){
+    this.landed=null;
+    if(f?.link){
+      advance(this,f,dt);
+    }else if(f?.path){
       if(!f.paused)f.time+=dt;
       const t=clamp(f.time/f.duration),k=smooth(t);
       this.logSpan=f.path.at(t);f.part=t;
@@ -271,8 +292,11 @@ export class Camera {
       [this.logSpan,this.velocity]=reduced?[this.goal,0]:
         settle(before,this.velocity,this.goal,dt,scrubbing?31:pinching?42:22,speed);
       if(Math.abs(this.logSpan-this.goal)<.000055){this.logSpan=this.goal;this.velocity=0}
-      if(this.route)this.advanceAngles(before,this.logSpan);
-      this.pos=this.place(this.target,this.logSpan);
+      if(this.plane)planeStep(this,before);
+      else{
+        if(this.route)this.advanceAngles(before,this.logSpan);
+        this.pos=this.place(this.target,this.logSpan);
+      }
       if(this.offset){
         this.offset=scale(this.offset,1-k);
         if(mag(this.offset)<Math.pow(10,this.logSpan-5))this.offset=null;
@@ -281,9 +305,13 @@ export class Camera {
       this.angles=lerp3(this.angles,[this.az,this.el,this.roll],k);
     }
     const F=makeFrame(this.pos,Math.pow(10,this.logSpan),this.angles,this.w,this.h,now);
-    const active=f?.path?f.useSource&&this.scope(this.logSpan)<-2.63?f.source:this.target:
+    const active=f?.link?this.target:f?.path?f.useSource&&this.scope(this.logSpan)<-2.63?f.source:this.target:
       f&&f.part<.5?f.source:this.target;
-    F.route=inSystem(active)&&(!f||!!f.path);
+    F.free=this.flight?.link?f:null;
+    if(this.skyChart&&this.logSpan>this.fit(MW)+.7)this.skyChart=false;
+    F.skyChart=!!this.skyChart;
+    F.plane=!!this.plane;
+    F.route=!F.plane&&inSystem(active)&&(!this.flight||!!f.path);
     F.travelling=!!(f?.path&&this.flight);
     F.sailing=!!(F.travelling&&f.auto);
     F.changing=!!(this.flight&&!f.paused)||Math.abs(this.logSpan-this.goal)>.00006&&!f;
@@ -291,11 +319,11 @@ export class Camera {
     F.target=this.target;F.active=active;F.host=hostFor(active,this.atlas);
     F.inner=innerFor(active,this.atlas);
     F.scope=this.scope(F.L);
-    F.current=this.flight&&!f.path?this.target:displayFor(active,F.scope,this.atlas);
+    F.current=F.plane?region(F):this.flight&&!f.path?this.target:displayFor(active,F.scope,this.atlas);
     F.yaw=this.yaw;F.pitch=this.pitch;
     F.flying=!!this.flight;
     F.fit=o=>this.fit(o);
-    F.mapObject=displayFor(active,F.scope,this.atlas);
+    F.mapObject=F.plane?F.current:displayFor(active,F.scope,this.atlas);
     F.phase=f?f.part:1;
     return F;
   }

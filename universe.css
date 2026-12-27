@@ -706,3 +706,26 @@ html[data-far] #viewport:before{
 @media(max-width:370px){
   #observatory[data-journey] #readout h1{font-size:23px;letter-spacing:.055em}
 }
+
+/* A registered departure image and the incoming plate share the chart's
+   frame. No chrome or labels are flattened into the moving exposure. */
+.outgoing,#plates{transform-origin:0 0}
+.outgoing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:opacity,transform}
+#aim{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+#aim:after,#aim:before{content:"";position:absolute;border-radius:50%}
+#aim:before{left:-12px;top:-12px;width:22px;height:22px;border:1px solid #bceaffeb;box-shadow:0 0 12px #7dd5ff4d,inset 0 0 6px #0005}
+#aim:after{left:-17px;top:-17px;width:30px;height:30px;border:2px solid transparent;border-top-color:#c3eaff;border-bottom-color:#c3eaff;transform:rotate(-38deg)}
+#cursor{white-space:nowrap;max-width:min(90vw,370px);text-overflow:ellipsis;overflow:hidden;font-variant-numeric:tabular-nums;line-height:1.52;background:#06111de8;color:#ddf3ff;border-color:#afd8ff57;box-shadow:0 2px 12px #0003}
+#observatory[data-exploring] #journey #cruise{background:#8dd5ff16;border-color:#93d3f766;color:#c3eaff;white-space:nowrap}
+#observatory[data-exploring] #journey #cruise:hover{background:#8dd5ff30}
+#observatory[data-exploring] #cruise svg{color:inherit}
+#observatory:is([data-exploring=in],[data-exploring=out]) :is(#instructions,#shortcuts,#tools,#skyJump){opacity:0;visibility:hidden;pointer-events:none}
+#observatory[data-exploring] #guideStar span{max-width:min(42vw,300px);overflow:hidden;text-overflow:ellipsis}
+@media(max-width:680px){
+  #observatory[data-exploring] #measure #spanNow{display:none}
+  #observatory[data-exploring] #cruise span{max-width:100px;text-overflow:ellipsis;overflow:hidden}
+}
+#observatory[data-flying] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background-color:rgba(9,15,25,.88)}
+#observatory[data-photo]:not([data-photo=""]) #instructions{color:#f0f4fc;text-shadow:0 1px 3px #000,0 0 6px #000,0 0 16px #04070e}
+#observatory[data-photo]:not([data-photo=""]) #instructions svg{filter:drop-shadow(0 1px 3px #000)}
+#observatory[data-photo="hubble-v1"] .pin.info .dot:before{border-color:#ffe1a7;box-shadow:0 0 4px #000,0 0 0 2px #080c12a6}
