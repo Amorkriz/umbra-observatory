@@ -1,57 +1,65 @@
 # UMBRA · 宇宙观测站
 
-[打开观测站](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [数据与授权](DATA.md) · [MIT 代码许可](LICENSE)
+[开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [影像索引](OBSERVATIONS.md) · [数据与许可](DATA.md)
 
-![银河系模拟视图](assets/galaxy-cover.jpg)
+![ESO 从地球拍摄的银河全景，摄影 S. Brunier](assets/galaxy-cover.jpg)
 
-从银河系出发，滚动鼠标或用双指连续缩放，沿途观察星系群、近邻恒星、太阳系和黑洞。WebGL 2 在浏览器里绘制三维星图。站点使用本地素材和星表，无需账号、服务端程序或外部 API 密钥。缺少 WebGL 2 时启用轻量 Canvas 星图。
+[ESO / S. Brunier · GigaGalaxy Zoom 全天照片](https://www.eso.org/public/images/eso0932a/) · [使用条款](https://www.eso.org/public/copyright/)
 
-## 试试这几条路线
+用鼠标滚轮或双指，从数万颗类星体的红移分布一路放大到太阳系。点开天体，查看探测器、地面天文台和空间望远镜的观测影像。每幅图都能回到原始发布页，核对拍摄设备、波段、色彩处理和署名。
 
-- 从 [可观测宇宙](https://cogniflux.me/universe/#universe) 拉近到 [本星系群](https://cogniflux.me/universe/#local)，点选 [仙女座星系](https://cogniflux.me/universe/#m31)。
-- 从 [近邻恒星](https://cogniflux.me/universe/#nearby) 找到 [天狼星](https://cogniflux.me/universe/#sirius)，或者搜索 `HIP 32349`。
-- 从 [太阳系](https://cogniflux.me/universe/#solar-system) 进入 [地球](https://cogniflux.me/universe/#earth)、[土星](https://cogniflux.me/universe/#saturn) 或 [太阳](https://cogniflux.me/universe/#sun)。
-- 前往 [M87 星系](https://cogniflux.me/universe/#m87-galaxy)，继续放大到它的中心黑洞 [M87*](https://cogniflux.me/universe/#m87)。打开“黑洞结构观测”查看阴影、光子环和吸积盘。
+## 从这几处开始
 
-拖动星图改变方向。点标注、星点或搜索结果飞近目标。拖动底部刻度调整视野，点击刻度下方的文字跳到对应尺度。点当前天体名称可看档案、复制该天体的链接。网址记录所选天体，不记录临时镜头角度。
+| 位置 | 可以观察什么 |
+|---|---|
+| [土星](https://cogniflux.me/universe/#saturn) | 卡西尼号拍摄的完整星环与行星投影。点选卡西尼环缝，查看环内的[细分环带](https://cogniflux.me/universe/#saturn-division)。 |
+| [冥王星](https://cogniflux.me/universe/#pluto) | 找到浅色心形的汤博区，对照自然色、增强色和[冰原边缘的近照](https://cogniflux.me/universe/#pluto-ice)。 |
+| [仙女座星系](https://cogniflux.me/universe/#m31) | 在真实星场里识别 Gaia 造父变星，进入哈勃拍摄的 [V1 星场](https://cogniflux.me/universe/#hubble-v1)。 |
+| [近邻恒星](https://cogniflux.me/universe/#nearby) | 比较太阳和近邻恒星在三维星图中的位置，搜索 `HIP 32349` 观察天狼星双星系统。 |
+| [太阳系](https://cogniflux.me/universe/#solar-system) | 查看 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。点击行星或月球切换到仪器影像。 |
+| [黑洞观测站](https://cogniflux.me/universe/blackhole.html#sgr) | 对照人马座 A*、M87* 的 EHT 毫米波重建图和偏振图，查看钱德拉观测到的天鹅座 X-1。 |
+| [深空巡天](https://cogniflux.me/universe/#universe) | 点击 SDSS DR16Q 目录中的类星体，查看光谱红移、估算的共动距离和对应天区。 |
 
-| 快捷键 | 操作 | 快捷键 | 操作 |
-| --- | --- | --- | --- |
-| `/` | 搜索中文名、英文名或编号 | `?` | 观测指南 |
-| `+` / `-` | 放大、拉远 | 方向键 | 旋转 |
-| `H` | 银河系 | `R` | 视角复位 |
-| 空格 | 暂停或播放 | `O` | 自动环绕 |
-| `L` | 开关标注 | `I` | 打开天体档案 |
-| `M` | 环境音，默认关闭 | `S` | 保存 PNG |
-| `F` | 沉浸全屏 | Backspace | 返回前一目标 |
-| `1` / `2` / `3` | 三个黑洞 | Esc | 关闭弹层或退出全屏 |
+## 操作
+
+- 滚轮、双指捏合或拖动底部的刻度缩放。拖动星图可旋转，拖动照片可平移，双击放大。星图显示焦点平面的视野，影像显示相对初始画幅的放大倍率。
+- 点击标注或光点前往目标。点击左下角天体名查看档案和来源。照片上方可切换同一目标的不同观测。
+- 按 `/` 搜索中文名、地貌、HIP、HD、HYG、M、NGC、IC、Gaia DR3、2MASX 或 SDSS 编号。试试“爱心”“大红斑”“仙女座造父”。
+- 按 `R` 复位、`L` 开关标注、`I` 查看档案、`S` 保存带署名的图片、`F` 切换沉浸模式。空格键播放或暂停精选影像，`M` 切换环境音。
+
+## 资料覆盖
+
+内置 77 张有来源的观测影像和 232,585 条目录记录。HYG 4.1 提供 109,399 条恒星记录，Gaia DR3 提供 15,021 条造父变星记录。OpenNGC 与 LVDB 提供 10,060 条星系记录，另含 35,573 条 2MRS 红移记录和 62,532 条 SDSS DR16Q 类星体记录。跨目录可能存在重复，目录本身也有覆盖范围和亮度限制。
+
+第 3 版移除了程序生成的星系外观、星球表面、随机星野和宇宙网。银河采用地球视角的全景照片。星图光点大小、颜色是可视化编码，部分距离由红移估算。图片来自不同时间和波段，部分为增强色、伪彩色或射电干涉重建，均在界面中说明。
+
+没有独立照片的天体可按坐标查询 2MASS 或 SDSS 的真实天区。未分辨的天体可能只有一个光点，也可能太暗而无法辨认。网络请求失败或离线时，会显示已收录的星场或只标出全天图方向。观测站不显示实时天象。
+
+## 离线使用
+
+在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v3.0.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。黑洞专题可直接打开 `blackhole.html`。离线版的内置图和星表不需要网络，查阅外部资料和动态巡天视场需要联网。
 
 ## 本地运行
 
-使用 Python 3 静态服务器即可，无需构建或安装前端依赖。
+仓库内的静态页面可直接部署到子目录，无需服务端程序或密钥。用 WebGL 2 绘制三维星图，缺少 WebGL 2 时自动使用 Canvas。
 
 ```sh
-git clone https://github.com/Amorkriz/umbra-observatory.git
-cd umbra-observatory
-python3 -m http.server 8080 --bind 127.0.0.1
+python3 -m http.server 8000
 ```
 
-打开 [本地观测站](http://127.0.0.1:8080/)。ES 模块和星表需要通过 HTTP(S) 读取。可使用 Node.js 20 或更高版本运行 `node tools/check.mjs`，检查星表、别名、页面引用和不同画幅下的相机路线。
+访问 [本地页面](http://localhost:8000/)。线上源码包含 ES 模块，直接双击仓库里的 HTML 会受浏览器的本地文件权限限制。需要直接双击时请使用离线版。
 
-## 部署
+使用 Node.js 20 或更新版本可以离线验证目录、图像校验值、观测标定和导航路径。
 
-将 `index.html`、`blackhole.html`、同级的 `.js` / `.css` 和整个 `assets/` 放到静态目录。支持根目录或子路径。请让服务器按正确的 MIME 类型返回 JavaScript 模块，保留文件名大小写。部署到其他域名时把两份 HTML 中的 `og:image` 换成新地址。GitHub Pages 可直接发布 main 分支的根目录。
+```sh
+node tools/check.mjs
+```
 
-## 实现
+制作可双击打开的离线文件夹需要 esbuild。运行下列命令后即可压缩整个 `build/UMBRA` 目录。
 
-- `atlas.js` 对接星表，提供中文别名、搜索、尺度单位和天体信息。`navigation.js` 使用对数缩放和相对坐标，在需要跨越大距离时先拉远镜头。
-- `engine.js`、`space-gl.js` 和 `fields.js` 绘制星系体积、独立的三维星点、恒星表面、行星、轨道邻域和模拟宇宙网。`interface.js` 负责投影标注、选择和档案。
-- `renderer.js`、`shaders.js` 和 `geodesics.js` 用四阶龙格–库塔法预计算史瓦西黑洞附近的光路，再由 GPU 采样盘面和背景。`blackhole.html` 保留单独的结构观测界面。
-- `tools/build_catalog.py` 使用固定的上游版本与校验值重新生成星表。已包含生成结果。`tools/plasma.mjs` 可选用 Node.js 和 sharp 再生成气体纹理。
+```sh
+npm install
+npm run offline
+```
 
-<a id="data"></a>
-## 数据边界与许可证
-
-内置 109,399 条 HYG 恒星记录和 10,057 条星系记录。太阳和银河系另列。近邻恒星和星系尽可能使用星表坐标，部分星系距离由红移粗估。星系形态、星系内部未编目的恒星、天体表面和宇宙网为艺术模拟。这里没有实时望远镜影像，也不能用于精密测量。
-
-原创代码使用 [MIT](LICENSE) 许可。星表、字体及其他素材的授权与引用见 [DATA.md](DATA.md)。
+星表下载、筛选和坐标变换见 [DATA.md](DATA.md)。[OBSERVATIONS.md](OBSERVATIONS.md) 列出全部图片来源。原创代码采用 [MIT 许可](LICENSE)。观测资料、星表、字体与其他素材保留各自的署名和许可。

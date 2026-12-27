@@ -20,37 +20,34 @@ export function positionFor(target,logSpan,atlas) {
   return p;
 }
 export function hostFor(obj,atlas) {
-  if(obj.kind==='galaxy')return obj;
+  if(obj.kind==='galaxy'||obj.kind==='quasar')return obj;
   if(obj===HOLES[1])return atlas.get('m87-galaxy')||MW;
   if(obj.host)return obj.host;
   return MW;
 }
 export function innerFor(target,atlas) {
-  if(['planet','star','hole'].includes(target.kind))return target;
-  if(target!==MW&&target.kind==='galaxy')return target.m===87?HOLES[1]:simStar(target,0);
-  return SUN;
-}
-export function simStar(g,num,p=g.pos,ci=.92) {
-  return {name:num?'模拟恒星 '+num:'核心恒星示意', kind:'star', latin:'Stellar simulation',type:'示意恒星',
-    id:'sim~'+g.id+'~'+num,ci,pos:p,host:g,simulated:true,size:SUN.size*(1.45-clamp(ci)*.61),
-    story:'这颗星用来展示星系内部从星团到单颗恒星的尺度变化。位置、大小和光色由模型生成，没有对应的恒星观测编号。'};
+  return target===MW||target.kind==='view'?SUN:target;
 }
 export function displayFor(target,L,atlas) {
-  const host=hostFor(target,atlas);
-  const isHome=host===MW;
-  if(L>9.32)return view('universe');
-  if(L>7.38&&(isHome||mag(host.pos)<1e7))return view('supercluster');
-  if(L>6.04 && (isHome||mag(host.pos)<4e6))return view('local');
-  if(L>5.38 && isHome)return view('satellites');
-  if(!isHome && L>log(host.size)-2.28)return host;
-  if(L>3.47)return host;
+  const host=hostFor(target,atlas),near=mag(host.pos);
+  if(target.catalog&&L<log(target.size)+1.47)return target;
+  if(target.sourceId&&L<log(target.size)+.83)return target;
+  if(target.kind==='galaxy'&&target!==MW&&L<log(target.size)+.7)return target;
+  if(target.kind==='star'&&target!==SUN&&!target.sourceId&&L<Math.min(3.52,log(target.size)+1.35))return target;
+  if(target.kind==='hole'&&L<log(target.size)+2.22)return target;
+  if(L>9.27)return view('universe');
+  if(L>7.55&&(host===MW||near<1e7))return view('supercluster');
+  if(L>6.03&&(host===MW||near<4e6))return view('local');
+  if(L>5.44&&host===MW)return view('satellites');
+  if(host!==MW)return host;
+  if(L>3.69)return MW;
   const obj=innerFor(target,atlas);
-  if(obj.kind==='hole'||obj.simulated)return obj;
+  if(obj.kind==='hole'||obj.sourceId)return obj;
   if(obj.kind==='star'&&obj!==SUN)return obj;
   if(L>.74)return view('nearby');
   if(L>-1.58)return view('oort-cloud');
-  if(L>-2.86)return view('kuiper-belt');
-  if(L>-4.51 && obj===SUN || obj.kind==='planet'&&L>log(obj.au*AU)+.35)return view('solar-system');
+  if(L>-2.78)return view('kuiper-belt');
+  if((L>-4.53&&obj===SUN)||(obj.kind==='planet'&&L>log(obj.range*AU)+.35))return view('solar-system');
   return obj;
 }
 export function orientation(target) {
@@ -60,16 +57,7 @@ export function orientation(target) {
   if(target.id==='supercluster')return [-.57,.2,.08];
   if(target.id==='nearby')return [-.29,.56,.09];
   if(target.id==='kuiper-belt')return [-.45,.47,.22];
-  if(target.id==='solar-system')return [-.31,.59,.17];
-  if(target.kind==='galaxy'&&target!==MW){
-    if(target.m===31)return [1.37,.31,-.39];
-    if(target.m===51)return [.41,1.27,.04];
-    if(target.m===104)return [.52,.117,.1];
-    if(target.style===1)return [.38,.44,.26];
-    return [target.seed*1.426%6.28,.38+(target.seed%7)/9,-.33+(target.seed%9)/14];
-  }
-  if(target.kind==='planet')return [0,.18,.12];
-  if(target.kind==='star')return [0,.12,.13];
+  if(target.id==='solar-system'||target.kind==='planet'||target===SUN)return [-.155,.83,.12];
   return DEFAULT;
 }
 export function makeFrame(pos,span,angles,w,h,time=0){
@@ -103,19 +91,21 @@ export class Camera {
     this.history=[];
   }
   get ratio(){return this.w/this.h}
-  get max(){return log(1.2e11*Math.max(1,.997/this.ratio))}
-  get min(){return this.fit(innerFor(this.target,this.atlas))-.33}
+  get max(){return this.holesOnly?this.fit(this.target)+.15:this.fit(view('universe'))}
+  get min(){
+    const obj=innerFor(this.target,this.atlas);
+    const range=obj.kind==='galaxy'?1.12:obj.kind==='planet'?.91:obj.kind==='hole'?.72:obj.sourceId?.95:.84;
+    return this.fit(obj)-range;
+  }
   fit(o) {
     const aspect=this.ratio;
     if(o.kind==='view'){
-      let factor=o.id==='solar-system'?1.22:o.id==='universe'?.974:1.1;
+      let factor=o.id==='solar-system'?1.13:o.id==='universe'?.93:1.1;
       return log(o.span*Math.max(1,factor/aspect));
     }
-    if(o.kind==='galaxy'){
-      const scale=o.style===1?1.01:orientation(o)[1]>.74?1.21:.845;
-      return log(o.size*scale*Math.max(1,(o.style===1?.9:1.12)/aspect));
-    }
-    if(o.kind==='hole')return log(o.size*2.43*Math.max(1,.93/aspect));
+    if(o===MW)return log(84500*Math.max(1,1.12/aspect));
+    if(o.kind==='galaxy'||o.kind==='quasar')return log(o.size*1.25*Math.max(1,1.15/aspect));
+    if(o.kind==='hole')return log(o.size*2.35*Math.max(1,.93/aspect));
     return log(o.size*(o.id==='saturn'?2.38:1.93)*Math.max(1,(o.id==='saturn'?1.23:.82)/aspect));
   }
   size(w,h) {
@@ -196,11 +186,7 @@ export class Camera {
       if(t>=1)this.flight=null;
     }else{
       const k=reduced?1:1-Math.exp(-dt*12.7);
-      if(orbit) {
-        const subject=innerFor(this.target,this.atlas);
-        if(subject.kind==='hole'&&this.logSpan<log(subject.size)+2)this.yaw+=dt*9;
-        else this.az+=dt*.095;
-      }
+      if(orbit)this.az+=dt*.095;
       this.logSpan=mix(this.logSpan,this.goal,k);
       if(Math.abs(this.logSpan-this.goal)<.00008)this.logSpan=this.goal;
       this.pos=positionFor(this.target,this.logSpan,this.atlas);
@@ -213,12 +199,15 @@ export class Camera {
     }
     const F=makeFrame(this.pos,Math.pow(10,this.logSpan),this.angles,this.w,this.h,now);
     const active=f&&f.part<.5?f.source:this.target;
-    F.target=this.target;F.host=hostFor(active,this.atlas);
+    F.target=this.target;F.active=active;F.host=hostFor(active,this.atlas);
     F.inner=innerFor(active,this.atlas);
     F.scope=F.L-log(Math.max(1,1.12/this.ratio));
     F.current=this.flight?this.target:displayFor(this.target,F.scope,this.atlas);
     F.yaw=this.yaw;F.pitch=this.pitch;
     F.flying=!!this.flight;
+    F.fit=o=>this.fit(o);
+    F.mapObject=displayFor(active,F.scope,this.atlas);
+    F.phase=f?f.part:1;
     return F;
   }
 }

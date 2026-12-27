@@ -6,18 +6,19 @@
   <meta name="theme-color" content="#03050a">
   <meta name="color-scheme" content="dark">
   <title>UMBRA · 宇宙观测站</title>
-  <meta name="description" content="滚动缩放，穿行在星系与恒星之间。从可观测宇宙到太阳系，再到人马座 A* 的吸积盘。">
+  <meta name="description" content="浏览 NASA、ESA、ESO 和 EHT 发布的观测影像，按真实星表和 JPL 星历探索星系、恒星、行星与黑洞。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UMBRA · 宇宙观测站">
-  <meta property="og:description" content="从银河系出发，探索恒星、行星与黑洞。">
+  <meta property="og:description" content="从银河全景到土星环，沿星表坐标探索真实天文观测影像。">
   <meta property="og:image" content="https://cogniflux.me/universe/assets/galaxy-cover.jpg">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="./assets/umbra.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/spiral.webp" as="image">
   <link rel="preload" href="./assets/galaxy-cover.jpg" as="image">
   <link rel="modulepreload" href="./engine.js">
   <link rel="modulepreload" href="./atlas.js">
+  <link rel="modulepreload" href="./plates.js">
+  <link rel="modulepreload" href="./observations.js">
   <link rel="modulepreload" href="./space-gl.js">
   <link rel="stylesheet" href="./universe.css">
   <script type="module" src="./universe.js"></script>
@@ -57,6 +58,7 @@
     <div id="viewport" tabindex="0" aria-label="三维星图。拖动旋转，滚轮或双指缩放，点击星标飞近天体。">
       <img id="poster" alt="" src="./assets/galaxy-cover.jpg" fetchpriority="high" draggable="false">
       <canvas id="space" aria-hidden="true"></canvas>
+      <canvas id="plates" aria-hidden="true" hidden></canvas>
       <canvas id="orbits" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div id="markers"></div>
@@ -77,7 +79,7 @@
 
       </button>
       <button id="find" class="glass" aria-label="搜索天体" aria-haspopup="dialog">
-        <svg><use href="#i-search"/></svg><span>搜索恒星、星系或编号</span><kbd>/</kbd>
+        <svg><use href="#i-search"/></svg><span>搜索天体、地貌或编号</span><kbd>/</kbd>
       </button>
       <div class="instruments">
         <button id="sound" class="glass" type="button" aria-label="开启环境音" aria-pressed="false">
@@ -89,29 +91,34 @@
 
     </header>
     <button id="back" class="glass chrome" hidden><svg><use href="#i-back"/></svg><span>返回</span></button>
+    <section id="origin" aria-label="观测来源与影像切换" hidden>
+      <div id="origins"></div>
+      <div id="variants" class="glass" role="group" aria-label="选择观测影像" hidden></div>
+      <div id="observed" hidden></div>
+    </section>
     <aside id="tools" class="chrome" aria-label="观测工具">
       <div class="glass column">
         <button id="reset" data-tip="复位视角 · R" aria-label="复位视角"><svg><use href="#i-reset"/></svg></button>
         <button id="orbit" data-tip="自动环绕 · O" aria-label="自动环绕" aria-pressed="false"><svg><use href="#i-orbit"/></svg></button>
         <button id="tags" data-tip="天体标注 · L" aria-label="天体标注" aria-pressed="true"><svg><use href="#i-labels"/></svg></button>
-        <button id="play" data-tip="暂停 · 空格" aria-label="暂停"><svg><use href="#i-pause"/></svg></button>
+        <button id="play" data-tip="播放精选影像 · 空格" aria-label="播放精选影像"><svg><use href="#i-play"/></svg></button>
       </div>
       <button id="help" class="round glass" data-tip="操作指南 · ?" aria-label="操作指南"><svg><use href="#i-help"/></svg></button>
     </aside>
     <section id="readout" class="chrome">
       <div id="latin">MILKY WAY</div>
       <h1><button id="details" aria-label="打开天体档案"><span id="title">银河系</span><svg><use href="#i-info"/></svg></button></h1>
-      <div id="summary"><span id="category">棒旋星系</span><i></i><span id="distance">直径约 10 万光年</span></div>
-      <a id="inspect" class="glass" href="./blackhole.html#sgr" hidden>黑洞结构观测<svg><use href="#i-open"/></svg></a>
+      <div id="summary"><span id="category">棒旋星系</span><i></i><span id="distance">从地球看银河</span></div>
+      <a id="inspect" class="glass" href="./blackhole.html#sgr" hidden>黑洞观测站<svg><use href="#i-open"/></svg></a>
     </section>
     <section id="navigator" class="chrome" aria-label="宇宙尺度">
       <div id="instructions">
         <span><svg><use href="#i-mouse"/></svg><b id="zoomHint">滚轮缩放</b></span>
-        <span><svg><use href="#i-rotate"/></svg>拖动旋转</span>
-        <span><svg><use href="#i-pointer"/></svg>点击飞近</span>
+        <span><svg><use href="#i-rotate"/></svg><b id="dragHint">拖动平移</b></span>
+        <span><svg><use href="#i-pointer"/></svg><b id="clickHint">双击放大</b></span>
       </div>
       <div class="scale glass">
-        <div id="measure"><span>视野</span><output id="distanceNow">8.23 万光年</output></div>
+        <div id="measure"><span>视野</span><output id="distanceNow">1.00×</output></div>
         <div id="controls">
           <button id="out" aria-label="缩小，拉远" title="缩小"><svg><use href="#i-minus"/></svg></button>
           <div id="track">
@@ -122,7 +129,7 @@
         </div>
         <div id="levels">
           <button data-go="universe">宇宙</button><button data-go="local">星系群</button>
-          <button data-go="milky-way" class="on">星系</button><button data-go="nearby">恒星</button>
+          <button data-go="milky-way" class="on">银河</button><button data-go="nearby">恒星</button>
           <button data-go="solar-system">太阳系</button><button data-go="sun">近景</button>
         </div>
       </div>
@@ -132,13 +139,13 @@
     <dialog id="search" class="panel" aria-label="星图搜索">
       <form id="queryForm" role="search">
         <svg><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="搜索天体名称、HIP、NGC、M 编号" aria-label="输入天体名称或编号" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+        <input id="q" type="search" placeholder="试试土星、爱心、M31 或 HIP 32349" aria-label="输入天体名称或编号" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
         <button type="button" class="close" data-close aria-label="关闭搜索"><svg><use href="#i-close"/></svg></button>
       </form>
       <nav id="filters" aria-label="类别">
         <button data-kind="all" aria-pressed="true">精选</button><button data-kind="galaxy">星系</button>
         <button data-kind="star">恒星</button><button data-kind="planet">行星</button>
-        <button data-kind="hole">黑洞</button><button data-kind="view">尺度</button>
+        <button data-kind="hole">黑洞</button><button data-kind="quasar">类星体</button><button data-kind="view">尺度</button>
       </nav>
       <div id="results" aria-label="天体列表"></div>
       <footer><span id="total"></span><span>↑ ↓ 选择　↵ 飞近</span></footer>
@@ -151,23 +158,27 @@
       <button class="close" data-close aria-label="关闭指南"><svg><use href="#i-close"/></svg></button>
       <div class="kicker">OBSERVATION GUIDE</div>
       <h2 id="guideTitle">观测指南</h2>
-      <p>拖动星图转动视角，滚动鼠标、双指捏合或拖动底部刻度调整远近。点一下星标或光点就能飞近。点左下角的名称查看档案。</p>
+      <p>滚动鼠标、双指捏合或拖动底部刻度缩放。拖动星图可转动视角，拖动照片可平移。点图上的标记查看天体，再点左下角名称打开档案。</p>
+      <p>在银河全景上点一颗亮星，或从仙女座星系点进哈勃变星 V1。用标注按钮隐藏图上的标记，点照片上方的仪器名称即可访问观测来源。</p>
       <div class="paths">
         <button data-go="universe">可观测宇宙</button><button data-go="milky-way">银河系</button>
         <button data-go="nearby">近邻恒星</button><button data-go="solar-system">太阳系</button>
-        <button data-go="earth">地球</button><button data-go="sgr">银河系黑洞</button>
+        <button data-go="saturn">卡西尼号的土星</button><button data-go="pluto">冥王星的心形地貌</button>
+        <button data-go="m31">仙女座星系</button><button data-go="sgr">银河系黑洞</button>
       </div>
       <div class="keygrid">
         <div>搜索<kbd>/</kbd></div><div>缩放<kbd>− / +</kbd></div>
-        <div>转动<kbd>方向键</kbd></div><div>暂停或播放<kbd>空格</kbd></div>
-        <div>复位<kbd>R</kbd></div><div>自动环绕<kbd>O</kbd></div>
+        <div>转动或平移<kbd>方向键</kbd></div><div>精选影像轮播<kbd>空格</kbd></div>
+        <div>复位<kbd>R</kbd></div><div>环绕或档案<kbd>O</kbd></div>
         <div>天体标注<kbd>L</kbd></div><div>天体档案<kbd>I</kbd></div>
         <div>环境音<kbd>M</kbd></div><div>保存图片<kbd>S</kbd></div>
         <div>沉浸全屏<kbd>F</kbd></div><div>返回上一个天体<kbd>⌫</kbd></div>
       </div>
-      <details><summary>星表来源与模拟范围</summary>
-        <p>恒星采用 David Nash 的 <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg" target="_blank" rel="noopener">HYG 4.1</a>。星系数据来自 Mattia Verga 的 <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> 和 Andrew B. Pace 的 <a href="https://github.com/apace7/local_volume_database" target="_blank" rel="noopener">LVDB</a>。经筛选、坐标变换和压缩的星表按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 共享。地球图为 NASA 的 Blue Marble。</p>
-        <p>视野数值表示焦点平面的垂直跨度。AU 是天文单位。远处光点、行星和星系为方便点选而放大，天体外观、星系内部未编目的恒星和大尺度宇宙网为艺术模拟。星表并未覆盖全部天体，部分星系距离由红移估算。这里不显示实时天象。</p>
+      <details><summary>观测影像与星表怎么读</summary>
+        <p>光点取自 HYG 4.1、OpenNGC、LVDB、2MRS 和 SDSS DR16Q。太阳系采用 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。星图的光点大小仅为便于点选，视野表示焦点平面的垂直跨度。AU 是天文单位。</p>
+        <p>倍率以每张照片的初始取景为 1 倍。照片拍摄于不同时间，保留观测机构发布的颜色和朝向。银河是从地球拍摄的全景。其他星系的造父变星按 Gaia DR3 坐标叠加，圆圈只表示方向。可点选圆圈和附近已编目的变星。</p>
+        <p>没有独立照片时，在线版会按坐标查询 CDS 的 2MASS 近红外巡天或 SDSS 天区图。网络不通时，在银河全景上标出方向。星表的覆盖范围有限，远处距离依赖红移与宇宙学参数。这里不显示实时天象。</p>
+        <p><a href="https://github.com/Amorkriz/umbra-observatory/blob/main/OBSERVATIONS.md" target="_blank" rel="noopener">全部影像与缩略图署名</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/DATA.md" target="_blank" rel="noopener">星表与坐标说明</a></p>
       </details>
       <a class="source" target="_blank" rel="noopener" href="https://github.com/Amorkriz/umbra-observatory">在 GitHub 查看源码与数据说明 <svg><use href="#i-open"/></svg></a>
     </dialog>

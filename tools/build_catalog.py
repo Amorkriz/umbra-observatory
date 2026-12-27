@@ -101,6 +101,9 @@ MESSIER = {
 }
 
 
+# Published distances in millions of light years from NASA, details in DATA.md.
+NEAR = {'NGC0253':13, 'NGC5128':11, 'NGC5866':44}
+
 def galaxies():
     rows, used = [], set()
     for g in table('ngc.csv', ';'):
@@ -111,6 +114,8 @@ def galaxies():
         z = float(g['Redshift'] or 0)
         if n in MESSIER:
             dist = MESSIER[n] * 1e6
+        elif g['Name'] in NEAR:
+            dist = NEAR[g['Name']] * 1e6
         elif 0.003 <= z <= 0.15:
             dist = z * 299792.458 / 70 * 1e6 * PC
         else:

@@ -1,7 +1,9 @@
-import {asset,format,unit,clamp,blend,starColor,mag,sub,Atlas,MW,AU,SUN,HOLES,PLANETS,view,sources} from './atlas.js';
-import {globeRadius,lensFade,picksFor} from './engine.js';
+import {cycle,format,unit,clamp,blend,mag,sub,MW,AU,KM,SUN,HOLES,PLANETS,view,sources} from './atlas.js';
+import {picksFor} from './engine.js';
 import {EYE} from './navigation.js';
-
+import {coords,plateKey,externalField} from './astrometry.js';
+import {thumbs} from './thumbnails.js';
+import {variants} from './plates.js';
 export const $=id=>document.getElementById(id);
 const el=(name,cls,content)=>{
   const q=document.createElement(name);
@@ -29,109 +31,132 @@ export const link=(name,url)=>{
   const a=el('a','source',name);
   a.href=url;a.rel='noopener noreferrer';a.target='_blank';a.append(icon('open'));return a;
 };
+
+export const holesOnly=document.body.hasAttribute('data-holes');
+const jc='https://ssd.jpl.nasa.gov/horizons/';
+const doc=sources.repo+'/blob/main/';
+const gaia='https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/358/vcep&Source=';
+const ephem=['JPL · Horizons 星历',jc];
+const objectPath=o=>o.kind==='quasar'?['SDSS · DR16Q','https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=VII/289/dr16q&SDSS='+encodeURIComponent(o.key.slice(6))]:['2MRS · 近红外红移巡天','https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=J/ApJS/199/26/table3&ID='+encodeURIComponent(o.key.slice(7))];
 export function subtitle(o) {
-  if(o===MW)return '直径约 10 万光年';
+  if(o===MW)return '从地球看银河';
   if(o.kind==='hole')return '距地球 '+o.distance+' 光年';
   if(o.kind==='view')return ({
-    'solar-system':'八大行星','kuiper-belt':'冰质小天体','oort-cloud':'冰质天体分布示意',nearby:'HYG 4.1',universe:'直径约 930 亿光年',
-    supercluster:'约 1.1 亿光年',local:'约 1,000 万光年',satellites:'LVDB 星表'
+    'solar-system':'JPL · 2026-12-27','kuiper-belt':'冥王星轨道','oort-cloud':'太阳与近邻恒星之间',nearby:'HYG 4.1',universe:'DR16Q 光谱目录',
+    supercluster:'星系红移巡天',local:'约 1,000 万光年',satellites:'LVDB 星表'
   })[o.id];
   if(o===SUN)return '距地球约 1 AU';
-  if(o.simulated)return '艺术模拟';
-  if(o.kind==='planet')return '距太阳 '+o.au+' AU';
-  if(o.kind==='galaxy'&&o.m===0)return '约 '+unit(o.dist)+'（估算）';
+  if(o.sourceId)return (o.period?'周期 ':'频率 ')+cycle(o,3);
+  if(o.catalog)return '红移 z = '+Number(o.redshift.toFixed(5));
+  if(o.id==='moon')return '距地球 '+unit(o.parentDistance*AU);
+  if(o.kind==='planet')return '距太阳 '+Number(o.range.toFixed(3))+' AU';
+  if(o.kind==='galaxy'&&o.m===0&&!o.nearDistance)return '估算约 '+unit(o.dist);
   return '距太阳约 '+unit(o.dist);
 }
-
-const suggested={
-  sgr:['sgr-small.webp','人马座 A*'],m87:['m87-small.webp','M87*'],cyg:['cyg-small.webp','天鹅座 X-1'],
-  'milky-way':['galaxy-small.webp','银河系'],m31:['andromeda-small.webp','仙女座星系'],
-  'm87-galaxy':['ellipse-small.webp','M87 星系'],
-  'solar-system':['sun-small.webp','太阳系'],sun:['sun-small.webp','太阳'],
-  earth:['earth-small.webp','地球'],universe:['web-small.webp','宇宙网']
-};
 function shortcutsFor(o) {
-  if(o.kind==='hole')return ['sgr','m87','cyg'];
-  if(o.kind==='planet'||o.id==='solar-system'||o===SUN)return ['sun','earth','sgr'];
-  if(o.kind==='galaxy'&&o!==MW)return ['milky-way','m31','m87'];
-  if(o.kind==='star'||o.id==='nearby')return ['sgr','solar-system','earth'];
-  if(o.id==='universe'||o.id==='local'||o.id==='satellites'||o.id==='supercluster')return ['milky-way','m31','m87-galaxy'];
-  return ['sgr','solar-system','m31'];
-}
-const names={sgr:'人马座 A*',m87:'M87*',cyg:'天鹅座 X-1'};
-function sprite(o) {
-  const thumb=suggested[o.id]?.[0];
-  if(thumb) {
-    const img=el('img');img.alt='';img.src=asset(thumb);img.draggable=false;return img;
+  if(holesOnly)return ['sgr','m87','cyg'];
+  if(o.kind==='hole')return o.id==='m87'?['m87-galaxy','sgr','cyg']:['sgr','m87','cyg'];
+  if(o.kind==='planet'||o.id==='solar-system'||o===SUN){
+    if(o.id==='saturn')return ['jupiter','pluto','earth'];
+    if(o.id==='pluto')return ['saturn','moon','earth'];
+    if(o.id==='earth')return ['moon','saturn','pluto'];
+    return ['saturn','pluto','earth'];
   }
-  const sphere=el('span','sphere '+o.kind);
-  const planetColors=['#c9c1b4','#ffba5d','#387efd','#c74416','#e49c63','#efcd8c','#67dfeb','#274dff'];
-  const rgb=starColor(o.ci??.14).map(x=>Math.round(x*255));
-  sphere.style.setProperty('--c',o.kind==='planet'?planetColors[o.index]:o.kind==='view'?'#938ddc':o.style===1?'#e9b483':'rgb('+rgb.join(',')+')');
-  return sphere;
+  if(o.sourceId)return [o.field||'m31','sirius','sun'];
+  if(o.id==='m31')return ['hubble-v1','m33','m51'];
+  if(o.m===87)return ['m87','m31','m51'];
+  if(o.kind==='galaxy'&&o!==MW||o.kind==='quasar')return ['m31','m51','m87-galaxy'];
+  if(o.kind==='star'||o.id==='nearby')return ['sirius','betelgeuse','sun'];
+  if(o.kind==='view'&&o.span>100000)return ['milky-way','m31','m87-galaxy'];
+  return ['saturn','pluto','sgr'];
+}
+function sprite(o) {
+  const url=thumbs[plateKey(o)]||thumbs[o.field];
+  if(url) {
+    const img=el('img');img.alt='';img.src=url;img.draggable=false;return img;
+  }
+  const t=el('span','catalog-icon');t.append(icon(o.kind==='view'?'orbit':'labels'));return t;
 }
 function metadata(o) {
   const rows=[['分类',o.type]];
   let note='',story=o.story,source=['NASA · 星系',sources.nasa];
   if(o.kind==='hole'){
     rows.push(['质量',o.mass+' 个太阳'],['距地球',o.distance+' 光年'],['位置',o.location]);
-    note='非旋转黑洞模型，计算光线弯曲。盘面颜色、亮度与速度为艺术处理。';
+    note=o.id==='cyg'?'X 射线观测揭示了双星系统中高温物质的辐射。':'EHT 组合多座射电望远镜的干涉测量，重建出目标的亮度分布。颜色用于区分信号强弱。';
     source=[o.source,o.url];
   }else if(o===MW) {
     rows.push(['盘面直径','约 10 万光年'],['太阳到银心','约 2.7 万光年'],['中心黑洞','人马座 A*']);
-    note='从银河系外俯瞰的视角为模拟。太阳附近的恒星来自 HYG，未编目的旋臂和恒星由程序绘制。';
+    note='这幅全天图由地面照片拼接，方向用 HYG 亮星校准。银心标记给出观测方向，黑洞本身无法在可见光全景中分辨。';
+  }else if(o.catalog) {
+    rows.push(['红移 z',Number(o.redshift.toFixed(6))],['共动距离',unit(o.dist)+'（估算）']);
+    if(o.cz!==null)rows.push(['星表 cz',o.cz.toLocaleString('en-US')+' km/s']);
+    source=objectPath(o);story=o.kind==='quasar'?'类星体的中心是正在吸积物质的超大质量黑洞。在遥远的距离上，星系核的光往往盖过了周围的恒星。':'2MRS 以近红外巡天中的星系为目标收集红移。光谱给出视向信息，结合天球坐标可以研究星系在三维空间中的分布。';
+    note='按平直 ΛCDM 宇宙学估算共动距离。H₀ 取 67.4 km/s/Mpc，Ωₘ 取 0.315。没有扣除天体的本动速度。';
   }else if(o.kind==='galaxy'){
-    rows.push(['距太阳约',unit(o.dist)],['星表',o.key],['梅西耶编号',o.m>0?'M'+o.m:'—']);
+    rows.push(['距太阳',unit(o.dist)+(o.m===0&&!o.nearDistance?'（估算）':' 左右')],['星表',o.key]);
     if(o.m===-1) {
-      source=['Pace · LVDB',sources.lvdb];rows.pop();rows.push(['距离来源','LVDB']);
-      story='银河系周围有很多朦胧、微弱的小星系。缩小视野中的天体，看看它和附近星系的相对位置。';
-      note='方向和距离来自邻近矮星系数据库。图中大小参考半光半径，外观和星系内部的恒星为示意。';
+      source=['Pace · LVDB',sources.lvdb];
+      note='位置和距离来自邻近矮星系数据库。星图定位使用表中的半光半径作为取景参考。';
     }else if(o.m>0) {
-      source=['NASA · M'+o.m,sources.messier+'messier-'+o.m+'/'];
+      rows.push(['梅西耶编号','M'+o.m]);
+      source=['OpenNGC · '+o.key,sources.ngc];
       story=({
-        31:'银河系最近的大型星系。把视角拉远到本星系群，就可以同时看见它和我们所在的银河系。它的光跨越约 250 万年才来到我们身边。',
-        33:'三角座星系与银河系、仙女座星系同属本星系群。这座年轻恒星众多的星系也以明亮的恒星形成区闻名。',
-        87:'室女座星系团中的巨型椭圆星系。它的核心藏着 M87*，人类第一张黑洞图像的主角。继续放大，就能飞到它的吸积盘。',
-        51:'涡状星系的两条显眼旋臂绕着明亮的星系核展开。邻近伴星系的引力影响着它的形态。',
+        31:'仙女座星系发出的光跨越约 250 万年才抵达地球。点击画面中的哈勃变星 V1 可以查看这颗造父变星所在的细小星场。',
+        33:'三角座星系与银河系、仙女座星系同属本星系群。星系盘面上散布着明亮的恒星形成区。',
+        87:'这座巨型椭圆星系位于室女座星系团。选择核心标记可以查看事件视界望远镜发布的 M87* 影像。',
+        51:'涡状星系的两条旋臂绕着明亮的星系核展开。邻近伴星系的引力影响着它的形态。',
         104:'从地球望去，它的中央隆起像帽顶，尘埃带勾勒出宽大的帽檐。'
-      })[o.m]||'这个星系收录在梅西耶星表。缩小后可以看到它与附近星系的空间关系，旋转视角可以查看三维结构的示意。';
-      note='方向采用 OpenNGC，距离取自 '+(o.m===87?'ESO':'NASA')+' 的近似值。星系形态、朝向和未编目的内部恒星为模拟。';
+      })[o.m];
+      note='天球位置来自 OpenNGC。距离取自 '+(o.m===87?'ESO':'NASA')+' 发布的近似值。';
     }else{
-      rows.pop();rows.push(['红移 z',String(o.redshift)]);
-      story='这个星系的方向来自 OpenNGC。模型将红移换算为近似距离，帮助你在大尺度上辨认星系分布。';
+      if(o.redshift)rows.push(['红移 z',String(o.redshift)]);
       source=['Verga · OpenNGC',sources.ngc];
-      note='按 cz / H₀ 估算距离，H₀ 取 70 km/s/Mpc。未校正本动与宇宙学效应。形态、朝向和内部恒星为示意。';
+      note=o.nearDistance?'方向来自 OpenNGC，距离采用观测机构公布的近似值。':'按 OpenNGC 的红移与 cz / H₀ 估算距离，H₀ 取 70 km/s/Mpc。未校正本动和宇宙学效应。';
     }
   }else if(o.kind==='planet'){
-    rows.push(['赤道直径',o.km.toLocaleString('en-US')+' 公里'],['平均轨道半径',o.au+' AU'],['距太阳第几颗','第 '+(o.index+1)+' 颗']);
-    note='轨道相位及表面光照为示意。'+(o.id==='earth'?'地表纹理来自 NASA Blue Marble，云层由程序生成。':'表面纹理由程序生成。');
-    source=['NASA · 行星大小与距离',sources.solar];
+    rows.push([o.index>=8?'平均直径':'赤道直径',o.km.toLocaleString('en-US')+' 公里'],['日心距离',Number(o.range.toFixed(6))+' AU']);
+    if(o.id==='moon')rows.push(['地心距离',Math.round(o.parentDistance*AU/KM).toLocaleString('en-US')+' 公里']);
+    else rows.push(['平均轨道半径',o.au+' AU']);
+    rows.push(['星历时刻','2026-12-27 00:00 TDB']);
+    note='距离来自 JPL Horizons 的几何位置。照片保留原观测时刻的角度、光照和地形。';source=ephem;
+  }else if(o.sourceId){
+    rows.push(['Gaia DR3',o.sourceId],['变光周期',o.period?o.period+' 天':'未收录'],['脉动模式',({F:'基频','1O':'第一泛频',MULTI:'多模',NA:'不适用'})[o.mode]||'未确定']);
+    if(o.frequency>0)rows.push(['光变第一频率',o.frequency+' 次/天']);
+    if(o.gmag!=null)rows.push(['G 波段均值',o.gmag+' 等']);
+    if(o.field)rows.push(['重叠天区',o.host?.name||o.field]);
+    story=o.id==='hubble-v1'?'哈勃在仙女座星系的星场中认出这颗周期变光的恒星。他借助造父变星的周期与光度关系测算距离，为仙女座星系位于银河系外提供了关键证据。':'造父变星的亮度会周期性变化。记录它的周期和亮度，可以帮助天文学家测量距离。';
+    note='按 Gaia DR3 的天球位置标注。投影只表示方向重合，单个亮斑可能含多颗星。这里没有给这颗星另设三维距离。';
+    source=['ESA Gaia · 变星记录',gaia+o.sourceId];
   }else if(o.kind==='star'){
-    if(o.simulated){
-      rows.push(['所在星系',o.host.name]);
-      note='此处用于展示量级变化，不对应星表编号。';
-      source=['模拟与数据说明',sources.repo+'#data'];
+    rows.push(['光谱型',o.spect||'未记录'],[o===SUN?'有效温度':'温度估算',o.hasColor===false?'未记录':'约 '+format(o.temp)+' K']);
+    if(o!==SUN){
+      rows.push(['距太阳',unit(o.dist)],['视星等',o.vmag.toFixed(2)],['星表编号','HYG '+o.hyg]);
+      if(o.hip)rows.push(['Hipparcos','HIP '+o.hip]);if(o.hd)rows.push(['Henry Draper','HD '+o.hd]);
+      source=['Nash · HYG 4.1',sources.hyg];
+      note='位置和视星等来自 HYG。温度由 B−V 色指数粗略估算。大部分恒星在望远镜里仅呈现为光点。';
     }else{
-      rows.push(['光谱型',o.spect||'未记录'],['距太阳',o===SUN?'—':unit(o.dist)],['表面温度',o.hasColor===false?'未记录':'约 '+format(o.temp)+' K']);
-      if(o!==SUN){
-        rows.push(['视星等',o.vmag.toFixed(2)],['星表编号',o.hip?'HIP '+o.hip:'HYG '+o.hyg]);
-        story='把视角拉远，可以比较这颗恒星与太阳的位置。蓝白色恒星的表面通常比橙红色恒星更热。';
-        source=['Nash · HYG 4.1',sources.hyg];
-        note='位置、视星等和光谱来自 HYG。温度由 B−V 色指数粗估，半径、光色和表面纹理为示意。';
-      }else{
-        rows.splice(2,1,['赤道直径','约 139 万公里']);
-        source=['NASA · 太阳',sources.sun];
-      }
+      rows.push(['直径','约 139 万公里']);source=['NASA · 太阳',sources.sun];
     }
   }else {
     rows.push(['默认视野',unit(o.span)]);
-    source=o.id==='oort-cloud'||o.id==='kuiper-belt'?['NASA · '+o.name,'https://science.nasa.gov/solar-system/'+o.id+'/facts/']:o.id==='solar-system'?['NASA · 太阳系',sources.solar]:o.id==='nearby'?['Nash · HYG 4.1',sources.hyg]:['NASA · 星系',sources.nasa];
-    note='视野指焦点平面的垂直跨度。为便于探索，远处的光点和星系会放大显示。';
+    source=o.id==='solar-system'||o.id==='kuiper-belt'?ephem:o.id==='oort-cloud'?['NASA · 奥尔特云','https://science.nasa.gov/solar-system/oort-cloud/facts/']:o.id==='nearby'?['Nash · HYG 4.1',sources.hyg]:['星表和筛选方法',doc+'DATA.md'];
+    note='视野指焦点平面的垂直跨度。光点大小与颜色用于辨认天体，空白区域可能没有巡天覆盖。';
+  }
+  if(o!==SUN&&o!==MW&&['star','galaxy','quasar'].includes(o.kind)){
+    const {ra,dec}=coords(o);rows.push(['赤经 · 赤纬',ra.toFixed(5)+'°  '+(dec>0?'+':'')+dec.toFixed(5)+'°']);
   }
   return {rows,note,story,source};
 }
+function chartKey(f){
+  if(f.scope>8.9)return ['SDSS · DR16Q 类星体巡天','62,532 条光谱记录 · 蓝紫色对应更高红移，空白区域含未覆盖天区。','https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=VII/289/dr16q'];
+  if(f.scope>7)return ['2MRS · OpenNGC · LVDB','星系位置来自天文目录，部分距离由光谱红移估算。',doc+'DATA.md'];
+  if(f.scope>5)return ['LVDB · OpenNGC 邻近星系','光点表示已编目的星系，位置由方向和距离换算。',sources.lvdb];
+  if(f.scope<-.83&&f.host===MW&&mag(f.pos)<.02)return ['NASA / JPL · Horizons 星历','2026-12-27 00:00 TDB · 轨道由星历采样点连成。',jc];
+  if(f.host!==MW||f.inner.kind==='hole'||f.inner.sourceId)return ['星表定位 · UMBRA','光点表示观测目标的位置，大小为便于点选而放大。',doc+'DATA.md'];
+  return ['HYG 4.1 · 恒星位置','星点按 B−V 色指数着色，远处星野按方向投影。',sources.hyg];
+}
 export class Panels {
-  constructor(atlas,navigate,copy){
+  constructor(atlas,navigate,copy,plates){this.plates=plates;
     this.atlas=atlas;this.navigate=navigate;this.copy=copy;
     this.filter='all';this.index=0;
     document.querySelectorAll('dialog').forEach(d=>{
@@ -151,6 +176,7 @@ export class Panels {
     $('q').oninput=()=>this.results();
     $('q').onkeydown=e=>{
       if(e.isComposing)return;
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();$('search').close();return}
       if(e.key==='ArrowUp'||e.key==='ArrowDown'){
         e.preventDefault();if(!this.list.length)return;
         this.highlight((this.index+(e.key==='ArrowDown'?1:-1)+this.list.length)%this.list.length,true);
@@ -185,7 +211,7 @@ export class Panels {
       const alias=o.kind==='star'&&o.hip?'HIP '+o.hip:o.m>0?'M'+o.m:o.key;
       const line=[o.latin!==o.name?o.latin:null,alias!==o.name?alias:null].filter(Boolean);
       title.append(el('strong','',o.name),el('small','',line.join(' · ')||o.type));
-      row.append(sprite(o),title,el('em','',o.kind==='view'?o.type:o===MW?'棒旋星系':o.kind==='planet'?o.au+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
+      row.title=o.name;row.dataset.id=o.id;row.append(sprite(o),title,el('em','',o.kind==='view'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
       row.onclick=()=>this.navigate(o);
       row.onpointermove=()=>this.highlight(i);
       fragment.append(row);
@@ -194,15 +220,24 @@ export class Panels {
     this.stats();
   }
   stats(){
-    const {n,galaxies}=this.atlas;
-    $('total').textContent=n&&galaxies.length?(n.toLocaleString('en-US')+' 条恒星记录 · '+galaxies.length.toLocaleString('en-US')+' 个星系'):'正在载入星表…';
+    const {n,galaxies,twomrs,qsos,variables}=this.atlas;
+    const total=n+galaxies.length+(twomrs?.n||0)+(qsos?.n||0)+variables.length;
+    $('total').textContent=total?total.toLocaleString('en-US')+' 条星表记录':'正在载入星表…';
   }
   archive(o){
     const {rows,note,story,source}=metadata(o);
+    const plate=this.plates.last?.o===o?this.plates.last:null;
+    const media=plate?plate.source:this.plates.selected(o);
+    const match=this.atlas.regions[o.id]?.length;
+    if(match)rows.push(['天区内 Gaia 造父变星',match.toLocaleString('en-US')+' 条']);
+    if(media&&media.date)rows.push(['影像观测日期',media.date]);
+    if(media&&media.wcs)rows.push(['原始画幅视场',Number(media.wcs.fovX.toPrecision(4))+'° × '+Number(media.wcs.fovY.toPrecision(4))+'°']);
+    if(media?.fov)rows.push(['巡天截取宽度',Number(media.fov.toPrecision(4))+'°']);
     const archive=$('archive'),record=$('record'),dl=el('dl'),title=el('h2','',o.name);
     title.id='archiveName';
     for(const [name,value] of rows){
       const item=el('div');
+      if(String(value).length>=18)item.classList.add('wide');
       item.append(el('dt','',name),el('dd','',value));dl.append(item);
     }
     const actions=el('div','actionRow');
@@ -216,27 +251,100 @@ export class Panels {
         record.append(input);input.select();
       }
     };
-    const jump=el('button','primary','飞近观察');
+
+    const jump=el('button','primary','定位天体');
     let next=o;
     if(o===MW)next=HOLES[0];
     else if(o.m===87)next=HOLES[1];
-    else if(o.kind==='view')next=this.atlas.get(({universe:'supercluster',supercluster:'local',local:'milky-way',satellites:'lmc',nearby:'proximacentauri','oort-cloud':'kuiper-belt','kuiper-belt':'solar-system','solar-system':'earth'})[o.id]);
+    else if(o.m===31)next=this.atlas.get('hubble-v1');
+    else if(o.kind==='view')next=this.atlas.get(({universe:'supercluster',supercluster:'local',local:'milky-way',satellites:'lmc',nearby:'proximacentauri','oort-cloud':'kuiper-belt','kuiper-belt':'pluto','solar-system':'saturn'})[o.id]);
     else if(o.kind==='star'||o.kind==='planet'){
-      next=o.kind==='planet'||o===SUN?view('solar-system'):o.simulated?o.host:view('nearby');
-    }
+      next=o.kind==='planet'||o===SUN?view('solar-system'):o.host||view('nearby');
+    }else if(o.kind==='quasar')next=view('universe');
     if(o.kind==='hole'){
-      const a=el('a','primary','黑洞结构观测');a.href='./blackhole.html#'+o.id;a.append(icon('open'));actions.append(a);
+      const a=el('a','primary',holesOnly?'返回宇宙星图':'黑洞观测站');a.href=(holesOnly?'./index.html#':'./blackhole.html#')+o.id;a.append(icon('open'));actions.append(a);
     }else{
       jump.textContent=next&&next!==o?'前往'+next.name:'定位天体';jump.append(icon('go'));jump.onclick=()=>this.navigate(next||o);actions.append(jump);
     }
     actions.append(share);
-    record.replaceChildren(el('div','kicker',o.latin),title,dl,el('p','',story));
+    record.replaceChildren(el('div','kicker',o.latin),title);
+    if(media){
+      const data=el('section','mediaData');
+      data.append(el('strong','',media.instrument+' · '+media.mode));
+      if(plate?.locating)data.append(el('p','','当前用 ESO 全天图标出目标方向。天体细节可能无法分辨。'));
+      else data.append(el('p','',media.note));
+      data.append(el('p','credit',media.credit),link(media.remote?'巡天原始视场':'观测机构原页',media.page));
+      if(media.url!==media.page)data.append(link('查看原图',media.url));
+      if(media.rights)data.append(link('使用条款',media.rights));
+      record.append(data);
+    }
+    if(story)record.append(el('p','',story));
+    record.append(dl);
+    if(match)record.append(el('p','note','圆圈表示 Gaia DR3 造父变星的天球坐标，屏幕上只绘出一部分。星场拥挤、观测波段和分辨率都会影响辨认。方向重叠本身无法确认星系成员身份。'));
     if(note)record.append(el('p','note',note));
-    record.append(link(...source),actions);
+    record.append(link(...source));
+    if(o!==MW&&o!==SUN&&['galaxy','quasar','star'].includes(o.kind))record.append(link('Aladin 天区',externalField(o)));
+    record.append(actions);
     archive.showModal();archive.scrollTop=0;
   }
+  update(f){
+    const p=f.plate;
+    const show=p&&(p.alpha>.49||p.state==='error')&&!f.flying;
+    const chart=show||f.flying?null:chartKey(f);
+    const key=show?[p.o.id,p.key,p.state,p.m.key,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
+    if(this.last===key)return;
+    this.last=key;
+    const group=$('origin'),sources=$('origins'),tabs=$('variants'),note=$('observed');
+    group.hidden=!show&&!chart;
+    $('observatory').dataset.photo=show?p.key:'';
+    $('observatory').dataset.imageState=show?p.state:'';
+    $('dragHint').textContent=show?'拖动平移':'拖动旋转';
+    $('clickHint').textContent=show?'双击放大':'点击飞近';
+    if(!show){
+      if(chart){
+        sources.replaceChildren(link(chart[0],chart[2]),el('small','byline',chart[1]));
+        tabs.replaceChildren();tabs.hidden=true;note.hidden=true;
+      }
+      return;
+    }
+    const {o,m,source,state}=p;
+    const text=source.instrument+' · '+source.mode;
+    const label=link(text,source.page);label.title='查看观测来源';
+    sources.replaceChildren(label,el('small','byline',source.credit));
+    tabs.replaceChildren();tabs.hidden=true;
+    const options=variants[o.id];
+    if(options){
+      for(const [id,name] of options){
+        const b=el('button','',name);b.dataset.media=id;
+        pressed(b,id===m.key);
+        b.onclick=()=>this.plates.select(o,id);
+        tabs.append(b);
+      }
+      tabs.hidden=false;
+    }
+    note.replaceChildren();note.hidden=false;
+    if(p.locating||state==='error'){
+      const status=state==='loading'?'正在调取巡天图，暂以全天图定位':state==='offline'?'离线定位 · 仅标出天球方向':p.locating?'巡天图暂不可用 · 仅标出方向':'影像载入失败';
+      note.append(el('span','',status));
+      if(state!=='loading'&&location.protocol!=='file:'){
+        const retry=el('button','','重试');
+        retry.onclick=()=>this.plates.retry(m);note.append(retry);
+      }
+    }else if(state==='loading')note.append(el('span','','载入高清影像…'));
+    else if(this.atlas.regions[o.id]?.length){
+      const b=el('button','sky-list','Gaia DR3 · '+this.atlas.regions[o.id].length.toLocaleString('en-US')+' 颗造父变星');
+      b.title='查看天区里的造父变星';
+      b.onclick=()=>{this.search('star');$('q').value=o.name.replace('星系','')+'造父';this.results()};
+      note.append(b);
+    }else if(o.sourceId){
+      const b=el('button','sky-list','Gaia DR3 · '+o.sourceId);
+      b.onclick=()=>this.archive(o);note.append(b);
+    }else if(m.remote)note.append(el('span','','中心对应目录坐标，目标可能不可见'));
+    else if(source.key==='saturn-division'||source.key==='pluto-ice'){
+      note.append(el('span','',source.key==='saturn-division'?'2010-09-03 · 原图约 2 公里 / 像素':'2015-07-14 · 原始近摄约 77–85 米 / 像素'));
+    }else note.hidden=true;
+  }
 }
-
 
 export class Ruler {
   constructor(cam,atlas) {
@@ -246,12 +354,21 @@ export class Ruler {
     $('ruler').oninput=()=>this.onScale(this.toLog(+$('ruler').value/10000));
     $('out').onclick=()=>this.onDelta(.42);
     $('in').onclick=()=>this.onDelta(-.42);
+    this.steps.forEach((b,i)=>b.addEventListener('click',e=>{
+      if(!this.special)return;
+      e.stopPropagation();
+      this.onScale(this.stops()[i]);
+    }));
   }
   stops(){
-    const {cam}=this;
-    const end=cam.min;
-    const levels=[cam.max,...['local','milky-way','nearby','solar-system'].map(id=>cam.fit(this.atlas.get(id))),end];
-    for(let i=4;i>0;i--)levels[i]=Math.max(levels[i],levels[i+1]+.65);
+    const {cam}=this,end=cam.min,max=cam.max;
+    if(holesOnly)return Array.from({length:6},(_,i)=>max+(end-max)*i/5);
+    if(this.special){
+      const plate=cam.fit(cam.target),span=max-plate;
+      return [max,max-span*.29,max-span*.6,max-span*.89,plate,end];
+    }
+    const levels=[max,...['local','milky-way','nearby','solar-system'].map(id=>cam.fit(this.atlas.get(id))),end];
+    for(let i=4;i>0;i--)levels[i]=Math.max(levels[i],levels[i+1]+.48);
     return levels;
   }
   toLog(t){
@@ -265,20 +382,29 @@ export class Ruler {
       $('title').className=o.name.length>=10?'longer':o.name.length>=6?'long':'';
       $('latin').textContent=o.latin;$('category').textContent=o.type;
       $('distance').textContent=subtitle(o);
+      $('details').title=o.name+' · 天体档案';
       $('inspect').hidden=o.kind!=='hole';
-      if(o.kind==='hole')$('inspect').href='./blackhole.html#'+o.id;
-      const items=shortcutsFor(o);
-      if(items.join()!==this.set) {
-        this.set=items.join();
-        $('shortcuts').replaceChildren(...items.map(id=>{
-          const [url,name]=suggested[id];
-          const b=el('button'),i=el('img');i.src=asset(url);i.alt='';i.draggable=false;
-          b.dataset.go=id;b.append(i,el('span','',name));return b;
-        }));
-      }
-      for(const b of $('shortcuts').children)b.classList.toggle('chosen',b.dataset.go===o.id);
+      if(o.kind==='hole')$('inspect').href=(holesOnly?'./index.html#':'./blackhole.html#')+o.id;
+      document.title=o.name+' · UMBRA '+(holesOnly?'黑洞观测站':'宇宙观测站');
     }
+    const items=shortcutsFor(o).map(id=>this.atlas.get(id)).filter(Boolean);
+    const newSet=items.map(t=>t.id).join();
+    if(newSet!==this.set) {
+      this.set=newSet;
+      $('shortcuts').replaceChildren(...items.map(t=>{
+        const b=el('button');
+        b.dataset.go=t.id;b.append(sprite(t),el('span','',t.id==='hubble-v1'?'变星 V1':t.name));return b;
+      }));
+    }
+    for(const b of $('shortcuts').children)b.classList.toggle('chosen',b.dataset.go===o.id);
     $('back').hidden=c.history.length===0;
+    const special=holesOnly||c.min>c.fit(view('solar-system'))-.42;
+    if(special!==this.special){
+      this.special=special;
+      const names=holesOnly?this.stops().map(l=>Number((10**(c.fit(o)-l)).toFixed(1))+'×'):special?
+        ['宇宙','远景','周边','天区','影像','细节']:['宇宙','星系群','银河','恒星','太阳系','近景'];
+      this.steps.forEach((b,i)=>{b.textContent=names[i];if(special)b.removeAttribute('data-go');else b.dataset.go=['universe','local','milky-way','nearby','solar-system','sun'][i]});
+    }
     const steps=this.stops();
     let i=0;
     while(i<4&&steps[i+1]>f.L)i++;
@@ -287,30 +413,30 @@ export class Ruler {
     if(Math.abs((this.lastPercent??-1)-percent)>.001){
       this.lastPercent=percent;
       $('thumb').style.left=percent+'%';$('ruler').value=Math.round(percent*100);
-      const label=unit(f.span);
-      $('ruler').setAttribute('aria-valuetext',label);
-      $('distanceNow').textContent=label;
       const index=Math.round(i+t);
       this.steps.forEach((b,j)=>b.classList.toggle('on',j===index));
     }
+    const p=f.plate?.alpha>.49?f.plate:null;
+    const heading=p?p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率':'视野';
+    const label=p?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
+    $('ruler').setAttribute('aria-valuetext',heading+' '+label);
+    $('measure').firstElementChild.textContent=heading;
+    $('distanceNow').textContent=label;
     $('in').disabled=c.goal<=c.min+.0001;$('out').disabled=c.goal>=c.max-.0001;
   }
 }
-function drawOrbitLines(f,ctx,both) {
-  const solar=mag(f.pos)/f.span;
-  if(f.L>-1.92||f.L<-7.4||solar>22)return;
-  const a=blend(-1.91,-2.83,f.L)*blend(-7.3,-5.52,f.L);
+function drawOrbitLines(f,ctx) {
+  if(f.L>-1.8||f.L<-8.6||mag(f.pos)>AU*70||f.plate?.alpha>.07)return;
+  const a=blend(-1.8,-2.85,f.L)*blend(-8.6,-7,f.L);
   for(const p of PLANETS) {
-    const r=AU*p.au;
-    const apparent=r*f.zoom;
+    const apparent=AU*(p.id==='moon'?p.parentDistance:p.au)*f.zoom;
     if(apparent<3||apparent>f.h*25)continue;
-    ctx.lineWidth=.88;
-    ctx.strokeStyle='rgba(163,196,248,'+a*(p===f.inner?.66:.29)+')';
+    ctx.lineWidth=p===f.inner?1.28:.95;
+    ctx.strokeStyle='rgba(164,200,245,'+a*(p===f.inner?.75:.38)+')';
     ctx.beginPath();let line=false;
-    for(let i=0;i<=256;i++) {
-      const theta=i*Math.PI/128;
-      const s=f.project([r*Math.cos(theta),r*Math.sin(theta),0],12);
-      if(!s||Math.hypot(s.x-f.cx,s.y-f.cy)<globeRadius(f)+1){line=false;continue}
+    for(const pos of p.track) {
+      const s=f.project(pos,12);
+      if(!s){line=false;continue}
       if(!line)ctx.moveTo(s.x,s.y);else ctx.lineTo(s.x,s.y);
       line=true;
     }
@@ -323,10 +449,10 @@ const angleType=(o,L)=>{
   if(o.id==='cyg')return [1,1];
   if(o.id==='solar-system')return [1,-1];
   if(o.id==='milky-way')return [-1,-1];
-  return offsetSet[(o.seed||o.index||0)%4];
+  return offsetSet[(o.index||0)%4];
 };
 export class Overlays {
-  constructor(atlas,go) {
+  constructor(atlas,go,info,detail) {this.info=info;this.detail=detail;
     this.atlas=atlas;this.go=go;
     this.pins=[];this.targets=[];this.visible=true;
     this.ctx=$('orbits').getContext('2d');
@@ -341,60 +467,91 @@ export class Overlays {
     const node=el('button','pin'),caption=el('span','caption'),dot=el('span','dot'),line=el('span','leader');
     node.append(line,dot,caption);
     const entry={node,caption,dot,line};
-    node.onclick=e=>{e.stopPropagation();this.go(entry.item)};
+    node.onclick=e=>{e.stopPropagation();entry.detail?this.detail(entry.item):entry.info?this.info(entry.item):this.go(entry.item)};
     $('markers').append(node);this.pins.push(entry);
     return entry;
   }
+
   update(f,immersive){
     const {w,h,scope:L}=f,small=w<=680||h<541;
     const show=this.visible&&!immersive;
     this.ctx.clearRect(0,0,w,h);
-    if(!immersive)drawOrbitLines(f,this.ctx,show);
-    let n=0;this.targets=[];
+    if(show)drawOrbitLines(f,this.ctx);
+    let n=0;this.targets=[];this.marks=[];
     const rects=[],upper=(small?60:85);
-    const bottom=h-(h<=540?90:w<=860?209:158);
-    const close=lensFade(f)>.16||globeRadius(f)>Math.min(h,w)*.132;
-    const maxCount=small?6:9;
-    if(!close&&!f.flying){
-      const marks=picksFor(f,this.atlas);
-      for(const o of marks) {
-        const p=f.project(o.pos,3.95);
+    const bottom=h-(h<=540?90:w<=680&&f.plate?h<731?225:262:w<=860?209:147);
+    const photo=f.plate?.alpha>.49?f.plate:null;
+    if(photo&&show&&!f.flying){
+      const rect=$('origin').getBoundingClientRect();
+      if(rect.width)rects.push({l:rect.left,r:rect.right,top:rect.top,b:rect.bottom,px:-100,py:-100});
+    }
+    const maxCount=photo?(small?3:5):small?6:9;
+    if(!f.flying){
+      if(photo&&show){
+        const {dots}=photo;
+        this.marks=dots;
+        if(!photo.sky&&dots.length){
+          const ctx=this.ctx;
+          ctx.strokeStyle='rgba(127,225,255,.77)';ctx.lineWidth=1.1;ctx.beginPath();
+          const count=Math.min(dots.length,small?42:115);
+          const bins=new Set();
+          for(let j=0,k=0;j<dots.length&&k<count;j++){
+            const p=dots[j].p,cell=Math.floor(p.x/22)+'-'+Math.floor(p.y/22);
+            if(bins.has(cell))continue;
+            bins.add(cell);
+            const r=photo.zoom<2?3:4;
+            ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);k++;
+          }
+          ctx.stroke();
+        }
+      }
+      const marks=photo?photo.marks:picksFor(f,this.atlas).map(o=>({o,p:f.project(o.pos,4.9)}));
+      for(const mark of marks) {
+        const {o,p}=mark;
         if(!p||p.x<-12||p.x>w+12||p.y<-12||p.y>h+12)continue;
-        if(o.kind==='planet'&&o.au*AU*f.zoom<4)continue;
-        if(o.kind==='planet'&&o===f.inner&&globeRadius(f)>8)continue;
-        if(o===SUN&&L<-5.26&&f.inner===SUN)continue;
-        if(o===f.inner&&o!==SUN&&globeRadius(f)>15)continue;
-        if(o===HOLES[0]&&L<1.3&&o===f.inner)continue;
-        if(o.simulated&&o!==f.inner&&p.depth<-.72)continue;
-        if(o.kind==='star'&&o!==SUN&&f.host===MW&&!o.simulated&&mag(sub(o.pos,f.pos))>f.span*1.37)continue;
-        if(o.kind==='galaxy'&&mag(sub(o.pos,f.pos))>f.span*1.1)continue;
-        this.targets.push({p,o});
+        if(!photo){
+          if(o.kind==='planet'&&(o.id==='moon'?o.parentDistance:o.range)*AU*f.zoom<4)continue;
+          if(o.kind==='star'&&o!==SUN&&f.host===MW&&mag(sub(o.pos,f.pos))>f.span*1.57)continue;
+          if(o.kind==='galaxy'&&mag(sub(o.pos,f.pos))>f.span*1.44)continue;
+          if(o===SUN&&L>5.25||o.kind==='view'&&L>9.25)continue;
+        }
+        if(!photo||show)this.targets.push({p,o,role:mark.role});
         if(!show||n>=maxCount||p.x<17||p.x>w-20||p.y<upper-7||p.y>bottom+10)continue;
-        const feature=L>3.55&&L<5.23&&f.host===MW;
-        const prime=feature||L>8.7||o===HOLES[1]||(o.kind==='galaxy'&&(o===MW||o.m===31))||o===SUN&&L>-1.4;
+        const feature=!!photo||L>3.55&&L<5.23&&f.host===MW;
+        const prime=mark.prime??(feature||L>8.7||o===HOLES[1]||(o.kind==='galaxy'&&(o===MW||o.m===31))||o===SUN&&L>-1.4);
         const priority=prime||o.kind==='planet';
-        if(o.simulated&&n>=3)continue;
-        if(L>8.45&&n>0)continue;
-        if(L>=5.23&&L<7.48&&n>=(small?4:7))continue;
-        if(n>1&&L>5.4&&o.m===-1&&!o.prominent)continue;
-        if(o.kind==='star'&&!o.simulated&&o!==SUN&&n>4&&!/[\u4e00-\u9fff]/.test(o.name))continue;
+        if(!photo&&L>8.45&&n>=(small?1:3))continue;
+        if(!photo&&L>=5.23&&L<7.48&&n>=(small?4:7))continue;
+        if(!photo&&n>1&&L>5.4&&o.m===-1&&!o.prominent)continue;
+        if(o.kind==='star'&&o!==SUN&&n>4&&!/[\u4e00-\u9fff]/.test(o.name))continue;
         const ox=p.x,oy=p.y;
         if(rects.some(b=>Math.hypot(ox-b.px,oy-b.py)<(small?(priority?10:44):(priority?27:59))))continue;
         if(rects.some(b=>ox>b.l-4&&ox<b.r+4&&oy>b.top-3&&oy<b.b+3))continue;
-        const length=feature?(small?33:clamp(w*.051,48,90)):prime?(small?24:45):(small?13:24);
-        const name=o.simulated?'模拟恒星':o.name;
-        const hot=o===SUN||o===view('solar-system')||o===MW||o===view('supercluster');
+        const length=feature?(small?36:clamp(w*.059,55,100)):prime?(small?24:45):(small?13:24);
+        const name=mark.label||(o.catalog?o.kind==='quasar'?'SDSS · z '+o.redshift.toFixed(2):'2MRS · z '+o.redshift.toFixed(3):o.name);
+        const hot=o===SUN||o===HOLES[0]||o===view('solar-system')||o===MW||o.id==='hubble-v1'||o===view('supercluster')||mark.role==='info'||mark.role==='detail';
         const textWidth=(small?11:13)*[...name].reduce((v,x)=>v+(x.charCodeAt(0)>255?1.05:.65),0)+(prime?35:17);
         const choices=[angleType(o,L),...offsetSet];
-        if(feature&&small&&o===view('solar-system'))choices.unshift([-1,-1]);
         if(feature&&small&&o===HOLES[2])choices.unshift([-1,1]);
+        if(feature&&o===HOLES[0])choices.unshift([-1,1]);
+        if(feature&&mark.role==='info')choices.unshift([1,-1],[1,1]);
+        if(feature&&o.id==='saturn'&&mark.role==='detail'){
+          choices.unshift([-.32,-1.9],[-.7,-1.5]);
+          if(small)choices.unshift([-.82,-2.62],[-1,-2.18]);
+        }
+        if(feature&&o.id==='pluto'&&mark.role==='detail'){
+          choices.unshift([1.9,-1.6],[1.36,-1.42],[-.29,-2.25]);
+          if(small)choices.unshift([-.84,-Math.min(6.4,h/134)],[-.76,-4.3]);
+        }
+        if(feature&&o.id==='hubble-v1')choices.unshift([1,1]);
+        if(photo?.key==='pluto-ice')choices.unshift([-.44,-1.22]);
         let found;
         for(const [dx,dy] of choices){
           const px=dx*length*(dy===0?1.07:1),py=dy*length*(feature?.92:.8);
-          const boundX=ox+px+Math.min(dx,0)*textWidth;
+          const boundX=ox+px+(dx<0?-textWidth:0);
           const top=oy+py-(small?13:17);
           const rect={l:boundX,r:boundX+textWidth,top,b:top+(small?26:34),px:ox,py:oy};
-          const limit=w-(oy+py>h*.24&&oy+py<h*.65?(small?50:96):9);
+          const limit=w-(photo&&w<=680&&h>540?7:oy+py>h*.24&&oy+py<h*.65?(small?50:96):9);
           if(rect.l<7||rect.r>limit||rect.top<upper||rect.b>bottom)continue;
           if(rects.some(b=>!(rect.l>b.r+5||rect.r<b.l-5||rect.top>b.b+5||rect.b<b.top-5)))continue;
           if(rects.some(b=>b.px>rect.l-12&&b.px<rect.r+12&&b.py>rect.top-10&&b.py<rect.b+10))continue;
@@ -405,12 +562,13 @@ export class Overlays {
         const entry=this.marker(n++);
         const {node,line,caption}=entry;
         const {px,py}=found;
-        if(entry.item!==o) {
+        entry.detail=mark.role==='detail';entry.info=mark.role==='info'||entry.detail;
+        if(entry.item!==o||caption.textContent!==name) {
           caption.textContent=name;entry.item=o;
-          node.setAttribute('aria-label','飞向'+o.name);
+          node.setAttribute('aria-label',entry.detail?'打开'+name+'近照':entry.info?'查看'+name+'的档案':'飞向'+o.name);
         }
         node.hidden=false;
-        node.className='pin'+(prime?' prime':'')+(hot?' hot':'')+(px<0?' left':'');
+        node.className='pin'+(prime?' prime':'')+(hot?' hot':'')+(px<0?' left':'')+(entry.info?' info':'');
         node.style.transform='translate3d('+ox.toFixed(1)+'px,'+oy.toFixed(1)+'px,0)';
         line.style.width=Math.hypot(px,py)+'px';
         line.style.transform='rotate('+Math.atan2(py,px)+'rad)';
@@ -420,37 +578,52 @@ export class Overlays {
     for(let i=n;i<this.pins.length;i++)this.pins[i].node.hidden=true;
   }
   pick(f,x,y,radius=11){
-    if(!f||f.flying||lensFade(f)>.22)return;
+    if(!f||f.flying)return;
     const {atlas}=this;
     let choice,best=radius;
-    for(const {p,o} of this.targets){
+    for(const {p,o,role} of this.targets){
       const d=Math.hypot(p.x-x,p.y-y);
-      if(d<best){choice=o;best=d}
+      if(d<best){choice=role==='detail'?{detail:o,name:o.name}:role==='info'?{info:o,name:o.name}:o;best=d}
     }
     if(choice)return choice;
-    if(f.L<-.84||f.L>9.1)return;
-    // Project catalog points in place for hit testing, without per-star JS objects.
-    let winner=-1;
-    const local=f.L<3.62&&mag(f.pos)<f.span*5;
-    if(!local&&f.L<4.67)return;
-    const n=local?atlas.n:atlas.galaxies.length;
-    const ri=f.right,up=f.up,b=f.front,ref=f.pos,range=f.span*(local?4.6:5.7);
-    const xx=x-f.cx,yy=f.cy-y;
-    for(let i=0;i<n;i++){
-      const a=local?atlas.f:atlas.galaxies[i].pos,j=local?i*7+3:0;
-      const X=a[j]-ref[0],Y=a[j+1]-ref[1],Z=a[j+2]-ref[2];
-      if(Math.abs(X)>range||Math.abs(Y)>range||Math.abs(Z)>range)continue;
-      const h=b[0]*X+b[1]*Y+b[2]*Z;
-      const d=f.span-h/EYE;
-      if(d<f.span*.15||h< -range)continue;
-      const fact=f.h/d;
-      const dx=fact*(X*ri[0]+Y*ri[1]+Z*ri[2])-xx;
-      if(Math.abs(dx)>best)continue;
-      const dy=fact*(X*up[0]+Y*up[1]+Z*up[2])-yy;
-      const err=Math.sqrt(dx*dx+dy*dy);
-      if(err<best){best=err;winner=i}
+    if(f.plate?.alpha>.49){
+      for(const {p,o} of this.marks){
+        const d=Math.hypot(p.x-x,p.y-y);
+        if(d<best){choice=o;best=d}
+      }
+      return choice;
     }
-    if(winner<0)return;
-    return local?atlas.star(winner):atlas.galaxies[winner];
+    // Apply the same perspective and sky projection as the GPU without
+    // instantiating 100,000 individual JS objects for every pointer motion.
+    const ri=f.right,up=f.up,b=f.front,ref=f.pos;
+    const xx=x-f.cx,yy=f.cy-y;
+    const scan=(a,n,stride,start,reach,sky,get)=>{
+      if(!n)return;
+      let winner=-1;
+      const cutoff=f.span*reach;
+      for(let i=0;i<n;i++){
+        const v=a||atlas.galaxies[i].pos,j=i*stride+start;
+        const X=v[j]-ref[0],Y=v[j+1]-ref[1],Z=v[j+2]-ref[2];
+        const d2=X*X+Y*Y+Z*Z;
+        const bg=sky&&d2>cutoff*cutoff*.83*.83;
+        if(!bg&&d2>cutoff*cutoff)continue;
+        const h=b[0]*X+b[1]*Y+b[2]*Z;
+        if(bg?h>=0:h>=f.span*2.73)continue;
+        const fact=f.h/(bg?-h/1.25:f.span-h/EYE);
+        const dx=fact*(X*ri[0]+Y*ri[1]+Z*ri[2])-xx;
+        if(Math.abs(dx)>best)continue;
+        const dy=fact*(X*up[0]+Y*up[1]+Z*up[2])-yy;
+        const err=dx*dx+dy*dy;
+        if(err<best*best){best=Math.sqrt(err);winner=i}
+      }
+      if(winner>=0)choice=get(winner);
+    };
+    if(f.scope<5.47&&(mag(f.pos)<37000||mag(f.pos)/f.span<5))scan(atlas.f,atlas.n,7,3,7,mag(f.pos)<1&&f.scope<2.8,i=>atlas.star(i));
+    if(f.scope>5.05&&f.scope<10.22){
+      scan(null,atlas.galaxies.length,0,0,5.6,false,i=>atlas.galaxies[i]);
+      if(atlas.twomrs)scan(atlas.twomrs.xyz,atlas.twomrs.n,3,0,5,false,i=>atlas.twomrs.object(i));
+    }
+    if(f.scope>8.24&&atlas.qsos)scan(atlas.qsos.xyz,atlas.qsos.n,3,0,5.5,false,i=>atlas.qsos.object(i));
+    return choice;
   }
 }

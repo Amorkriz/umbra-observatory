@@ -1,0 +1,53 @@
+// node tools/offline.mjs [output-directory] [optional QR image]
+import fs from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {resolve,join,extname,relative,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const site=existsSync(join(root,'dist/index.html'))?join(root,'dist'):root;
+const out=resolve(process.argv[2]||'build/UMBRA');
+if(out===resolve(site)||out===resolve(root)||out.startsWith(join(site,'assets')+sep))throw Error('Use a separate output folder');
+await fs.mkdir(out,{recursive:true});
+const types={'.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json','.bin':'application/octet-stream','.mp3':'audio/mpeg'};
+const folder=join(site,'assets'),media={};
+for(const entry of (await fs.readdir(folder,{recursive:true})).sort()){
+  const kind=types[extname(entry)];
+  if(!kind)continue;
+  const file=join(folder,entry);
+  const key=relative(folder,file).split(sep).join('/');
+  media[key]='data:'+kind+';base64,'+(await fs.readFile(file)).toString('base64');
+}
+// Data URLs also keep saved captures origin-clean in file:// mode.
+await fs.writeFile(join(out,'media.js'),'globalThis.umbraMedia='+JSON.stringify(media)+';\n');
+const bundle=await build({entryPoints:[join(site,'universe.js')],bundle:true,format:'iife',write:false,charset:'utf8',target:'es2022'});
+const code=bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const css=await fs.readFile(join(site,'universe.css'),'utf8');
+for(const name of ['index','blackhole']){
+  let html=await fs.readFile(join(site,name+'.html'),'utf8');
+  html=html.replace(/\s*<link rel="(?:modulepreload|preload)"[^>]+>/g,'').replace(/\s*<meta property="og:[^>]+>/g,'')
+    .replace(/<script type="module" src="\.\/universe\.js[^"]*"><\/script>/,'')
+    .replace(/<link rel="stylesheet" href="\.\/universe\.css[^"]*">/,()=>'<style>'+css+'</style>');
+  for(const file of ['space-grotesk.woff2','umbra.svg','galaxy-cover.jpg'])html=html.replaceAll('./assets/'+file,media[file]);
+  html=html.replace('</body>',()=>'<script src="./media.js"></script>\n<script>'+code+'</script></body>');
+  if(html.includes('type="module"')||!html.includes('src="./media.js"'))throw Error('Check offline entry points');
+  await fs.writeFile(join(out,name+'.html'),html);
+}
+await fs.mkdir(join(out,'assets'),{recursive:true});
+for(const name of ['LICENSE','DATA.md','OBSERVATIONS.md'])await fs.copyFile(join(root,name),join(out,name));
+await fs.copyFile(join(site,'assets/space-grotesk-license.txt'),join(out,'assets/space-grotesk-license.txt'));
+if(process.argv[3])await fs.copyFile(process.argv[3],join(out,'UMBRA-Universe-QR.png'));
+const text=[
+  'UMBRA · 宇宙观测站   /   观测影像离线版 3.0.0','',
+  '完整解压 UMBRA 文件夹，用浏览器打开 index.html。请将 media.js 与两个 HTML 文件放在同一目录。',
+  '拖动照片可平移，滚轮或双指可缩放。按 / 搜索“土星”“爱心”“M31”或天体编号。',
+  '点卡西尼环缝或汤博区的标记可切换到局部近照。点击左下角天体名称查看观测信息。',
+  '按 L 开关标注，按 R 复位，按 I 查看档案，按空格轮播精选影像。blackhole.html 是黑洞专题。','',
+  '离线包内置 77 张观测影像、星表与星历。没有独立照片的天体会标出全天图方向或所在星场。',
+  '在线版本可按坐标调取 2MASS 和 SDSS 天区。外部资料页和分享链接需要联网。',
+  '代码许可见 LICENSE。影像署名及观测资料见 OBSERVATIONS.md。数据与许可见 DATA.md。','',
+  '在线观测  https://cogniflux.me/universe/',
+  '开源项目  https://github.com/Amorkriz/umbra-observatory',''
+];
+await fs.writeFile(join(out,'使用说明.txt'),text.join('\n'));
+console.log('Offline prepared',out,Object.keys(media).length,'resources');

@@ -1,30 +1,58 @@
-# 星表、模拟与素材
+# 观测数据与使用说明
 
-## 数据来源
+图上的星点来自星表和星历。星图坐标、相机过渡、点的亮度和屏幕尺寸用于导航。独立影像采用观测机构发布的完整画幅，切换到照片后显示相对初始取景的放大倍率。不同照片具有各自的观测日期、视角和角分辨率。放大不会增加仪器原本没有记录到的细节。
+
+## 星表
 
 | 数据 | 取用和改动 | 来源与许可 |
 | --- | --- | --- |
 | `assets/stars.bin`、`assets/names.json` | 保留 109,399 条有可用距离的记录。选取位置、星等、色指数、光谱与名称，转换坐标和单位，量化并压缩字段。太阳和天鹅座 X-1 独立处理，排除类星体 3C 273。 | David Nash / Astronexus，[HYG 4.1](https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `assets/galaxies.json` | 9,822 个 OpenNGC 星系，转换赤经、赤纬，选取分类、角直径、红移及标识。约 0.003 到 0.15 红移区间使用低红移近似。另为梅西耶星系指定近似距离。 | Mattia Verga，[OpenNGC](https://github.com/mattiaverga/OpenNGC/tree/d839b002484f4de9b3c3ead060df2bf12bc1e072)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| 同一星系文件中的近邻矮星系 | 235 条 LVDB 记录。按名称去重，保留已确认星系及距离，使用投影半光半径的四倍作为绘制尺度。 | Andrew B. Pace (2025)，[Local Volume Database](https://github.com/apace7/local_volume_database/tree/bf062cd32c926241e64ec98e15a84917f2ae1493)，[论文与方法](https://doi.org/10.33232/001c.144859)，原数据 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `assets/galaxies.json` | 9,825 个 OpenNGC 星系，转换赤经、赤纬，选取分类、角直径、红移及标识。约 0.003 到 0.15 红移区间使用低红移近似。另为梅西耶星系指定近似距离。 | Mattia Verga，[OpenNGC](https://github.com/mattiaverga/OpenNGC/tree/d839b002484f4de9b3c3ead060df2bf12bc1e072)，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| 同一星系文件中的近邻矮星系 | 235 条 LVDB 记录。按名称去重，保留已确认星系及距离，使用投影半光半径的四倍辅助取景。 | Andrew B. Pace (2025)，[Local Volume Database](https://github.com/apace7/local_volume_database/tree/bf062cd32c926241e64ec98e15a84917f2ae1493)，[论文与方法](https://doi.org/10.33232/001c.144859)，原数据 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 本项目中上述三个经过筛选、合并和转换的星表文件均以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享。重新分发时请保留原作者、来源、许可链接和改动说明，并按相同许可分享改编数据。原始 CC0 数据的使用不受影响。
 
-## 可复现的转换
+| 扩展星表 | 数据文件 | 收录方法 |
+|---|---|---|
+| [Gaia DR3 造父变星](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=I/358/vcep) | `assets/cepheids.json` | 15,021 条。保留原始 Source ID 字符串、ICRS 位置、分类、变光周期、模式、G 波段平均星等及第一频率。采用 PF，有缺失时取 P1O。34 条两者均缺的记录保留空值，展示目录给出的第一频率。|
+| [2MASS Redshift Survey](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/ApJS/199/26/table3) | `assets/2mrs.bin` | 从 44,599 条中取 cz ≥ 1,000 km/s 的记录，剔除与主星系表方向相差小于约 1 角分的点，得到 35,573 条。角距筛选会漏掉一些投影靠近但实为不同的天体。|
+| [SDSS DR16Q](https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=VII/289/dr16q) | `assets/dr16q.bin` | 从 750,414 条光谱类星体记录按名称排序，每 12 行取一行并保留 0.04 ≤ z ≤ 7.5，得到 62,532 条。颜色按红移编码，空白方向可能缺乏覆盖。|
 
-运行 `python3 tools/build_catalog.py` 可下载固定版本并重新生成数据。也可以把三个原始 CSV 文件分别命名为 `hyg.csv`、`ngc.csv` 和 `dwarf.csv`，执行 `python3 tools/build_catalog.py /path/to/csv-directory`。脚本核验内容，默认把输入缓存在被 Git 忽略的 `tools/catalog-input/`。运行 `node tools/check.mjs` 可核对输出条数和主要天体的位置。
+232,585 是上述目录记录数之和。跨表可能存在同一天体，取样与观测窗口均不完整。不要据此推断整个宇宙的天体总数或真实密度。太阳系天体和三个黑洞观测目标单独列出。
 
-- 坐标原点位于太阳，长度单位为光年。先由赤道坐标转到银道坐标，再一起反转 X 和 Y 轴。+Z 朝北银极，银河中心近似取 (−27000, 0, 0)。图中不同星系的局部盘面倾角为展示参数。
-- 恒星文件每条为 28 字节小端记录，对应 Python `struct` 格式 `<IIIfffhbB`。前三个无符号整数是 HYG、HIP、HD 编号，三个浮点数是位置。随后存视星等乘 100、B−V 色指数乘 40 和简化光谱编码。缺失色指数记为 −128。名称文件按恒星记录的零基下标关联。
-- 星系文件每行依次为名称、梅西耶编号、三维位置、显示直径、形态分类、红移、星座缩写。梅西耶编号为 −1 表示 LVDB，0 表示其他 NGC / IC。一般星系用 `cz / H₀` 估距，H₀ 取 70 km/s/Mpc。未校正本动与宇宙学效应，近距及红移较大时误差尤其明显。字母 M 对应的 39 个星系参考 [NASA 哈勃梅西耶星表](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/)，M87 采用 [ESO 的 EHT 介绍](https://www.eso.org/public/news/eso1907/) 中的约数。
-- 温度按 [Ballesteros 的 B−V 近似](https://arxiv.org/abs/1201.1809) 估算。亮度、光色、表面纹理、放大到可点击的星点和恒星半径为示意。缺少色指数时用中性暖色。
-- 共用一个简化的轨道平面。行星采用平均轨道半径、示意相位及近似尺寸。可参见 NASA 的[行星资料](https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/)、[太阳资料](https://science.nasa.gov/sun/facts/)、[柯伊伯带](https://science.nasa.gov/solar-system/kuiper-belt/facts/)和[奥尔特云](https://science.nasa.gov/solar-system/oort-cloud/facts/)。奥尔特云仍为推测中的结构。
-- 远处星系的恒星、背景星野、星团和[大尺度宇宙网](https://science.nasa.gov/universe/galaxies/large-scale-structures/)由程序绘制。星系外观和宇宙网不对应观测照片或完整巡天。视野读数是焦点平面上的垂直跨度。
-- 黑洞按非旋转史瓦西模型绘制，未求解磁流体或辐射输运。质量和距离参考 [ESO 人马座 A*](https://www.eso.org/public/news/eso2208/)、[ESO M87*](https://www.eso.org/public/news/eso1907/) 和 [Miller-Jones 等关于天鹅座 X-1 的研究](https://arxiv.org/abs/2102.09091)。
+### 坐标和距离
 
-## 美术、声音与字体
+- 原点位于太阳，距离以光年表示。由 ICRS 转到银道坐标后同时反转 X 和 Y 轴。+Z 朝北银极，银心导航锚点约为 (−27000, 0, 0)。星图的视野是焦点平面上的垂直跨度。远于近景裁剪范围的星野使用相机所在位置的视线方向投影。
+- 恒星文件每行 28 字节，小端格式 `<IIIfffhbB`。字段依次为 HYG、HIP、HD 编号，三维位置，视星等乘 100，B−V 色指数乘 40，简化光谱编码。缺失色指数以 −128 标识，显示中性颜色。以 [Ballesteros 近似](https://arxiv.org/abs/1201.1809) 估算温度，未测颜色的对象不显示估算温度。星点色彩与亮度用于帮助辨认。
+- 主星系表依次记录名称、梅西耶编号、三维位置、用于取景的直径、形态分类、红移和星座缩写。编号 −1 指 LVDB，0 指其他 NGC / IC。大部分星系按低红移近似 cz/H₀ 估距，H₀ 取 70 km/s/Mpc。近邻星系的本动以及较高红移的宇宙学效应都会带来偏差。
+- 39 个梅西耶星系的距离采用 [NASA 哈勃梅西耶星表](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/)等发布的约数。M87 采用 [ESO 的 EHT 资料](https://www.eso.org/public/news/eso1907/)给出的约 5,500 万光年。另单列 [NGC 253](https://www.eso.org/public/images/eso1025a/)、[NGC 5128](https://science.nasa.gov/image-article/apod-2015-november-19-centaurus-a/) 和 [NGC 5866](https://science.nasa.gov/photojournal/nasas-spitzer-spots-a-perfectly-sideways-galaxy/) 的近似距离。M102 是 NGC 5866 的常用候选对应体，可用两种编号搜索。
+- 两个红移目录每行 20 字节，小端 `<iiIii`。赤经和赤纬按微度保存，第三列为 2MRS 的 cz（km/s）或 DR16Q 的 z 乘 10⁶。最后两列保存目录名的数字，赤纬数字绝对值加 1 以保留负零方向。使用 [Planck 2018](https://arxiv.org/abs/1807.06209) 的平直 ΛCDM 参数 H₀ = 67.4 km/s/Mpc、Ωₘ = 0.315，对 1/E(z) 积分得到近似径向共动距离。未校正本动、辐射贡献与参考系差异。光行时间和共动距离是不同量。
 
-- 地球表面为 NASA Scientific Visualization Studio / Eric Sokolowsky 的 [Blue Marble 地球镶嵌图](https://science.nasa.gov/svs/blue-marble-a-seamless-image-mosaic-of-the-earth-wms/)，从 2048 × 1024 PNG 转为 WebP。云层与大气由着色器生成。复用 NASA 素材请参阅 [NASA 媒体使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)。本站与 NASA 无隶属关系。
-- Space Grotesk 采用 SIL Open Font License 1.1，完整许可随附于 [space-grotesk-license.txt](assets/space-grotesk-license.txt)。
-- 银河密度图和星空背景使用图像生成工具制作。星盘的体积、尘埃、单独星点、表面发光和黑洞光路均在本地计算。吸积盘流场由 `tools/plasma.mjs` 生成。封面、缩略图和黑洞预览取自渲染器。站点所附环境音由 Sound 生成并处理为无缝循环，默认关闭。
-- 原创软件和文档按 [MIT](LICENSE) 许可提供。上述第三方数据、字体和 NASA 图像保留各自适用条款。其他随站的生成素材可以与项目一起运行和分发。
+### 星场标定
+
+- [ESO 全天银河图](https://www.eso.org/public/images/eso0932a/)由地面观测拼接。使用 3,618 个 HYG 亮星匹配点拟合刚体旋转和等距圆柱投影的零点。6000 × 3000 像素图上的内点拟合残差约为每轴 1 像素。它适合浏览和方向定位，亮斑混合与拼接误差会限制精度。
+- 仙女座星系、三角座星系、大麦哲伦云、小麦哲伦云的画幅分别覆盖 322、185、4,227、4,552 个 Gaia 目录坐标。采用原图 AVM 的天球投影参数，再校正局部残差。系统只显示部分圆圈，缩放后可以选择更多对象。坐标是 ICRS，Gaia 参考历元为 J2016.0，未对不同观测时刻做逐星自行改正。
+- 方向重合不能单独证明星系成员身份，也不保证每一颗变星能在该图中分辨。没有把变星撒入假定的三维星系盘面。用星系中心作导航锚点，在照片上按照记录的赤经和赤纬投影。仙女座的 [V1 星场](https://esahubble.org/images/ann1110a/)可对照 [NASA 方位与比例尺图](https://science.nasa.gov/asset/hubble/compass-and-scale-image-of-cepheid-variable-v1-in-m31/) 与 Gaia DR3 381169658804170880。
+- 有独立照片时直接使用内置文件。其他目标在线按目录坐标向 [CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits) 请求 2MASS 近红外图，类星体请求 [SDSS SkyServer](https://skyserver.sdss.org/dr18/) 视场。会向相应服务发送中心天球坐标、视场和尺寸。目标过暗、饱和、周围拥挤或巡天缺失时不一定可辨。离线包不自动请求这些服务，缺图时以全天图定位。
+
+## 太阳系与黑洞
+
+- 八大行星及冥王星采用相对太阳的几何位置，月球相对地球计算后放入同一坐标系。数据来自 [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html) 的 ICRF 矢量表，单位 AU，时刻为 2026 年 12 月 27 日 00:00 TDB。每条轨迹连起约一个公转周期的 241 个星历点，未强制首尾相接。月球轨迹平移到该时刻的地心位置。这里显示星历给出的几何位置，不能用于实时观测、导航或预报。
+- 直径和平均轨道尺度参考 [NASA 行星资料](https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/)、[冥王星](https://science.nasa.gov/dwarf-planets/pluto/facts/)、[月球](https://science.nasa.gov/moon/facts/) 与[太阳](https://science.nasa.gov/sun/facts/)。未直接观测到的[奥尔特云](https://science.nasa.gov/solar-system/oort-cloud/facts/)没有加入虚构粒子。
+- [人马座 A*](https://www.eso.org/public/news/eso2208/) 和 [M87*](https://www.eso.org/public/news/eso1907/) 使用 EHT 的毫米波干涉重建图和偏振图。亮度和线条分别代表辐射强度与偏振方向。[天鹅座 X-1](https://arxiv.org/abs/2102.09091) 使用钱德拉 X 射线影像，不能分辨黑洞阴影。
+
+## 复现
+
+1. 执行 `python3 tools/build_catalog.py` 下载并按固定提交和 SHA-256 核验三个基础目录。可传入本地原始 CSV 文件夹。
+2. 执行 `python3 tools/surveys.py` 经 VizieR 下载扩展星表。脚本中保留表名、字段与筛选规则。也可传入存放同名 TSV 文件的目录。
+3. 执行 `python3 tools/horizons.py` 串行请求 [Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)。星历服务日后更新可能改变末位数字。以上工具默认在 `tools/catalog-input/` 下缓存原始响应。
+4. 执行 `node tools/check.mjs` 离线验证坐标、星表、星历、别名、相机路径、图像文件及署名。影像来源和保留的 WCS 参数见 [observations.js](observations.js)。[校验清单](tools/images.json) 保存了原始下载文件和 WebP 转码文件的 SHA-256。可将原始文件按影像标识符命名，再用 `node tools/observations.mjs --source-dir 文件夹` 核验。
+
+## 致谢与许可
+
+- 影像及缩略图的作者、原图、观测资料和使用条款见 [OBSERVATIONS.md](OBSERVATIONS.md)。保留原始色彩处理，允许按屏幕缩放和裁切取景。ESO 与 ESA/Hubble 的材料按各资料页及其许可说明使用，NASA 与合作机构作品按各自政策署名。本站与这些机构无隶属或背书关系。
+- Gaia 数据由欧洲空间局 [Gaia 任务](https://www.cosmos.esa.int/gaia)提供并由 [DPAC](https://www.cosmos.esa.int/web/gaia/dpac/consortium) 处理。各国机构通过 Gaia 多边协议支持 DPAC。参见 [Gaia 致谢说明](https://www.cosmos.esa.int/web/gaia-users/credits)、[Gaia DR3 造父变星研究](https://arxiv.org/abs/2206.06212)及[字段定义](https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_variability_tables/ssec_dm_vari_cepheid.html)。
+- [2MASS](https://irsa.ipac.caltech.edu/Missions/2mass.html) 由马萨诸塞大学和加州理工学院 IPAC 联合开展，NASA 与 NSF 提供经费。[2MRS](https://arxiv.org/abs/1108.0669) 见 Huchra 等人的目录。HiPS 图层由 CNRS / Université de Strasbourg（CDS）制作，适用 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
+- [SDSS DR16Q](https://arxiv.org/abs/2007.09001) 见 Lyke 等人的光谱目录。感谢 Sloan Digital Sky Survey 及其参与机构，详见 [SDSS 数据及图像使用说明](https://www.sdss.org/collaboration/image-use-policy/)。本项目使用了法国斯特拉斯堡 CDS 的 [VizieR 目录服务](https://vizier.cds.unistra.fr/)。
+- Space Grotesk 依 [SIL Open Font License 1.1](assets/space-grotesk-license.txt) 提供。可选的环境音由 Sound 生成并制作成循环，默认关闭，属于配乐，并非天文观测信号。
+- 原创软件和文档按 [MIT](LICENSE) 开源。代码许可不替代上述资料和第三方素材各自的许可。
