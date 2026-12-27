@@ -1,4 +1,4 @@
-@font-face{font-family:Space;src:url(./space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Space;src:url(./assets/space-grotesk.woff2) format('woff2');font-weight:300 700;font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f5f6fa;--quiet:#b6bbc7;--faint:#9399a7;--gold:#ffbd7d;--line:rgba(216,224,241,.205);
@@ -31,7 +31,7 @@ h1,h2,h3,p{margin:0}
 #space{opacity:0;pointer-events:none;display:block;transition:opacity .35s}
 .live #space{opacity:1}
 #poster{transform-origin:50% 44.6%;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 91%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
-#viewport{background:#040609 url("./milky-way.webp") center/cover no-repeat}
+#viewport{background:#040609 url("./assets/milky-way.webp") center/cover no-repeat}
 .live #viewport{background:#030406}
 .shade{pointer-events:none;background:
   linear-gradient(180deg,rgba(1,3,7,.57),rgba(2,5,9,0) 18%,transparent 68%,rgba(3,5,9,.44) 83%,rgba(2,4,8,.86) 100%),
@@ -299,3 +299,6 @@ h1{font-size:clamp(2.375rem,3.32vw,3.875rem);font-weight:500;letter-spacing:.021
  .marker{line-height:1.2}
 }
 @media(prefers-reduced-motion:reduce){.wave i{transform:none}}
+#toAtlas{display:inline-flex;align-items:center;gap:7px;top:calc(var(--top) + 64px);left:var(--left);font-size:13px;padding:8px 14px;border-radius:24px;text-decoration:none;color:var(--ink)}
+#toAtlas:hover{border-color:#ffbd7da1}
+@media(max-width:690px),(max-height:520px){#toAtlas{top:calc(var(--top) + 48px);font-size:11px;padding:6px 11px}}

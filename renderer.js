@@ -3,7 +3,7 @@ import * as shaders from './shaders.js';
 
 function loadImage(path) {
   const img=new Image();
-  img.src=path;
+  img.src=globalThis.umbraMedia?.[path.split('/').pop()]||path;
   return img.decode().then(()=>img);
 }
 
@@ -28,7 +28,7 @@ export class Lens {
   }
   async init() {
     const gl=this.gl;
-    const images=Promise.all([loadImage('./milky-way.webp'),loadImage('./plasma.webp')]);
+    const images=Promise.all([loadImage('./assets/milky-way.webp'),loadImage('./assets/plasma.webp')]);
     this.programs={};
     for (let pass of ['lens','down','up','grade']) this.programs[pass]=this.link(shaders.vertex,shaders[pass]);
     const table=traceTable();
@@ -151,6 +151,13 @@ export class Lens {
       this.pass('up',next,{img:source.tex,hi:this.down[i].tex,stepSize:[.66/source.w,.66/source.h]});
       source=next;
     }
+    if(state.fade<1) {
+      const gl=this.gl;
+      gl.enable(gl.BLEND);
+      gl.blendColor(0,0,0,state.fade);
+      gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);
+    }
     this.pass('grade',null,{...shared,img:this.base.tex,bloom:source.tex,wide:this.down.at(-1).tex,amount:bloom,grain});
+    this.gl.disable(this.gl.BLEND);
   }
 }

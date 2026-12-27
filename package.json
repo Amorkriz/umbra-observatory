@@ -1,0 +1,11 @@
+{
+  "name": "umbra-observatory",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "A zoomable 3D atlas of stars, galaxies, planets and black holes.",
+  "scripts": {
+    "test": "node tools/check.mjs"
+  }
+}

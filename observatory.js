@@ -193,6 +193,7 @@ function turn(dx,dy){
 function selectTarget(next,initial=false){
   if(!initial&&next===index){resetCamera(true);return}
   index=next;
+  if($('toAtlas'))$('toAtlas').href='./index.html#'+catalog[index].id;
   const item=catalog[index];
   if(!initial){
     closeExplanation();
@@ -217,7 +218,7 @@ function selectTarget(next,initial=false){
   $('objectSource').textContent=item.source;
   $('objectSource').href=item.url;
   view.setAttribute('aria-label',item.name+' 的黑洞艺术模拟。可拖动旋转视角，用滚轮或双指缩放。');
-  if(!ready&&poster.getAttribute('src')!=='./'+item.id+'.webp')poster.src='./'+item.id+'.webp';
+  if(!ready&&poster.getAttribute('src')!=='./assets/'+item.id+'.webp')poster.src='./assets/'+item.id+'.webp';
   targets.forEach((target,i)=>{
     if(i===index)target.setAttribute('aria-current','true');else target.removeAttribute('aria-current');
   });
@@ -389,7 +390,7 @@ async function toggleSound(){
     if(next)await audioContext.resume();
     if(!player){
       $('sound').setAttribute('aria-busy','true');
-      const result=await fetch('./atmosphere.mp3');
+      const result=await fetch('./assets/atmosphere.mp3');
       if(!result.ok)throw new Error('ambient track unavailable');
       const buffer=await audioContext.decodeAudioData(await result.arrayBuffer());
       volume=audioContext.createGain();volume.gain.value=0;
@@ -523,7 +524,7 @@ document.addEventListener('visibilitychange',()=>{
 motion.addEventListener('change',()=>{if(motion.matches){orbit(false);play(false)}});
 function stillImage(){
   ready=false;still=true;app.classList.remove('live');app.classList.add('still');
-  poster.src='./'+catalog[index].id+'.webp';
+  poster.src='./assets/'+catalog[index].id+'.webp';
   orbit(false);measure();
   message('此浏览器使用静态预览，可切换天体或缩放观看',3900);
 }
