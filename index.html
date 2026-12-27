@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05060a">
+  <meta name="color-scheme" content="dark">
+  <title>UMBRA · 黑洞观测站</title>
+  <meta name="description" content="转动视角，穿过星野，近看人马座 A*、M87* 和天鹅座 X-1 的黑洞阴影、光子环与吸积盘。全屏互动模拟，支持触控。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UMBRA · 黑洞观测站">
+  <meta property="og:description" content="亲手旋转一片星空，观察光线如何绕过黑洞。">
+  <meta property="og:image" content="https://amorkriz.github.io/umbra-observatory/cover.jpg">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="./umbra.svg" type="image/svg+xml">
+  <link rel="preload" href="./space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./sgr.webp" as="image">
+  <link rel="modulepreload" href="./renderer.js">
+  <link rel="modulepreload" href="./geodesics.js">
+  <link rel="modulepreload" href="./shaders.js">
+  <link rel="stylesheet" href="./observatory.css">
+  <script type="module" src="./observatory.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol viewBox="0 0 24 24" id="i-camera"><path d="M3.5 6.8h3.6L9 4h6l1.9 2.8h3.6a1.8 1.8 0 0 1 1.8 1.8v9.3a1.9 1.9 0 0 1-1.9 1.9H3.6a1.9 1.9 0 0 1-1.9-1.9V8.6a1.8 1.8 0 0 1 1.8-1.8Z"/><circle cx="12" cy="12.9" r="4.1"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-full"><path d="M3.5 9V4.6c0-.6.5-1.1 1.1-1.1H9m6 0h4.4c.6 0 1.1.5 1.1 1.1V9m0 6v4.4c0 .6-.5 1.1-1.1 1.1H15m-6 0H4.6c-.6 0-1.1-.5-1.1-1.1V15"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-exit"><path d="M3 8.5h5.5V3M21 8.5h-5.5V3M3 15.5h5.5V21m12.5-5.5h-5.5V21"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-plus"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-reset"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.35"/><path d="M12 1v4.2m0 13.6V23M1 12h4.2m13.6 0H23"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-info"><circle cx="12" cy="12" r="9.5"/><path d="M12 11.4v5.2M12 7.5v.2" stroke-width="2.1"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-pause"><g fill="currentColor" stroke="none"><rect x="5.2" y="4" width="4.7" height="16" rx="1.2"/><rect x="14.1" y="4" width="4.7" height="16" rx="1.2"/></g></symbol>
+      <symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4.15Q6 2.8 7.35 3.55L20 11.1q1.4.9 0 1.8L7.35 20.45Q6 21.2 6 19.85Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-chevron"><path d="m6.5 9.5 5.5 5.4 5.5-5.4" stroke-width="2.1"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-orbit"><g transform="rotate(-32 12 12)"><path d="M4.95 12.15a7.05 7.05 0 1 1 14.1 0M5.9 15.55a7.05 7.05 0 0 0 12.2 0"/><path d="M3.2 9.85C.2 11.5-1 14.5 12 14.5s11.8-3 8.8-4.65"/></g></symbol>
+      <symbol viewBox="0 0 24 24" id="i-labels"><path d="M3.4 9V5c0-1 .6-1.6 1.6-1.6h4M15 3.4h4c1 0 1.6.6 1.6 1.6v4m0 6v4c0 1-.6 1.6-1.6 1.6h-4m-6 0H5c-1 0-1.6-.6-1.6-1.6v-4"/><circle cx="12" cy="12" r="3.6"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-rotate"><path d="M8.2 5.3C4.6 6.2 2 8.3 2 10.9c0 3.1 4.5 5.6 10 5.6s10-2.5 10-5.6c0-2.6-2.6-4.7-6.2-5.6"/><path d="m9.7 13.8 3.1 2.8-3.1 2.7"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-mouse"><rect x="5.55" y="2" width="12.9" height="20" rx="6.45"/><path d="M12 6.3v3.4"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-pinch"><path d="M3 9V3h6m6 18h6v-6M3 3l6.3 6.3M21 21l-6.3-6.3"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-close"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol>
+    </defs>
+  </svg>
+  <main id="observatory" aria-label="UMBRA 黑洞观测站">
+    <div id="viewport" role="img" aria-label="人马座 A* 的黑洞艺术模拟。可拖动旋转视角，用滚轮或双指缩放。">
+      <img id="poster" alt="" src="./sgr.webp" fetchpriority="high" draggable="false">
+      <canvas id="space" aria-hidden="true"></canvas>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+
+    <header class="top chrome">
+      <div class="identity">
+        <svg class="logo" viewBox="0 0 54 40" aria-hidden="true">
+          <g transform="rotate(-24 27 20)" fill="currentColor">
+            <path d="M11 20a16 16 0 0 1 32 0h-3.9a12.1 12.1 0 0 0-24.2 0ZM11.7 25.1A16.1 16.1 0 0 0 42.3 25c-1.7.55-3.3.95-5.1 1.15a12.15 12.15 0 0 1-20.3.2c-1.8-.29-3.5-.66-5.2-1.25Z"/>
+            <path d="M8.2 15.45C3.3 16.36-.8 17.9-.8 19.6c0 3 12.38 5.3 27.8 5.3s27.8-2.3 27.8-5.3c0-1.69-4.1-3.24-9-4.15 2.7.85 4.63 1.79 4.63 2.55 0 1.78-10.5 3.53-23.43 3.53S3.57 19.78 3.57 18c0-.76 1.93-1.7 4.63-2.55Z"/>
+          </g>
+        </svg>
+        <svg class="wordmark" viewBox="0 0 145 18" role="img" aria-label="UMBRA">
+          <path fill="currentColor" fill-rule="evenodd" d="M0 0h3.9v10q0 4.4 5.1 4.4h3.9q5.1 0 5.1-4.4V0h3.9v10.1q0 7.9-9 7.9H9q-9 0-9-7.9Zm30.7 0h5.4l7.3 11.8L50.7 0h5.4v17.8h-3.9V5.1l-7.8 12.7h-2L34.6 5.1v12.7h-3.9ZM65 0h14.6q6.2 0 6.2 4.8 0 2.6-2.3 3.7 3.1.9 3.1 4.2 0 5.1-6.6 5.1H65Zm3.9 3.3v4h10.4q2.5 0 2.5-2t-2.6-2Zm0 7.1v4.1h10.8q2.9 0 2.9-2.05T79.7 10.4ZM95 0h14.2q7.1 0 7.1 6 0 4.65-4.7 5.6l5.5 6.2H112l-5-5.9h-8.1v5.9H95Zm3.9 3.5v5H109q3.3 0 3.3-2.5T109 3.5Zm32.3-3.5h4.7l9.1 17.8h-4.4l-1.9-4h-10.5l-2 4H122Zm2.3 3.6-3.8 7.1h7.45Z"/>
+        </svg>
+        <span class="divider"></span><span class="brand-cn">黑洞观测站</span>
+      </div>
+      <div class="instruments">
+        <button id="sound" class="glass" type="button" aria-label="开启环境音" aria-pressed="false">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-name">环境音</span>
+        </button>
+        <button id="capture" class="glass round" type="button" aria-label="保存观测图" data-tip="保存观测图"><svg><use href="#i-camera"/></svg></button>
+        <button id="full" class="glass round" type="button" aria-label="全屏观测" data-tip="全屏观测"><svg><use href="#i-full"/></svg></button>
+      </div>
+    </header>
+
+    <div class="zoom chrome" role="group" aria-label="视角控制">
+      <button type="button" id="closer" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+      <div id="ruler">
+        <div class="ticks" aria-hidden="true"></div>
+        <div class="position" aria-hidden="true"><span id="zoomText">1.0×</span><span class="needle"></span></div>
+        <input type="range" id="magnification" orient="vertical" min="0" max="100" value="41" step="0.5" aria-label="缩放倍率" aria-valuetext="1 倍">
+      </div>
+      <button type="button" id="farther" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+      <button type="button" id="reset" data-tip="重置视角" aria-label="重置视角"><svg><use href="#i-reset"/></svg></button>
+    </div>
+
+    <div id="markers" hidden>
+      <svg id="guides" aria-hidden="true"></svg>
+      <button type="button" class="marker" data-part="0" aria-expanded="false">黑洞阴影</button>
+      <button type="button" class="marker" data-part="1" aria-expanded="false">光子环</button>
+      <button type="button" class="marker" data-part="2" aria-expanded="false">吸积盘</button>
+      <div id="explain" hidden>
+        <h3></h3><p></p>
+        <button type="button" id="dismiss" aria-label="收起说明"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+
+    <section class="summary chrome" aria-label="当前观测天体" aria-live="polite">
+      <p id="english">SAGITTARIUS A*</p>
+      <h1><button id="profile" type="button" aria-haspopup="dialog" aria-label="查看人马座 A* 的天体档案"><span id="objectName">人马座 A*</span><svg><use href="#i-info"/></svg></button></h1>
+      <div class="facts"><span id="type">超大质量黑洞</span><span class="divider"></span><span>距地球 <b id="distance">2.7 万</b> 光年</span></div>
+    </section>
+
+    <section class="navigation chrome" aria-label="模拟控制">
+      <div id="tips" aria-hidden="true">
+        <span><svg><use href="#i-rotate"/></svg>拖动旋转</span>
+        <span class="mouse-tip"><svg><use href="#i-mouse"/></svg>滚轮缩放</span>
+        <span class="touch-tip"><svg><use href="#i-pinch"/></svg>双指缩放</span>
+      </div>
+      <div id="controls" class="glass">
+        <button id="play" class="round" type="button" aria-label="暂停模拟" data-tip="暂停模拟"><svg><use href="#i-pause"/></svg></button>
+        <div class="speed">
+          <button id="rate" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="speeds" aria-label="模拟速度 1 倍"><span>1×</span><svg><use href="#i-chevron"/></svg></button>
+          <div id="speeds" hidden aria-label="选择模拟速度" role="group">
+            <button type="button" data-rate=".25">0.25×</button>
+            <button type="button" data-rate=".5">0.5×</button>
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+            <button type="button" data-rate="2">2×</button>
+            <button type="button" data-rate="5">5×</button>
+          </div>
+        </div>
+        <span class="divider"></span>
+        <button id="orbit" class="label-button" type="button" aria-pressed="false"><svg><use href="#i-orbit"/></svg>自动环绕</button>
+        <button id="labels" class="label-button" type="button" aria-pressed="false"><svg><use href="#i-labels"/></svg>结构标注</button>
+      </div>
+    </section>
+
+    <nav class="targets chrome" aria-label="切换观测天体">
+      <button type="button" data-target="0" aria-label="观测人马座 A*" aria-current="true">
+        <span class="thumb"><img src="./sgr-small.webp" draggable="false" alt=""></span><span>Sgr A*</span>
+      </button>
+      <button type="button" data-target="1" aria-label="观测 M87*">
+        <span class="thumb"><img src="./m87-small.webp" draggable="false" alt=""></span><span>M87*</span>
+      </button>
+      <button type="button" data-target="2" aria-label="观测天鹅座 X-1">
+        <span class="thumb"><img src="./cyg-small.webp" draggable="false" alt=""></span><span>Cyg X-1</span>
+      </button>
+    </nav>
+
+    <button type="button" id="leave" hidden class="round glass" aria-label="退出全屏观测"><svg><use href="#i-exit"/></svg></button>
+    <div role="status" id="toast"></div>
+    <noscript>当前为静态预览，启用 JavaScript 即可交互观测。</noscript>
+  </main>
+
+  <dialog id="details" aria-labelledby="archiveName">
+    <article>
+      <header><div><span class="gold-line"></span>天体档案</div><button type="button" id="close" class="round glass" aria-label="关闭天体档案" autofocus><svg><use href="#i-close"/></svg></button></header>
+      <h2 id="archiveName"></h2>
+      <p id="archiveType" class="muted"></p>
+      <div class="measures">
+        <div><span>估算质量</span><strong id="mass"></strong><span>倍太阳质量</span></div>
+        <div><span>距地球约</span><strong id="lightYears"></strong><span>光年</span></div>
+      </div>
+      <p id="story"></p>
+      <h3>关于这幅画面</h3>
+      <p class="muted">这是黑洞的艺术模拟。光路参考不旋转黑洞的引力模型，盘面的颜色、转速与视角经过艺术处理。三个天体按各自尺度显示，画面大小无法直接比较。</p>
+      <div class="references">
+        <span>延伸阅读</span>
+        <a id="objectSource" target="_blank" rel="noopener noreferrer"></a>
+        <a href="https://science.nasa.gov/universe/black-holes/anatomy/" target="_blank" rel="noopener noreferrer">NASA · 黑洞结构</a>
+      </div>
+      <button type="button" id="learn"><svg><use href="#i-labels"/></svg>查看结构标注</button>
+    </article>
+  </dialog>
+</body>
+</html>
