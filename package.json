@@ -1,12 +1,12 @@
 {
   "name": "umbra-observatory",
   "private": true,
-  "version": "4.0.0",
+  "version": "4.1.0",
   "type": "module",
   "license": "MIT",
-  "description": "Zoom through sky coordinates, retrieve Webb and Hubble imagery, explore Gaia sources and inspect MAST observations.",
+  "description": "Fly from the observable universe to Earth in one continuous zoom. Explore Webb and Hubble imagery, Gaia sources and MAST observations.",
   "scripts": {
-    "test": "node tools/check.mjs",
+    "test": "node tools/check.mjs && node tools/flight-fields.mjs --check",
     "offline": "node tools/offline.mjs"
   },
   "devDependencies": {

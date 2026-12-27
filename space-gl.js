@@ -15,14 +15,19 @@ void main(){
   float factor=1.-d/2.9;
   float size=1.;
   float opacity=fade;
-  bool backdrop=background==1 && (r>reach*0.83||background==1&&scale>1.e5);
+  bool backdrop=background==1;
   if(backdrop){
     if(d>=0.){gl_Position=vec4(2.,2.,0.,1.);gl_PointSize=1.;return;}
-    factor=-d/1.25;size=.78;opacity*=.58;
+    // Cross-fade the angular and spatial representations of each HYG row.
+    // Never flip a star directly from one perspective to the other.
+    factor=-d/1.25;size=.79;
+    opacity*=.6*smoothstep(3.9,7.,r);
   }else{
     if(d>=2.73||r>=reach){gl_Position=vec4(2.,2.,0.,1.);gl_PointSize=1.;return;}
     size=clamp(1.07/factor,.54,2.8);
     opacity*=1.-smoothstep(reach*.62,reach,r);
+    if(background==2)opacity*=mix(.045,1.,smoothstep(.01,.47,r));
+    opacity*=1.-smoothstep(2.37,2.73,d);
   }
   vec2 plane=vec2(dot(p,rightAxis),dot(p,upAxis))/factor;
   vec2 pixel=origin+plane*res.y;

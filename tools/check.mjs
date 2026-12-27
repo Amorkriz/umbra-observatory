@@ -97,7 +97,7 @@ for(const [w,h] of [[1440,900],[320,640],[390,844],[800,390],[2048,1580]]) {
   for(const o of route) {
     camera.go(o);
     let frame;
-    for(let t=0;t<190;t++){
+    for(let t=0;t<840;t++){
       frame=camera.update(1/60,t/60);
       assert(Number.isFinite(frame.L)&&frame.pos.every(Number.isFinite));
       if(!camera.flight)break;
@@ -116,4 +116,5 @@ for(const file of ['index.html','blackhole.html']){
 }
 await import('./observations.mjs');
 await import('./check-sky.mjs');
+await import('./check-flight.mjs');
 console.log('OK · 232,585 catalog records, coordinates, aliases, camera paths, orbital samples, image registration and page dependencies');

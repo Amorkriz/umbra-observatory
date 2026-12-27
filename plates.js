@@ -1,3 +1,4 @@
+import {EARTH} from './passage.js';
 import {project} from './hips.js';
 import {isSky,connected} from './archive.js';
 import {Telescope,fieldFrame} from './surveys.js';
@@ -26,11 +27,11 @@ const features={
   jupiter:[.594,.571,'大红斑']
 };
 const center={
-  earth:[.474,.466],mercury:[.537,.485],moon:[.533,.501],venus:[.486,.497],
+  earth:[.506,.506],mercury:[.537,.485],moon:[.533,.501],venus:[.486,.497],
   jupiter:[.493,.515],'saturn-hubble':[.47,.52],neptune:[.478,.492],
   'jupiter-cassini':[.478,.5],m87:[.495,.458],sgr:[.498,.456],'sgr-pol':[.49,.455]
 };
-const scaleBody={jupiter:1.18,'jupiter-cassini':.97,moon:1.08,sun:.91,venus:1.06,uranus:1.07,mercury:1.02};
+const scaleBody={earth:1.08,jupiter:1.18,'jupiter-cassini':.97,moon:1.08,sun:.91,venus:1.06,uranus:1.07,mercury:1.02};
 const local=globalThis.location?.protocol==='file:';
 const inFrame=(p,w,h,pad=0)=>p.x>=pad&&p.x<=w-pad&&p.y>=pad&&p.y<=h-pad;
 const shortest=x=>x-Math.round(x);
@@ -44,13 +45,13 @@ export function mediaFor(o,key){
 
 export class Plates {
   constructor(canvas,atlas,request){
-    this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});
+    this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:true});
     this.atlas=atlas;this.request=request;this.cache=new Map();
     this.variants={};this.reset();
   }
   reset(){
     this.telescope?.destroy();this.telescope=null;
-    this.dx=this.dy=0;this.last=null;this.pendingZoom=null;
+    this.dx=this.dy=0;this.last=this.context=null;this.returning=false;this.pendingZoom=null;
   }
   select(o,key){
     if(variants[o.id]?.some(v=>v[0]===key)){this.variants[o.id]=key;this.reset();this.onSelect?.(o,key);this.request()}
@@ -66,26 +67,31 @@ export class Plates {
     const img=new Image(),item={status:'loading',img};
     this.cache.set(k,item);
     img.decoding='async';
-    let timer;
+    let timer,notify;
+    item.done=new Promise(resolve=>{notify=resolve});
     const end=state=>{
       if(item.status!=='loading')return;
-      clearTimeout(timer);item.status=state;
+      clearTimeout(timer);item.status=state;item.since=performance.now();notify(state);
       if(state==='error')img.removeAttribute('src');
+      if(state==='ready')this.onImage?.(k,img,false);
       if(this.cache.get(k)===item)this.request();
     };
     img.onerror=()=>end('error');
     img.onload=()=>{
       const good=m.remote?img.naturalWidth===900&&img.naturalHeight===900:img.naturalWidth===m.w&&img.naturalHeight===m.h;
-      end(good?'ready':'error');
+      if(!good){end('error');return}
+      if(!m.remote&&img.decode)img.decode().then(()=>end('ready'),()=>end(img.naturalWidth?'ready':'error'));
+      else end('ready');
     };
     if(m.remote){
       img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';
       timer=setTimeout(()=>end('error'),19000);
     }
+    if(k==='earth'||k==='milky-way')img.fetchPriority='high';
     img.src=m.remote?m.url:asset('photos/'+k+'.webp');
     if(!m.remote&&!quick){
       const prev=item.preview=new Image();
-      prev.onload=this.request;
+      prev.onload=()=>{this.onImage?.(k,prev,true);this.request()};
       prev.src=k===MW.id?asset('galaxy-cover.jpg'):thumbs[k];
     }
     let area=0;
@@ -97,9 +103,19 @@ export class Plates {
   }
   retry(m){if(this.telescope?.state==='error')this.telescope.retry();this.cache.delete(m.key);this.delayed=null;this.request()}
   preload(o){
-    const m=this.selected(o);if(m&&!m.remote)this.load(m);
+    const m=this.selected(o);if(m&&!m.remote)return this.load(m);
+  }
+  // Preload only photographs ahead of this path, never the entire library.
+  prepareRoute(o,from,to){
+    if(Math.max(from,to)>3.3&&Math.min(from,to)<6.75)this.preload(MW);
+    if(Math.min(from,to)<1.6)this.preload(o);
+  }
+  recenter(){
+    this.pendingZoom=null;
+    this.returning=true;
   }
   move(dx,dy){
+    this.returning=false;
     const p=this.last;
     if(!p)return false;
     this.dx+=(dx*p.c+dy*p.s)/p.width;
@@ -108,6 +124,7 @@ export class Plates {
     return true;
   }
   zoomPoint(x,y){
+    this.returning=false;
     const p=this.last;
     if(p&&Number.isFinite(x)&&Number.isFinite(y)){
       const dx=x-p.cx,dy=y-p.cy;
@@ -116,15 +133,20 @@ export class Plates {
   }
   subject(f){
     const o=f.active;
-    if(o===MW||o.kind==='view'||(f.host===MW&&mag(f.pos)<38000&&f.scope>3.65)){
+    if(f.route||o===MW||o.kind==='view'||(f.host===MW&&mag(f.pos)<38000&&f.scope>3.41)){
       const delta=f.L-f.fit(MW);
-      if(delta<.61&&delta>-1.33)return {o:MW,delta,alpha:blend(.61,.18,delta)*blend(-1.33,-.59,delta)};
+      // The ESO panorama grows from the Galactic direction. It is a real
+      // observer's all-sky plate, not an invented external view of the disk.
+      if(delta<1.56&&delta>-1.52)
+        return {o:MW,delta,alpha:blend(1.56,.09,delta)*blend(-1.52,-.34,delta)};
     }
     if(o.sourceId&&o.host&&f.L>f.fit(o)+.68){
       const delta=f.L-f.fit(o.host);
       if(delta<.52)return {o:o.host,delta:Math.max(-.99,delta),alpha:blend(.52,.14,delta)*blend(.68,.91,f.L-f.fit(o))};
     }
-    const subject=o===MW||o.kind==='view'?SUN:o,delta=f.L-f.fit(subject);
+    const subject=o===MW||o.kind==='view'?f.inner:o,delta=f.L-f.fit(subject);
+    if(subject===EARTH&&delta<2.46)return {o:EARTH,delta,alpha:blend(2.46,1.36,delta)};
+    if(subject.kind==='planet'&&delta<1.72)return {o:subject,delta,alpha:blend(1.72,.34,delta)};
     const threshold=subject.kind==='galaxy'||subject.kind==='quasar'?.55:1.12;
     if(delta<threshold)return {o:subject,delta,alpha:blend(threshold,.12,delta)};
   }
@@ -163,8 +185,16 @@ export class Plates {
       }
     }
     const key=source.key,sky=key===MW.id;
-    const {w,h,cx,narrow}=f;
-    const cy=h*(narrow?.421:h<510?.452:.446);
+    const {w,h,narrow}=f;
+    let cx=f.cx,cy=h*(narrow?.421:h<510?.452:.446);
+    if(key==='earth')cy+=(f.cy-cy)*blend(.28,1.8,delta);
+    if(key===MW.id&&!locating&&delta>.05){
+      const center=f.project(MW.pos);
+      if(center){
+        const k=blend(.05,1.27,delta);
+        cx+=(center.x-cx)*k;cy+=(center.y-cy)*k;
+      }
+    }
     let width,angle=0,[tx,ty]=center[key]||[.5,.5];
     const ar=source.w/source.h;
     let zoom=Math.pow(10,-delta);
@@ -175,10 +205,10 @@ export class Plates {
         zoom=clamp(zoom,.66,2);
         width=Math.max(w*2,h*3.4)*zoom;
       }else{
-        zoom=Math.pow(10,-delta*.61);
+        zoom=Math.pow(10,-delta*(.59+.38*blend(0,.9,delta)));
         const centre=milkyPlate(HOLES[0].pos);
         tx=centre.x;ty=centre.y;
-        angle=narrow?-.4:-.245;
+        angle=(narrow?-.4:-.245)-.081*blend(.18,1.37,delta)+.105*blend(-.14,-1.43,delta);
         width=Math.max(w*2.3,h*(narrow?3.15:4.12))*zoom;
       }
     }else if(key==='saturn-division'){
@@ -205,8 +235,14 @@ export class Plates {
       }
     }
     const height=width/ar,c=Math.cos(angle),s=Math.sin(angle);
-    const p=this.last;
-    if(!p||(p.anchor||p.key)!==key||p.o!==o){this.dx=this.dy=0;this.pendingZoom=null}
+    const p=this.last||this.context;
+    if(!p||(p.anchor||p.key)!==key||p.o!==o){this.dx=this.dy=0;this.pendingZoom=null;this.returning=false}
+    if(this.returning){
+      const k=Math.exp(-7*Math.min(.044,Math.max(0,f.time-(p?.stamp??f.time))));
+      this.dx*=k;this.dy*=k;
+      if(Math.abs(this.dx)+Math.abs(this.dy)<1e-6){this.returning=false;this.dx=this.dy=0}
+      else this.request();
+    }
     const z=this.pendingZoom;
     if(z&&z.key===key&&p){
       this.dx+=z.x*(1/width-1/p.width);this.dy+=z.y*(1/height-1/p.height);
@@ -214,15 +250,31 @@ export class Plates {
     if(sky)this.dx=shortest(this.dx);
     else this.dx=clamp(this.dx,tx-1,tx);
     this.dy=clamp(this.dy,ty-1,ty);
-    const x0=tx-this.dx,y0=ty-this.dy;
+    const anchor=sky&&!locating?blend(.98,.13,delta)*blend(-1.46,-.37,delta):
+      key==='earth'?blend(1.48,.14,delta):1;
+    const x0=tx-this.dx*anchor,y0=ty-this.dy*anchor;
     const map=(x,y)=>{
       const u=(sky?shortest(x-x0):x-x0)*width,v=(y-y0)*height;
       return {x:cx+c*u-s*v,y:cy+s*u+c*v};
     };
     const plate={o,source,m,key,state,bitmap,locating,sky,alpha,scope,width,height,x0,y0,cx,cy,angle,c,s,map,zoom,marks:[],dots:[]};
+    plate.stamp=f.time;this.context=plate;
+    if(key===MW.id&&!locating){
+      plate.reveal=blend(.035,.38,delta);
+    }
+    if(key==='earth')plate.limb=true;
+    if(state==='ready'&&entry.preview?.naturalWidth){
+      const ms=performance.now()-entry.since;
+      const demand=sky?blend(980,1680,width*this.canvas.width/w):1;
+      if(demand<1||ms<330){
+        plate.low=entry.preview;
+        plate.detail=demand*blend(0,325,ms);
+        if(ms<330&&demand>0)this.request();
+      }
+    }
     if(alpha>.49){
       this.last=plate;f.current=o;
-      if(!f.flying)this.mark(plate,w,h);
+      if(!f.flying&&!f.inertia)this.mark(plate,w,h);
     }else this.last=null;
     return plate;
   }
@@ -369,19 +421,59 @@ export class Plates {
       const [x,y,title]=features[key];add(o,{x,y},title,related[key]?'detail':'info');
     }
   }
+  hide(){
+    this.canvas.hidden=true;
+    this.rendered=this.transition=null;
+  }
   resize(w,h){
-    this.canvas.width=w;this.canvas.height=h;
+    if(w===this.canvas.width&&h===this.canvas.height)return;
+    this.hide();this.canvas.width=w;this.canvas.height=h;
   }
   draw(f){
     const {canvas,ctx}=this,p=f.plate;
     if(!p||!p.alpha||!p.dynamic&&(!p.bitmap?.naturalWidth||!p.bitmap.complete)){
-      canvas.hidden=true;return false;
+      this.hide();return false;
     }
+    // Carry the outgoing exposure during the first few frames of a new
+    // archive layer. Only two views of the SAME object may overlap. WCS-
+    // registered images also share the live pointer's zoom/pan transform.
+    const prev=this.rendered,now=performance.now();
+    const image=p.dynamic?p.scope.frame(p.view):null;
+    if(f.reduced||prev?.o!==p.o)this.transition=null;
+    else if((p.dynamic||prev.dynamic)&&(prev.key!==p.key||prev.image!==image)){
+      const copy=this.transition?.copy||document.createElement('canvas');
+      copy.width=canvas.width;copy.height=canvas.height;
+      copy.getContext('2d').drawImage(canvas,0,0);
+      this.transition={copy,prev,at:now};
+    }
+    this.rendered={o:p.o,key:p.key,anchor:p.anchor||p.key,dynamic:p.dynamic,image,
+      cx:p.cx,cy:p.cy,x0:p.x0,y0:p.y0,width:p.width,height:p.height,zoom:p.zoom};
+    const covered=this.render(f);
+    if(this.transition){
+      const {copy,prev:q,at}=this.transition;
+      const a=1-blend(0,285,now-at);
+      if(a<=0)this.transition=null;
+      else{
+        const aligned=q.anchor===(p.anchor||p.key);
+        const k=aligned?p.width/q.width:p.zoom/q.zoom;
+        const x=p.cx-q.cx*k+(aligned?(q.x0-p.x0)*p.width:0);
+        const y=p.cy-q.cy*k+(aligned?(q.y0-p.y0)*p.height:0);
+        ctx.save();ctx.setTransform(canvas.width/f.w,0,0,canvas.height/f.h,0,0);
+        ctx.globalAlpha=a;ctx.drawImage(copy,x,y,f.w*k,f.h*k);ctx.restore();
+        this.request();
+      }
+    }
+    return covered;
+  }
+  render(f){
+    const {canvas,ctx}=this,p=f.plate;
     const {width,height,x0,y0,bitmap}=p;
     canvas.hidden=false;
     canvas.style.opacity=p.alpha;
     ctx.setTransform(canvas.width/f.w,0,0,canvas.height/f.h,0,0);
-    ctx.fillStyle='#000';ctx.fillRect(0,0,f.w+1,f.h+1);
+    const reveal=p.reveal>0;
+    if(p.limb||reveal)ctx.clearRect(0,0,f.w+1,f.h+1);
+    else{ctx.fillStyle='#000';ctx.fillRect(0,0,f.w+1,f.h+1)}
     if(p.dynamic){
       p.scope.paint(ctx,p);
       return p.alpha>=.999;
@@ -400,14 +492,41 @@ export class Plates {
       return p.alpha>=.999;
     }
     ctx.imageSmoothingEnabled=true;
-    ctx.imageSmoothingQuality=f.flying?'low':'high';
+    ctx.imageSmoothingQuality=f.changing?'low':'high';
     const x=-width*x0,y=-height*y0;
-    ctx.drawImage(bitmap,x,y,width,height);
-    if(p.sky){
-      const visible=Math.hypot(f.w,f.h)*.67;
-      if(x>-visible)ctx.drawImage(bitmap,x-width,y,width+.35,height);
-      if(x+width<visible)ctx.drawImage(bitmap,x+width-.35,y,width,height);
+    if(p.limb){
+      // The EPIC limb is just inside r=.406 of its native frame. Keep the
+      // real illuminated edge while the surrounding chart remains visible.
+      ctx.save();ctx.beginPath();
+      ctx.arc(x+width*center.earth[0],y+height*center.earth[1],.409*width,0,Math.PI*2);
+      ctx.clip();
     }
-    return p.alpha>=.999;
+    const paint=image=>{
+      ctx.drawImage(image,x,y,width,height);
+      if(p.sky){
+        const visible=Math.hypot(f.w,f.h)*.67;
+        if(x>-visible)ctx.drawImage(image,x-width,y,width+.35,height);
+        if(x+width<visible)ctx.drawImage(image,x+width-.35,y,width,height);
+      }
+    };
+    if(p.low){paint(p.low);ctx.globalAlpha=p.detail}
+    if(!p.low||p.detail>.001)paint(bitmap);
+    ctx.globalAlpha=1;
+    if(p.limb)ctx.restore();
+    if(reveal){
+      if(!this.feather){
+        const mask=this.feather=document.createElement('canvas');
+        mask.width=mask.height=512;
+        const pen=mask.getContext('2d'),edge=pen.createRadialGradient(256,256,0,256,256,256);
+        for(const [at,opacity] of [[0,1],[.3,.99],[.52,.84],[.7,.41],[.86,.095],[1,0]])
+          edge.addColorStop(at,'rgba(0,0,0,'+opacity+')');
+        pen.fillStyle=edge;pen.fillRect(0,0,512,512);
+      }
+      const radius=width*(.47+.43*(1-p.reveal)),b=radius*(.51+.3*(1-p.reveal));
+      ctx.globalCompositeOperation='destination-in';
+      ctx.drawImage(this.feather,-radius,-b,2*radius,2*b);
+      ctx.globalCompositeOperation='source-over';
+    }
+    return !reveal&&!p.limb&&p.alpha>=.999;
   }
 }

@@ -616,3 +616,93 @@ kbd{display:inline-grid;place-items:center;height:22px;padding:0 6px;min-width:2
 .spectral .bandGroup button{font-size:.8125rem;min-height:31px;padding:6px 13px}
 #skyAim{white-space:pre-line}
 #skyPanel .newField{margin:8px 0 5px}
+
+/* Flight transport shares the distance readout on small and large screens. */
+#thumb{left:var(--travel,40%)}
+.courseBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px 0 calc(var(--ends) - 5px)}
+.courseBar #measure{justify-content:flex-start;gap:9px;letter-spacing:.035em;white-space:nowrap}
+#journey{display:flex;align-items:center;gap:7px;pointer-events:auto}
+#journey button{height:28px;min-width:34px;border-radius:28px;letter-spacing:.045em;font-size:12px;line-height:1;color:#ffdcaf}
+#journey #cruise{padding:0 12px 0 9px;gap:6px;background:#ffbe741a;border:1px solid #ffc28552}
+#journey #cruise svg{width:14px;height:14px;color:#ffbd78}
+#journey #pace{background:#cadcff10;color:#e7edf9;font-variant-numeric:tabular-nums;padding:0 7px}
+#journey #cruise:hover,#journey #pace:hover{background:#ffbc742b;border-color:#ffc28585}
+.courseBar+#controls{margin-top:2px}
+#navigator:has(.courseBar) .scale{padding-top:8px}
+#observatory[data-journey] #cruise{background:#ffc688;color:#18100c;border-color:#ffcc93}
+#observatory[data-journey] #cruise svg{color:inherit}
+#observatory[data-journey] #cruise:hover{background:#ffdaac}
+#track:before{content:'';position:absolute;top:calc(50% - .5px);left:0;width:var(--travel,40%);height:1px;background:linear-gradient(to right,#ffbc7426,#ffbc74c4);pointer-events:none}
+#observatory[data-journey] #instructions,#observatory[data-journey] #shortcuts,#observatory[data-journey] #tools,#observatory[data-journey] #skyJump{opacity:0;visibility:hidden;pointer-events:none}
+#shortcuts,#tools,#instructions,#skyJump{transition:opacity .25s ease,visibility .25s}
+#observatory[data-journey] #origin{transition:opacity .3s}
+#observatory[data-journey] #readout h1{letter-spacing:.09em}
+#observatory[data-journey] #navigator{pointer-events:auto}
+#observatory[data-journey] :is(#orbit,#play){pointer-events:none}
+#observatory.immersive #navigator{pointer-events:none}
+#observatory[data-flying] #markers,#observatory[data-inertia] #markers{opacity:0;pointer-events:none;visibility:hidden}
+#markers{transition:opacity .17s}
+#observatory:is([data-inertia],[data-flying]) .pin{pointer-events:none}
+@media(max-width:970px),(max-height:540px){
+  .courseBar{padding:0 11px 0 22px;gap:5px}
+  #journey button{height:26px;font-size:11px}
+  #journey #cruise{gap:4px;padding:0 9px 0 7px}
+  .courseBar #measure{gap:6px;letter-spacing:.025em}
+}
+@media(max-width:680px),(max-height:540px){
+  #navigator:has(.courseBar) .scale{padding-top:6px}
+  .courseBar{padding:0 12px 0 21px}
+  #journey button{height:27px}
+  #observatory:not([data-journey]) #measure:has(#spanNow:not([hidden]))>span:first-child{display:none}
+  #observatory[data-telescope] .courseBar #measure{letter-spacing:.01em}
+  #journey{gap:5px}
+  #journey #pace{padding:0 5px}
+}
+@media(max-width:369px),(max-height:540px){
+  #journey #cruise{font-size:10px;padding:0 8px;gap:4px}
+  #journey button{height:23px}
+  .courseBar{padding:0 10px 0 15px}
+  .courseBar #measure{gap:4px}
+  #measure:has(#spanNow:not([hidden])) #spanNow{font-size:10px}
+  #spanNow:before{margin-right:4px}
+  #navigator:has(.courseBar) .scale{padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #markers,#shortcuts,#tools,#instructions,#skyJump{transition:none}
+}
+html[data-far] #poster{visibility:hidden}
+html[data-far] #viewport:before{
+  content:'载入星表';display:block;position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);
+  z-index:1;font-size:13px;letter-spacing:.13em;color:#ffddbb
+}
+/* A single projected sight follows the next object while labels are quiet. */
+#guideStar{
+  --ink:#ffdaa2;position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;
+  color:var(--ink);will-change:transform,opacity;filter:drop-shadow(0 1px 5px #020409b0)
+}
+#guideStar.blue{--ink:#abe4ff}
+#guideStar i{position:absolute;top:-14px;left:-14px;width:28px;height:28px;
+  border:1px solid currentColor;border-radius:50%;opacity:.68}
+#guideStar span{position:absolute;left:61px;top:-57px;font-size:13px;letter-spacing:.11em;
+  line-height:24px;white-space:nowrap;color:#ffe9ce;text-shadow:0 1px 5px #000}
+#guideStar.blue span{color:#d0eeff}
+#guideStar:before,#guideStar:after{content:'';position:absolute;height:1px;opacity:.78;background:var(--ink)}
+#guideStar:before{top:-10px;left:10px;width:49.5px;transform:rotate(-45deg);transform-origin:0 0}
+#guideStar:after{top:-45px;left:45px;width:11px}
+@media(max-width:680px){#guideStar span{font-size:11px}#guideStar i{border-width:1px}}
+/* Reserve the shortcuts' space for the title while the camera is moving.
+   A local shade keeps the archive credit readable through bright fields. */
+#observatory:is([data-journey],[data-inertia]) #origin{
+  isolation:isolate;text-shadow:0 1px 3px #000,0 0 8px #000
+}
+#observatory:is([data-journey],[data-inertia]) #origin:before{
+  content:'';position:absolute;z-index:-1;inset:-28px -52px -28px -48px;
+  background:radial-gradient(ellipse closest-side at 44% 50%,#030509e8 10%,#03050999 69%,transparent 100%);
+  pointer-events:none
+}
+@media(max-width:1020px) and (min-height:511px){
+  #observatory[data-journey] #readout{max-width:calc(100vw - 2 * var(--left) - 12px)}
+}
+@media(max-width:370px){
+  #observatory[data-journey] #readout h1{font-size:23px;letter-spacing:.055em}
+}

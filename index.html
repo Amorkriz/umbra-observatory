@@ -6,15 +6,25 @@
   <meta name="theme-color" content="#03050a">
   <meta name="color-scheme" content="dark">
   <title>UMBRA · 宇宙观测站</title>
-  <meta name="description" content="按天球坐标自动调取韦布、哈勃与 NASA/IPAC 巡天影像。沿真实星表和 JPL 星历缩放，查看 MAST 观测档案。">
+  <meta name="description" content="从可观测宇宙连续飞向银河系、太阳系和地球。沿星表和 JPL 星历缩放，按坐标查看韦布、哈勃与 NASA/IPAC 观测影像。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UMBRA · 宇宙观测站">
-  <meta property="og:description" content="从银河全景到土星环，沿星表坐标探索真实天文观测影像。">
+  <meta property="og:description" content="从宇宙远景一路飞到地球，沿途探索银河、星系和太阳系天体的观测影像。">
   <meta property="og:image" content="https://cogniflux.me/universe/assets/galaxy-cover.jpg">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="./assets/umbra.svg" type="image/svg+xml">
+  <script>
+    if(location.protocol!=='file:'&&/^#(journey|flight|universe|supercluster|local|nearby|solar-system|travel~-?\d{1,2}(\.\d{1,6})?)$/.test(location.hash)){
+      document.documentElement.dataset.far='';
+      const link=document.createElement('link');
+      link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href='./assets/flight.bin';
+      document.head.append(link);
+    }
+  </script>
   <link rel="preload" href="./assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/galaxy-cover.jpg" as="image">
+  <link rel="modulepreload" href="./passage.js">
+  <link rel="modulepreload" href="./navigation.js">
   <link rel="modulepreload" href="./engine.js">
   <link rel="modulepreload" href="./atlas.js">
   <link rel="modulepreload" href="./plates.js">
@@ -27,6 +37,7 @@
   <link rel="modulepreload" href="./exposure.js">
   <link rel="modulepreload" href="./observations.js">
   <link rel="modulepreload" href="./space-gl.js">
+  <link rel="modulepreload" href="./flight-gl.js">
   <link rel="stylesheet" href="./universe.css">
   <script type="module" src="./universe.js"></script>
 </head>
@@ -70,6 +81,7 @@
       <canvas id="orbits" aria-hidden="true"></canvas>
       <div class="shade"></div>
       <div id="markers"></div>
+      <div id="guideStar" aria-hidden="true" hidden><i></i><span></span></div>
       <div id="cursor" hidden></div>
     </div>
     <header class="top chrome">
@@ -146,7 +158,15 @@
         <span><svg><use href="#i-pointer"/></svg><b id="clickHint">双击放大</b></span>
       </div>
       <div class="scale glass">
-        <div id="measure"><span>视野</span><output id="distanceNow">1.00×</output><span id="spanNow" hidden></span></div>
+        <div class="courseBar">
+          <div id="measure"><span>视野</span><output id="distanceNow">1.00×</output><span id="spanNow" hidden></span></div>
+          <div id="journey" role="group" aria-label="连续飞行">
+            <button id="pace" hidden title="切换飞行速度" aria-label="切换飞行速度">1×</button>
+            <button id="cruise" title="沿当前视野飞向地球 · G">
+              <svg aria-hidden="true"><use href="#i-play"/></svg><span>飞向地球</span>
+            </button>
+          </div>
+        </div>
         <div id="controls">
           <button id="out" aria-label="缩小，拉远" title="缩小"><svg><use href="#i-minus"/></svg></button>
           <div id="track">
@@ -158,7 +178,7 @@
         <div id="levels">
           <button data-go="universe">宇宙</button><button data-go="local">星系群</button>
           <button data-go="milky-way" class="on">银河</button><button data-go="nearby">恒星</button>
-          <button data-go="solar-system">太阳系</button><button data-go="sun">近景</button>
+          <button data-go="solar-system">太阳系</button><button data-go="earth">地球</button>
         </div>
       </div>
     </section>
@@ -215,13 +235,14 @@
       <button class="close" data-close aria-label="关闭指南"><svg><use href="#i-close"/></svg></button>
       <div class="kicker">OBSERVATION GUIDE</div>
       <h2 id="guideTitle">观测指南</h2>
+      <p>点击下方“飞向地球”，沿当前视野飞进太阳系。按 G 暂停或继续，点击倍速可放慢或加快。滚动或双指缩放可随时接管镜头。到达地球后可按原路返回宇宙。</p>
       <p>滚动鼠标、双指捏合或拖动底部刻度缩放。拖动星图可转动视角，拖动照片可平移。点图上的标记查看天体，再点左下角名称打开档案。</p>
       <p>选择星系或恒星，继续放大会按坐标调取更细的影像。选择“自动”让网站匹配图层，或手动切换韦布、哈勃、巡天与原图。“观测档案”列出不同波段、公开资料和 MAST 单次观测。档案中的“复制链接”会保留在线图层、倍率和取景方向。</p>
       <p>在线影像中的“星源”会检索当前视野内较亮的 Gaia DR3 星源。点蓝圈或在圆圈上向前滚动可进入该方向。搜索也支持 Gaia DR3 星源编号。星源坐标的参考历元为 2016.0，与照片的观测日期可能相差多年。</p>
       <p>搜索支持赤经和赤纬的十进制度数，例如 202.4696, 47.1953。也可用 M42、TRAPPIST-1 等名称查询 MAST。没有距离的天区仅按方向显示。</p>
       <p>在银河全景上点一颗亮星，或从仙女座星系点进哈勃变星 V1。用标注按钮隐藏图上的标记，点照片上方的仪器名称即可访问观测来源。</p>
       <div class="paths">
-        <button data-go="universe">可观测宇宙</button><button data-go="milky-way">银河系</button>
+        <button id="wholeTrip">宇宙 → 地球</button><button data-go="universe">可观测宇宙</button><button data-go="milky-way">银河系</button>
         <button data-go="nearby">近邻恒星</button><button data-go="solar-system">太阳系</button>
         <button data-go="saturn">卡西尼号的土星</button><button data-go="pluto">冥王星的心形地貌</button>
         <button data-go="m31">仙女座星系</button><button data-go="sgr">银河系黑洞</button>
@@ -231,11 +252,12 @@
         <div>转动或平移<kbd>方向键</kbd></div><div>精选影像轮播<kbd>空格</kbd></div>
         <div>复位<kbd>R</kbd></div><div>环绕或档案<kbd>O</kbd></div>
         <div>天体标注<kbd>L</kbd></div><div>天体档案<kbd>I</kbd></div>
+        <div>连续飞行<kbd>G</kbd></div><div>停止飞行<kbd>Esc</kbd></div>
         <div>环境音<kbd>M</kbd></div><div>保存图片<kbd>S</kbd></div>
         <div>沉浸全屏<kbd>F</kbd></div><div>返回上一个天体<kbd>⌫</kbd></div>
       </div>
       <details><summary>观测影像与星表怎么读</summary>
-        <p>光点取自 HYG 4.1、OpenNGC、LVDB、2MRS 和 SDSS DR16Q。太阳系采用 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。星图的光点大小仅为便于点选，视野表示焦点平面的垂直跨度。AU 是天文单位。</p>
+        <p>光点取自 HYG 4.1、OpenNGC、LVDB、2MRS 和 SDSS DR16Q。太阳系采用 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。飞行将不同尺度的星图和实拍照片依次对齐，视角运动用于导航。星图的光点大小仅为便于点选，视野表示焦点平面的垂直跨度。AU 是天文单位。</p>
         <p>倍率以每张照片的初始取景为 1 倍。照片拍摄于不同时间，保留观测机构发布的颜色和朝向。银河是从地球拍摄的全景。其他星系的造父变星按 Gaia DR3 坐标叠加，圆圈只表示方向。可点选圆圈和附近已编目的变星。</p>
         <p>在线版按天球坐标和视野调取哈勃、韦布或 NASA/IPAC 巡天图块。望远镜只观测过部分天区，亮星可能过曝，暗星未必能分辨。档案记录来自以往观测。网络不通时使用内置照片或标注天球方向。</p>
         <p><a href="https://github.com/Amorkriz/umbra-observatory/blob/main/OBSERVATIONS.md" target="_blank" rel="noopener">内置影像与缩略图署名</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/DATA.md" target="_blank" rel="noopener">星表与坐标说明</a></p>

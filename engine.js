@@ -1,6 +1,8 @@
+import {FlightPlates} from './flight-gl.js';
 import {MW,SUN,PLANETS,HOLES,AU,ORIGIN,sub,mag,scale,blend,clamp,view} from './atlas.js';
+import {EARTH} from './passage.js';
 import {pointVertex,pointFragment} from './space-gl.js';
-import {starField,islands,surveyPoints,focusMarks} from './fields.js';
+import {starField,islands,surveyPoints,focusMarks,quickFields} from './fields.js';
 
 export function picksFor(f,a) {
   const L=f.scope,marks=[];
@@ -30,7 +32,7 @@ export function picksFor(f,a) {
 
 // Only submit measured positions. Brightness and size are display encodings.
 export class Engine{
-  constructor(canvas,atlas,light=false){
+  constructor(canvas,atlas,light=false,invalidate=()=>{}){
     this.canvas=canvas;this.atlas=atlas;this.batches={};
     const gl=this.gl=light?null:canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
     if(!gl){this.ctx=canvas.getContext('2d',{alpha:false});this.light=true;return}
@@ -43,6 +45,7 @@ export class Engine{
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     this.u=Object.fromEntries('res origin rightAxis upAxis front center scale fade ratio reach boost background'.split(' ').map(k=>[k,gl.getUniformLocation(program,k)]));
+    try{this.photos=new FlightPlates(gl,invalidate)}catch{this.photos=null}
     gl.clearColor(.008,.014,.029,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
   }
   async prepare(){this.catalogChanged()}
@@ -50,15 +53,30 @@ export class Engine{
     this.w=this.canvas.width=w;this.h=this.canvas.height=h;
     this.gl?.viewport(0,0,w,h);
   }
+  preview(buffer){
+    if(!buffer)return;
+    for(const [key,points] of Object.entries(quickFields(buffer))){
+      if(!this.batches[key])this.upload('quick-'+key,points);
+    }
+    this.hasPreview=true;
+  }
   catalogChanged(){
     const a=this.atlas,b=this.batches;
-    if(!b.stars&&a.n)this.upload('stars',starField(a));
-    if(!b.islands&&a.galaxies.length)this.upload('islands',islands(a));
-    for(const key of ['twomrs','qsos'])if(!b[key]&&a[key])this.upload(key,surveyPoints(a[key]));
+    const add=(key,points)=>{
+      this.upload(key,points);
+      if(b['quick-'+key])b[key].fadeAt=performance.now();
+    };
+    if(!b.stars&&a.n)add('stars',starField(a));
+    if(!b.islands&&a.galaxies.length)add('islands',islands(a));
+    for(const key of ['twomrs','qsos'])if(!b[key]&&a[key])add(key,surveyPoints(a[key]));
   }
   upload(key,data){
     const gl=this.gl;
-    if(!gl){this.batches[key]={data};return}
+    if(!gl){
+      const colors=new Array(data.length/8);
+      for(let i=0;i<data.length;i+=8)colors[i/8]='rgb('+Math.round(255*data[i+4])+','+Math.round(255*data[i+5])+','+Math.round(255*data[i+6])+')';
+      this.batches[key]={data,colors};return;
+    }
     let b=this.batches[key];
     if(!b){
       b=this.batches[key]={vao:gl.createVertexArray(),vbo:gl.createBuffer()};
@@ -71,26 +89,55 @@ export class Engine{
     b.count=data.length/8;
   }
   layer(f,key,alpha,reach,boost=1,background=false,relative=false){
-    const b=this.batches[key],gl=this.gl;
-    if(!b||alpha<.001)return;
-    if(!gl)return this.paint(f,b.data,key,alpha,reach,boost,background,relative);
+    if(alpha<.001)return;
+    const old=this.batches['quick-'+key],b=this.batches[key];
+    if(old){
+      const t=!b?0:blend(0,720,performance.now()-b.fadeAt);
+      if(t<1){
+        const brightness=key==='islands'?1:1.14;
+        this.render(f,old,key,alpha*(1-t)*brightness,reach,boost*(1+.18*(1-t)),background,relative);
+        if(!b)return;
+        this.refining=true;alpha*=t;
+      }else{
+        if(this.gl){this.gl.deleteBuffer(old.vbo);this.gl.deleteVertexArray(old.vao)}
+        delete this.batches['quick-'+key];
+      }
+    }
+    if(b){
+      // The same 62,532 quasars overlap more on a phone in portrait.
+      // Attenuate only the dense overview, leaving individual points bright.
+      if(key==='qsos'){
+        const extent=Math.min(f.w/.93,f.h)/(f.narrow?605:840);
+        alpha*=1-(1-clamp(extent**1.72,.31,1))*blend(9.73,10.67,f.scope);
+      }
+      this.render(f,b,key,alpha,reach,boost,background,relative);
+    }
+  }
+  render(f,b,key,alpha,reach,boost,background,relative){
+    const gl=this.gl;
+    if(!gl)return this.paint(f,b,key,alpha,reach,boost,background,relative);
     const u=this.u;
     gl.uniform3fv(u.center,relative?ORIGIN:scale(f.pos,1/f.span));gl.uniform1f(u.scale,relative?1:1/f.span);
-    gl.uniform1f(u.fade,alpha);gl.uniform1f(u.reach,reach);gl.uniform1f(u.boost,boost);gl.uniform1i(u.background,background?1:0);
+    gl.uniform1f(u.fade,alpha);gl.uniform1f(u.reach,reach);gl.uniform1f(u.boost,boost);gl.uniform1i(u.background,background?1:key==='stars'?2:0);
     gl.bindVertexArray(b.vao);gl.drawArrays(gl.POINTS,0,b.count);gl.bindVertexArray(null);
   }
-  paint(f,data,key,alpha,reach,boost,background,relative){
+  paint(f,{data,colors},key,alpha,reach,boost,background,relative){
     const ctx=this.ctx,span=relative?1:f.span,origin=relative?ORIGIN:f.pos;
-    const skip=key==='stars'&&f.flying?4:1;
+    const skip=1;
+    // Keep the same sample while in motion and at rest on Canvas-only devices.
+    const right=f.right,up=f.up,front=f.front;
     for(let i=0;i<data.length;i+=8*skip){
       const x=(data[i]-origin[0])/span,y=(data[i+1]-origin[1])/span,z=(data[i+2]-origin[2])/span;
-      const dot=a=>a[0]*x+a[1]*y+a[2]*z;
-      let h=dot(f.front),p=Math.sqrt(x*x+y*y+z*z),k=1-h/2.9,a=alpha;
-      if(background&&p>.83*reach){if(h>=0)continue;k=-h/1.25;a*=.46}
+      let h=front[0]*x+front[1]*y+front[2]*z,p=Math.sqrt(x*x+y*y+z*z),k=1-h/2.9,a=alpha;
+      if(background){if(h>=0||p<3.9)continue;k=-h/1.25;a*=.46*blend(3.9,7,p)}
       else if(p>reach||h>2.73)continue;
-      const sx=f.cx+dot(f.right)*f.h/k,sy=f.cy-dot(f.up)*f.h/k;
+      else {
+        a*=blend(reach,reach*.62,p)*blend(2.73,2.37,h);
+        if(key==='stars')a*=.045+.955*blend(.01,.47,p);
+      }
+      const sx=f.cx+(right[0]*x+right[1]*y+right[2]*z)*f.h/k,sy=f.cy-(up[0]*x+up[1]*y+up[2]*z)*f.h/k;
       if(sx<0||sx>f.w||sy<0||sy>f.h)continue;
-      ctx.fillStyle='rgb('+Math.round(255*data[i+4])+','+Math.round(255*data[i+5])+','+Math.round(255*data[i+6])+')';
+      ctx.fillStyle=colors[i/8];
       const s=Math.max(.9,data[i+3]*.24*boost);
       ctx.globalAlpha=clamp(a*data[i+7]);
       if(s<4)ctx.fillRect(sx-s/2,sy-s/2,s,s);
@@ -99,6 +146,7 @@ export class Engine{
     ctx.globalAlpha=1;
   }
   draw(f){
+    this.refining=false;
     const gl=this.gl,r=this.h/f.h,L=f.scope;
     if(gl){
       gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(this.program);
@@ -107,6 +155,9 @@ export class Engine{
       gl.uniform3fv(u.rightAxis,f.right);gl.uniform3fv(u.upAxis,f.up);gl.uniform3fv(u.front,f.front);
     }else{
       this.ctx.setTransform(r,0,0,r,0,0);this.ctx.fillStyle='#02040a';this.ctx.fillRect(0,0,f.w+1,f.h+1);
+    }
+    if(f.texture&&f.plate.sky&&f.plate.alpha===1&&!f.plate.reveal){
+      this.photos.draw(f);return;
     }
     const narrow=f.narrow?.72:1,local=mag(f.pos);
     const distant=blend(8.24,9.37,L);
@@ -117,22 +168,38 @@ export class Engine{
       this.layer(f,'islands',opacity,5.6,narrow);
     }
     if(L<5.56&&(local<37000||local/f.span<5)){
-      const background=local<1&&L<2.8;
-      const faded=blend(5.48,3.36,L)*(.61+.39*blend(-.31,1.72,L));
-      this.layer(f,'stars',faded,7,1.04+.29*blend(2.44,.28,L),background);
+      const disk=f.plate?.limb?f.plate.zoom:0;
+      const bg=blend(3.77,1.86,L)*(.87-.47*blend(-.48,-3.32,L))*(1-.76*blend(.13,1.25,disk));
+      // Avoid bleaching a dense unresolved stellar neighbourhood to white.
+      // The fades are continuous in both directions and independent of FPS.
+      const density=.034+.966*blend(4.06,2.6,L);
+      const opacity=blend(5.1,3.22,L)*density*blend(-1.58,.96,L);
+      const boost=.91+.38*blend(2.44,.28,L);
+      this.layer(f,'stars',opacity,7,boost);
+      this.layer(f,'stars',bg,7,boost,true);
     }
     const marks=[];
     for(const [o,c,size] of focusMarks(f)){
       const offset=scale(sub(o.pos,f.pos),1/f.span);
-      if(mag(offset)>5.2)continue;
-      if(o.kind==='planet'&&((o.id==='moon'?o.parentDistance:o.range)*AU*f.zoom<3))continue;
-      if(o.sourceId||o===SUN&&L>5.6||o.kind==='hole'&&L>6.2)continue;
-      const k=o===SUN?1+blend(-3,-6,L)*.87:1;
-      marks.push(...offset,size*k,...c,o===SUN?1.14:.91);
+      if(mag(offset)>5.2||o.sourceId)continue;
+      let strength=.91,k=1;
+      if(o.kind==='planet'){
+        const projected=(o.id==='moon'?o.parentDistance:o.range)*AU*f.zoom;
+        strength*=blend(1.8,9,projected);
+        if(o===EARTH){
+          k=1+.56*blend(-3.6,-5.51,L);
+          if(f.plate?.limb)strength*=1-blend(.003,.064,f.plate.zoom);
+        }
+      }else if(o===SUN){
+        strength=1.18*blend(5.58,5,L);
+        k=.61+.54*blend(3.3,.1,L)+.4*blend(-1.62,-4.8,L);
+      }else if(o.kind==='hole')strength*=blend(6.2,5.19,L);
+      if(strength>.002)marks.push(...offset,size*k,...c,strength);
     }
     if(marks.length){
       this.upload('marks',new Float32Array(marks));
       this.layer(f,'marks',1,6,f.narrow?.79:1,false,true);
     }
+    if(f.texture)this.photos.draw(f);
   }
 }

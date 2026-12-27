@@ -1,6 +1,7 @@
+import {EARTH} from './passage.js';
 import {isSky,connected,roundRA,roundDec} from './archive.js';
 import {layers} from './surveys.js';
-import {Atlas,asset,clamp,MW,SUN,HOLES,unit} from './atlas.js';
+import {Atlas,asset,clamp,blend,MW,SUN,HOLES,unit,view} from './atlas.js';
 import {Camera,innerFor} from './navigation.js';
 import {Plates,related,variantOf} from './plates.js';
 import {Engine} from './engine.js';
@@ -17,6 +18,7 @@ const request=()=>{
   if(!raf&&!document.hidden)raf=requestAnimationFrame(tick);
 };
 const plates=new Plates($('plates'),atlas,request);
+plates.onImage=(key,image,preview)=>engine?.photos?.warm(key,image,preview);
 const panels=new Panels(atlas,go,copyLink,plates),ruler=new Ruler(camera,atlas),overlay=new Overlays(atlas,go,info,detail);
 const home=holesOnly?HOLES[0]:MW;
 camera.holesOnly=holesOnly;
@@ -57,6 +59,10 @@ function viewOptions(){
   return {band,magnify:Number.isFinite(+z)?clamp(+z,1,4000):1,focus};
 }
 function targetOptions(o,options){
+  if(o===EARTH&&location.hash.startsWith('#travel~')&&options.restorePath){
+    const L=Number(location.hash.slice(8));
+    if(Number.isFinite(L))return {L:L+Math.log10(Math.max(1,1.12/camera.ratio))};
+  }
   if(!isSky(o)||!connected())return {};
   const {band,magnify}=options;
   if(band&&!plates.telescope)plates.preset={id:o.id,choice:band,focus:options.focus};
@@ -77,6 +83,8 @@ const setHash=(o,band,mag,focus)=>{
   try{history.replaceState(null,'',url)}catch{}
 };
 function fromHash(){
+  if(!holesOnly&&/^#travel~-?\d{1,2}(\.\d{1,6})?$/.test(location.hash))return EARTH;
+  if(startingTrip())return view('universe');
   let id;
   try{id=decodeURIComponent(location.hash.slice(1))}catch{return home}
   id=id.split('@')[0];
@@ -93,7 +101,8 @@ function fromHash(){
 async function copyLink(o){
   const url=new URL(location.protocol==='file:'?'https://cogniflux.me/universe/':location.href);
   const p=plates.last?.o===o?plates.last:null;
-  url.hash=address(o,p?.view?p.scope.choice:null,p?.zoom,focusOf(p));
+  url.hash=camera.homePath&&frame?.current===o&&Math.abs(camera.fit(o)-frame.L)>.00015?
+    'travel~'+Number(frame.scope.toFixed(6)):address(o,p?.view?p.scope.choice:null,p?.zoom,focusOf(p));
   try{await navigator.clipboard.writeText(url.href);return true}
   catch{
     const t=document.createElement('textarea');t.value=url.href;t.style.position='fixed';t.style.left='-200vw';
@@ -103,20 +112,100 @@ async function copyLink(o){
 }
 
 function info(o){play(false);hideCursor();panels.archive(o)}
+// The transport controls the same camera as the wheel and distance ruler.
+// No video, slide timer, or list of scene changes is involved.
+let leg=null,travelRate=1,tripLabel='',followUp=false;
+const travelButton=$('cruise'),pace=$('pace');
+const startingTrip=()=>!holesOnly&&/^#(journey|flight)$/.test(location.hash);
+const atEarth=()=>camera.homePath&&camera.logSpan<camera.fit(EARTH)+.055;
+function stopRide(){
+  if(!leg)return;
+  leg=null;followUp=false;camera.interrupt();previous=0;
+  app.removeAttribute('data-journey');
+}
+function prepareCamera(){
+  if(!camera.route)return;
+  plates.prepareRoute(innerFor(camera.target),camera.scope(camera.logSpan),camera.scope(camera.goal));
+}
+function startRide(whole=false,fromStart=false){
+  if(holesOnly)return;
+  const outward=whole?camera.logSpan<camera.max-.005:!camera.homePath||atEarth();
+  const through=outward&&(whole||!camera.homePath);
+  const o=outward?view('universe'):EARTH;
+  go(o,{hash:false,snap:false,auto:true,save:!fromStart});
+  leg={outward,through,paused:false,fromStart,wait:!outward&&camera.logSpan>9.4&&!atlas.qsos&&!engine?.hasPreview&&!initialReady};
+  if(leg.wait&&camera.flight)camera.flight.paused=true;
+  if(fromStart||outward&&through){
+    if(!startingTrip())history.replaceState(null,'','#journey');
+  }else setHash(o);
+  previous=0;refreshTransport();request();
+}
+function pauseRide(value){
+  if(!leg)return;
+  leg.paused=value;
+  if(camera.flight)camera.flight.paused=!!(leg.paused||leg.wait);
+  previous=0;refreshTransport();request();
+}
+function toggleRide(){
+  if(leg)pauseRide(!leg.paused);
+  else startRide();
+}
+function refreshTransport(){
+  if(!travelButton)return;
+  if(leg?.wait&&(engine?.hasPreview||atlas.qsos||initialReady)){
+    leg.wait=false;
+    if(camera.flight)camera.flight.paused=leg.paused;
+    previous=0;
+  }
+  let label=leg?leg.paused?'继续飞行':leg.wait?'星图载入中':'暂停飞行':
+    !camera.homePath?'宇宙飞行':atEarth()?'飞回宇宙':'飞向地球';
+  const state=leg?(leg.paused?'paused':leg.outward?'outward':'inward'):'';
+  const key=label+state;
+  if(key===tripLabel)return;
+  tripLabel=key;
+  if(leg)app.dataset.journey=state;
+  else app.removeAttribute('data-journey');
+  pace.hidden=!leg;
+  const hint=leg?.wait?'点击暂停，星图就绪后可继续':!leg&&!camera.homePath?'从宇宙远景飞至地球':label;
+  travelButton.title=hint+' · G';
+  travelButton.querySelector('span').textContent=label;
+  setButton(travelButton,label,leg&&!leg.paused?'pause':'play');
+}
+function finishLeg(){
+  if(!leg||camera.flight)return;
+  if(leg.through){
+    leg=null;followUp=true;request();return;
+  }
+  leg=null;trailPending=false;setHash(camera.target);refreshTransport();
+}
+if(travelButton){
+  travelButton.onclick=()=>toggleRide();
+  pace.onclick=()=>{
+    travelRate=({1:1.5,1.5:2,2:.5,.5:1})[travelRate];
+    pace.textContent=travelRate+'×';pace.setAttribute('aria-label','飞行速度 '+travelRate+' 倍，点击切换');
+  };
+  $('wholeTrip').onclick=()=>startRide(true);
+}
+
 function go(id,options={}) {
   const o=atlas.get(id);
   if(o&&!options.preserveVariant)delete plates.variants[o.id];
   if(!o){message('未找到这个天体，星表可能还在载入');return}
   if(holesOnly&&o.kind!=='hole'){location.href='./index.html#'+encodeURIComponent(route(o));return}
+  stopRide();followUp=false;trailPending=false;
   panels.close();hideCursor();
   if(!options.slide&&playing)play(false);
   if(orbit)toggleOrbit();
   const last=plates.last,historyTip=camera.history.at(-1);
   const saved=last?.view&&last.o===camera.target?{id:last.o.id,choice:last.scope.choice,focus:focusOf(last)}:null;
-  gotUpdate=true;plates.reset();plates.preload(o);
+  gotUpdate=true;
+  const carry=last&&camera.route&&!options.snap&&(last.sky||last.limb);
+  if(carry)plates.recenter();else plates.reset();
+  plates.preload(o);
   plates.preset=null;
   const opts=targetOptions(o,options);
   camera.go(o,{snap:motion.matches||holesOnly,...opts,...options});
+  prepareCamera();
   const entry=camera.history.at(-1);
   if(entry&&entry!==historyTip&&saved&&entry.o===last.o)entry.sky=saved;
   if(options.hash!==false)setHash(o,options.band,options.magnify,options.focus);
@@ -129,16 +218,32 @@ function resetView(){
   message('视角已复位',1200);
 }
 function back(){
-  panels.close();play(false);plates.reset();hideCursor();gotUpdate=true;
+  stopRide();trailPending=false;panels.close();play(false);plates.reset();hideCursor();gotUpdate=true;
   if(orbit)toggleOrbit();
   if(holesOnly&&!camera.history.length){location.href='./index.html#'+camera.target.id;return}
   const saved=camera.history.at(-1)?.sky;
   plates.preset=saved||null;
-  camera.back(motion.matches||holesOnly);
+  camera.back(motion.matches||holesOnly);prepareCamera();
   setHash(camera.target,saved?.choice,10**(camera.fit(camera.target)-camera.goal),saved?.focus);request();
 }
-let locationTimer;
+let locationTimer,trailPending=false;
+function rememberScale(){
+  if(!trailPending||!camera.homePath||!frame||camera.flight||held.size||leg||
+    Math.abs(camera.logSpan-camera.goal)>.00006)return;
+  trailPending=false;
+  const current=frame.current;
+  if(current&&Math.abs(camera.fit(current)-frame.L)<.00015)setHash(current);
+  else{
+    const value='#travel~'+Number(frame.scope.toFixed(6));
+    if(location.hash!==value)history.replaceState(null,'',value);
+  }
+}
 function recordView(){
+  if(camera.homePath){
+    clearTimeout(locationTimer);trailPending=true;
+    locationTimer=setTimeout(rememberScale,265);
+    return;
+  }
   if(!plates.last?.scope)return;
   clearTimeout(locationTimer);
   const previous=plates.last.scope;
@@ -149,19 +254,44 @@ function recordView(){
     setHash(p.o,p.view&&mag>=1?previous.choice:undefined,mag,focusOf(p));
   },590);
 }
-function zoom(delta,immediate=false,x,y,precise=false) {
+let landingUntil=0;
+function zoom(delta,direct=false,x,y,precise=false) {
   hideCursor();gotUpdate=true;
   if(playing)play(false);
-  camera.interrupt();
-  if(plates.last){
+  stopRide();camera.interrupt();
+  if(orbit)toggleOrbit();
+  const near=camera.logSpan-camera.fit(innerFor(camera.target));
+  if(camera.route){
+    // Gradual changes to sensitivity at planetary and panorama scales.
+    const galaxy=camera.logSpan-camera.fit(MW);
+    const focused=blend(1.32,.04,near);
+    const mid=blend(1.28,.14,galaxy)*blend(-1.51,-.3,galaxy);
+    const gain=precise?1.97-.97*focused-.89*mid:1.19-.63*focused-.35*mid;
+    delta*=gain;
+    if(plates.last?.limb&&near<.35||plates.last?.sky&&Math.abs(galaxy)<.8||
+       plates.last&&!plates.last.sky&&!plates.last.limb)plates.zoomPoint(x,y);
+    else plates.pendingZoom=null;
+  }else if(plates.last){
     if(!precise)delta*=plates.last.sky?.85:.56;
     plates.zoomPoint(x,y);
-  }else if(camera.goal<.25&&camera.goal-camera.min>2.8)delta*=1.38;
-  camera.zoomTo(camera.goal+delta,immediate||motion.matches);
+  }else if(precise)delta*=2.05;
+  else if(camera.goal<.25&&camera.goal-camera.min>2.8)delta*=1.38;
+  if((camera.goal-camera.logSpan)*delta<0)camera.goal=camera.logSpan;
+  const limit=precise?.63:1.53;
+  let to=clamp(camera.goal+delta,camera.logSpan-limit,camera.logSpan+limit);
+  // A burst of wheel input should first reveal the whole planet. A new
+  // gesture can keep travelling into the native EPIC image.
+  if(camera.homePath&&delta<0&&!precise){
+    const earth=camera.fit(EARTH),now=performance.now();
+    if(to<earth&&camera.goal>earth+.005)landingUntil=now+330;
+    if(to<earth&&now<landingUntil)to=earth;
+  }else landingUntil=0;
+  camera.zoomTo(to,motion.matches,precise?'pinch':'wheel');
+  if(camera.route)plates.prepareRoute(innerFor(camera.target),camera.scope(camera.logSpan),camera.scope(to)+Math.sign(delta)*1.26);
   recordView();request();
 }
 function move(dx,dy){
-  gotUpdate=true;if(playing)play(false);
+  stopRide();camera.interrupt();gotUpdate=true;if(playing)play(false);
   if(!plates.move(dx,dy))camera.move(dx,dy);else recordView();
   request();
 }
@@ -178,15 +308,23 @@ function dimensions(){
 function tick(ms) {
   raf=0;
   if(!ready)return;
-  const dt=previous?clamp((ms-previous)/1000,.001,.1):1/60;
-  const mid=!!camera.flight||camera.offset||Math.abs(camera.logSpan-camera.goal)>.00005||
+  if(followUp){followUp=false;startRide(false,true)}
+  refreshTransport();
+  const interval=previous?(ms-previous)/1000:0;
+  const dt=interval>0&&interval<.27?clamp(interval,.001,.054):1/60;
+  if(leg&&camera.flight)camera.flight.paused=!!(leg.wait||leg.paused||document.querySelector('dialog[open]'));
+  const mid=camera.flight?!camera.flight.paused:camera.offset||Math.abs(camera.logSpan-camera.goal)>.00005||
     Math.abs(camera.az-camera.angles[0])+Math.abs(camera.el-camera.angles[1])+Math.abs(camera.roll-camera.angles[2])>.00005;
   const animate=orbit&&!document.querySelector('dialog[open]');
-  if(!dirty&&!animate&&!mid)return;
+  if(!dirty&&!animate&&!mid){previous=0;return}
   dirty=false;previous=ms;time+=dt;
   if(animate&&plates.last?.sky)plates.move(-dt*18,0);
-  frame=camera.update(dt,time,animate&&!plates.last,motion.matches);
+  frame=camera.update(leg?dt*travelRate:dt,time,animate&&!plates.last,motion.matches);
+  frame.reduced=motion.matches;
+  frame.inertia=frame.route&&!frame.flying&&frame.changing&&Math.abs(camera.logSpan-camera.goal)>.006;
   frame.plate=plates.frame(frame);
+  finishLeg();refreshTransport();
+  if(app.hasAttribute('data-inertia')!==frame.inertia)app.toggleAttribute('data-inertia',frame.inertia);
   if(app.hasAttribute('data-flying')!==frame.flying)app.toggleAttribute('data-flying',frame.flying);
   const mode=plates.last?.sky&&plates.last.o===MW?'pan':plates.last?'info':'orbit';
   if(toolMode!==mode){
@@ -196,10 +334,16 @@ function tick(ms) {
     setButton($('orbit'),label,mode==='info'?'info':'orbit');
     $('orbit').dataset.tip=label+' · O';
   }
-  const covered=plates.draw(frame);
-  if(!covered)engine.draw(frame);
+  frame.texture=!!engine.photos?.choose(frame.plate);
+  if(frame.texture&&!plates.canvas.hidden)plates.hide();
+  const covered=!frame.texture&&plates.draw(frame);
+  if(!covered){engine.draw(frame);if(engine.refining)request()}
   ruler.update(frame);panels.update(frame);overlay.update(frame,immersive);
+  if(trailPending&&!frame.changing)rememberScale();
   if(!app.classList.contains('live'))app.classList.add('live');
+  if(document.documentElement.hasAttribute('data-far')&&(engine.hasPreview||initialReady||atlas.qsos)){
+    document.documentElement.removeAttribute('data-far');
+  }
   if((animate||mid||dirty)&&!raf)raf=requestAnimationFrame(tick);
 }
 const tour=holesOnly?['sgr','m87','cyg']:['milky-way','saturn','pluto','earth','moon','jupiter','mars','sun','sirius','betelgeuse','m31','hubble-v1','m51','m104','m87-galaxy','m87','sgr'];
@@ -208,6 +352,7 @@ function play(value){
   const action=value?'暂停影像轮播':'播放精选影像';
   setButton($('play'),action,value?'pause':'play');$('play').dataset.tip=action+' · 空格';pressed($('play'),value);
   if(value){
+    stopRide();
     if(orbit)toggleOrbit();
     message('精选观测影像 · 每 9 秒切换');
     slideTimer=setInterval(()=>{
@@ -219,7 +364,7 @@ function play(value){
   request();
 }
 function toggleOrbit(){
-  orbit=!orbit;pressed($('orbit'),orbit);
+  stopRide();orbit=!orbit;pressed($('orbit'),orbit);
   if(orbit&&playing)play(false);
   request();
 }
@@ -268,7 +413,7 @@ port.addEventListener('pointermove',e=>{
     const next=gap();
     if(pinch>1&&next>1){
       const [a,b]=[...held.values()];
-      zoom(clamp(Math.log10(pinch/next)*(plates.last?1:2.05),-.33,.33),true,(a.x+b.x)/2,(a.y+b.y)/2,true);
+      zoom(clamp(Math.log10(pinch/next),-.33,.33),true,(a.x+b.x)/2,(a.y+b.y)/2,true);
     }
     pinch=next;return;
   }
@@ -283,6 +428,7 @@ function pointerEnd(e) {
   held.delete(e.pointerId);
   if(!held.size&&dragged)recordView();
   if(held.size===0&&!dragged&&e.type==='pointerup'&&frame) {
+    if(leg){pauseRide(!leg.paused);return}
     const picked=overlay.pick(frame,e.clientX,e.clientY,e.pointerType==='touch'?18:11);
     if(picked?.detail)detail(picked.detail);
     else if(picked?.info)info(picked.info);
@@ -310,18 +456,23 @@ app.addEventListener('wheel',e=>{
     // and the current object keep continuous, cursor-anchored zoom.
     const near=mark?.skyTarget||(!$('cursor').hidden&&port.contains(e.target)&&!e.ctrlKey?
       overlay.pick(frame,e.clientX,e.clientY,7):null);
-    if(near&&isSky(near)&&near.id!==camera.target.id&&
+    if((mark||!camera.route)&&near&&isSky(near)&&near.id!==camera.target.id&&
        (mark||$('cursor').textContent===near.name)){
       go(near,{band:'auto',magnify:near.kind==='field'?1:1.55});return;
     }
   }
   let delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
-  zoom(clamp(delta*(e.ctrlKey?.013:.00182),-.37,.37),false,e.clientX,e.clientY);
+  zoom(clamp(delta*(e.ctrlKey?.0055:.00182),-.33,.33),false,e.clientX,e.clientY,e.ctrlKey);
 },{passive:false});
-ruler.onScale=L=>{gotUpdate=true;if(playing)play(false);plates.pendingZoom=null;hideCursor();camera.zoomTo(L,true);recordView();request()};
+ruler.onUniverse=()=>go('universe');
+ruler.onScale=(L,step)=>{
+  gotUpdate=true;stopRide();if(playing)play(false);if(orbit)toggleOrbit();
+  plates.pendingZoom=null;hideCursor();camera.zoomTo(L,motion.matches,'scrub');
+  prepareCamera();recordView();request();
+};
 ruler.onDelta=delta=>zoom(delta);
 $('back').onclick=back;
-$('home').onclick=()=>go(MW,{snap:camera.target===MW});
+$('home').onclick=()=>go(MW);
 $('reset').onclick=resetView;
 $('play').onclick=()=>play(!playing);
 $('orbit').onclick=orbitTool;
@@ -438,6 +589,8 @@ window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
   const k=e.key.toLowerCase();
   if(e.target===$('ruler')&&k.startsWith('arrow'))return;
+  if(!holesOnly&&(k==='g'||leg&&k===' '&&e.target!==pace)){e.preventDefault();toggleRide();return}
+  if(leg&&k==='escape'){e.preventDefault();stopRide();recordView();request();return}
   const keys={
     '/':()=>panels.search(), '?':()=>$('guide').showModal(),
     ' ':()=>play(!playing), 'o':orbitTool, 'r':resetView, 'l':toggleLabels,
@@ -455,8 +608,9 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',dimensions);
 window.addEventListener('hashchange',()=>{
+  if(startingTrip()){startRide(true);return}
   const o=fromHash();
-  if(o)go(o,{preserveVariant:true,...viewOptions()});else if(initialReady)message('星表里没有这个编号');
+  if(o)go(o,{preserveVariant:true,...viewOptions(),restorePath:true,hash:false});else if(initialReady)message('星表里没有这个编号');
   else gotUpdate=false;
 });
 document.addEventListener('visibilitychange',()=>{
@@ -468,7 +622,7 @@ document.addEventListener('visibilitychange',()=>{
     if(audioContext&&activeSound)audioContext.resume().catch(()=>{});
   }
 });
-motion.addEventListener?.('change',()=>play(false));
+motion.addEventListener?.('change',()=>{play(false);if(leg&&motion.matches)pauseRide(true)});
 window.addEventListener('online',()=>{plates.reset();panels.last=null;request()});
 window.addEventListener('offline',()=>{plates.reset();panels.last=null;request()});
 
@@ -501,16 +655,45 @@ async function main(){
   dimensions();
   const chosen=fromHash();
   const start=chosen&&(!holesOnly||chosen.kind==='hole')?chosen:home;
-  camera.go(start,{snap:true,save:false,...targetOptions(start,viewOptions())});
+  camera.go(start,{snap:true,save:false,...targetOptions(start,{...viewOptions(),restorePath:true})});
   if(!location.hash||chosen)plates.preload(camera.target);
   play(false);
-  atlas.galaxyLoad=atlas.loadGalaxies().then(onCatalog);
+  const deep=chosen?.id==='universe',cinema=startingTrip()&&!motion.matches;
+  let firstPass;
+  if(document.documentElement.hasAttribute('data-far')){
+    firstPass=atlas.fetch('flight.bin').then(buffer=>{
+      engine?.preview(buffer);previous=0;request();return true;
+    }).catch(()=>false);
+  }
+  // A cold flight needs the two waypoints before its large distance tables.
+  // On a slow link, use the verified first-pass points for these early frames.
+  // Any manual action or a preview failure releases the queue immediately.
+  if(deep){plates.preload(EARTH);plates.preload(MW)}
+  else if(location.hash.startsWith('#travel~'))prepareCamera();
+  if(cinema)startRide(false,true);
+  refreshTransport();
+  let queue=Promise.resolve();
+  if(cinema&&firstPass){
+    queue=new Promise(resolve=>{
+      const release=()=>{
+        clearTimeout(timer);resolve();
+        for(const e of ['pointerdown','wheel','keydown','hashchange'])window.removeEventListener(e,release);
+      };
+      const timer=setTimeout(release,10900);
+      for(const e of ['pointerdown','wheel','keydown','hashchange'])window.addEventListener(e,release,{passive:true});
+      firstPass.then(ok=>{if(!ok)release()});
+      plates.preload(MW).done.then(release);
+    });
+  }
+  const survey=id=>queue.then(()=>atlas.loadSurvey(id)).then(onCatalog);
+  const distant=deep&&!cinema?survey('qsos'):null;
+  atlas.galaxyLoad=queue.then(()=>atlas.loadGalaxies()).then(onCatalog);
   const loads=Promise.allSettled([
-    atlas.galaxyLoad,atlas.loadStars().then(onCatalog),
-    atlas.loadVariables().then(onCatalog),atlas.loadSurvey('twomrs').then(onCatalog),atlas.loadSurvey('qsos').then(onCatalog)
+    atlas.galaxyLoad,queue.then(()=>atlas.loadStars()).then(onCatalog),
+    queue.then(()=>atlas.loadVariables()).then(onCatalog),survey('twomrs'),distant||survey('qsos')
   ]);
   try{
-    engine=new Engine(canvas,atlas);fallback=!!engine.light;
+    engine=new Engine(canvas,atlas,false,request);fallback=!!engine.light;
     await engine.prepare();
     canvas.addEventListener('webglcontextlost',async e=>{
       e.preventDefault();await simple();ready=true;dimensions();

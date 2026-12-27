@@ -1,3 +1,4 @@
+import {onEarthPath,inSystem,destination,routePosition,routeAngles,passage,settle,smooth} from './passage.js';
 import {isSky,connected} from './archive.js';
 import {clamp,blend,mix,mag,sub,add,dot,cross,scale,ORIGIN,CENTER,AU,MW,SUN,view,HOLES,PLANETS} from './atlas.js';
 
@@ -9,16 +10,8 @@ const nearAngle=(start,end)=>start+Math.atan2(Math.sin(end-start),Math.cos(end-s
 const lerp3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 export const EYE=2.9;
 
-// A path is determined by a target, not by a set of fixed scenes. Zooming
-// out leaves the target centred. On the main path the camera passes the Sun,
-// then the center of our galaxy, then the barycentric area of the Local Group.
-export function positionFor(target,logSpan,atlas) {
-  if(target.kind!=='view'&&target!==MW)return target.pos;
-  let p=lerp3(ORIGIN,CENTER,blend(3.69,4.85,logSpan));
-  if(target.id==='local'||target.id==='universe'||target.id==='supercluster'||target.id==='satellites'||target===MW){
-    p=lerp3(p,view('local').pos,blend(5.82,6.76,logSpan)*(1-blend(7,8.1,logSpan)));
-  }
-  return p;
+export function positionFor(target,L) {
+  return inSystem(target)?routePosition(target,L):target.pos;
 }
 export function hostFor(obj,atlas) {
   if(obj.kind==='galaxy'||obj.kind==='quasar')return obj;
@@ -27,7 +20,7 @@ export function hostFor(obj,atlas) {
   return MW;
 }
 export function innerFor(target,atlas) {
-  return target===MW||target.kind==='view'?SUN:target;
+  return destination(target);
 }
 export function displayFor(target,L,atlas) {
   const host=hostFor(target,atlas),near=mag(host.pos);
@@ -47,7 +40,7 @@ export function displayFor(target,L,atlas) {
   if(obj.kind==='hole'||obj.sourceId)return obj;
   if(obj.kind==='star'&&obj!==SUN)return obj;
   if(L>.74)return view('nearby');
-  if(L>-1.58)return view('oort-cloud');
+  if(L>-1.61)return view('oort-cloud');
   if(L>-2.78)return view('kuiper-belt');
   if((L>-4.53&&obj===SUN)||(obj.kind==='planet'&&L>log(obj.range*AU)+.35))return view('solar-system');
   return obj;
@@ -91,8 +84,14 @@ export class Camera {
     this.pos=CENTER.slice();
     this.yaw=0;this.pitch=0;this.spin=0;
     this.history=[];
+    this.velocity=0;this.input='wheel';this.flight=null;this.previousSpan=this.logSpan;
   }
   get ratio(){return this.w/this.h}
+  get homePath(){return onEarthPath(this.target)}
+  get route(){return inSystem(this.target)}
+  scope(L){return L-log(Math.max(1,1.12/this.ratio))}
+  place(o,L){return positionFor(o,this.scope(L))}
+  attitude(L){return routeAngles(this.scope(L))}
   get max(){return this.holesOnly?this.fit(this.target)+.15:this.fit(view('universe'))}
   get min(){
     const obj=innerFor(this.target,this.atlas);
@@ -117,36 +116,78 @@ export class Camera {
     return log(o.size*(o.id==='saturn'?2.38:1.93)*Math.max(1,(o.id==='saturn'?1.23:.82)/aspect));
   }
   size(w,h) {
-    const last=this.fit(this.target);
+    if(w<1||h<1||w===this.w&&h===this.h)return;
+    const old=this.fit(this.target),f=this.flight;
+    const oldSpan=this.logSpan,field=this.scope(oldSpan);
+    const end=this.fit(innerFor(this.target)),far=this.fit(view('universe'));
+    const band=this.fit(MW),oldA=this.attitude(oldSpan);
     this.w=w;this.h=h;
     const next=this.fit(this.target);
-    if(Math.abs(last-this.goal)<.001 && !this.flight)this.logSpan=this.goal=next;
-    this.goal=clamp(this.goal,this.min,this.max);
+    if(this.route&&(!f||f.path)){
+      // Keep the same field on rotation, including mid-flight and paused
+      // views. The Earth and the wide survey each have their own framing.
+      const bandShift=this.fit(MW)-band;
+      const wideShift=this.fit(view('universe'))-far;
+      const closeShift=this.fit(innerFor(this.target))-end;
+      const reframe=L=>L+mix(mix(bandShift,wideShift,blend(far-2,far,L)),
+        closeShift,blend(end+2,end+.1,L));
+      this.goal=clamp(f?.auto||Math.abs(this.goal-old)<.001?next:reframe(this.goal),this.min,this.max);
+      this.logSpan=clamp(reframe(oldSpan),this.min,this.max);
+      if(!f&&Math.abs(oldSpan-old)<.001&&Math.abs(this.goal-next)<.001)this.logSpan=next;
+      const d=sub(this.attitude(this.logSpan),oldA);
+      this.angles=add(this.angles,d);
+      this.az+=d[0];this.el+=d[1];this.roll+=d[2];
+      const anchor=f?.useSource?f.source:this.target;
+      const offset=sub(this.pos,positionFor(anchor,field));
+      this.pos=add(this.place(anchor,this.logSpan),scale(offset,10**(this.logSpan-oldSpan)));
+      if(f)this.continuePassage({...f,endA:this.attitude(this.goal)});
+    }else if(!f){
+      const delta=Math.abs(old-this.goal)<.001?next-old:0;
+      this.logSpan+=delta;this.goal=clamp(this.goal+delta,this.min,this.max);
+    }
   }
   remember(){
     if(this.history.length>22)this.history.shift();
     this.history.push({o:this.target,L:this.goal,a:this.angles.slice(),yaw:this.yaw,pitch:this.pitch});
   }
+  continuePassage(original){
+    const start=this.logSpan,from=this.pos.slice(),fromA=this.angles.slice();
+    const path=passage(start,this.goal,original.auto,original.rate);
+    const fromBase=this.attitude(start),toBase=this.attitude(this.goal);
+    const fromOffset=sub(from,this.place(this.target,start));
+    const offsetA=sub(fromA,fromBase);
+    // Preserve the shortest arc even after a full manual rotation.
+    const endA=toBase.map((theta,i)=>nearAngle(theta+offsetA[i],original.endA[i]));
+    [this.az,this.el,this.roll]=endA;
+    this.flight={...original,start,from,fromA,path,offsetA,endA,fromOffset,
+      toOffset:sub(endA,toBase),duration:path.duration,time:0,part:0};
+  }
   go(o,options={}) {
     if(!o)return;
-    const {snap=false,save=true,a=orientation(o),yaw=0,pitch=0}=options;
+    const {snap=false,save=true,yaw=0,pitch=0,auto=false,rate=1}=options;
     const was=this.target;
-    if(save && (was!==o||Math.abs(this.goal-this.fit(o))>.02))this.remember();
+    if(save&&(was!==o||Math.abs(this.goal-this.fit(o))>.02))this.remember();
     this.target=o;
     this.goal=clamp(options.L??this.fit(o),this.min,this.max);
-    const to=positionFor(o,this.goal,this.atlas);
-    this.yaw=yaw;this.pitch=pitch;
+    const to=this.place(o,this.goal);
+    const a=options.a||(this.route?this.attitude(this.goal):orientation(o));
+    this.yaw=yaw;this.pitch=pitch;this.velocity=0;
     this.az=nearAngle(this.angles[0],a[0]);this.el=a[1];this.roll=nearAngle(this.angles[2],a[2]);
     const sep=mag(sub(to,this.pos));
     const apex=clamp(Math.max(this.logSpan,this.goal,log(Math.max(1e-18,sep)*1.83)),-25,this.max);
     const d=apex*2-this.logSpan-this.goal;
-    if(snap) {
+    if(snap){
       this.pos=to.slice();this.logSpan=this.goal;this.angles=[this.az,this.el,this.roll];this.flight=null;
+    }else if(this.route&&inSystem(was)&&
+      (destination(was)===destination(o)||this.scope(this.logSpan)>-2.63||
+       this.scope(this.goal)>-2.63)&&sep/10**Math.max(this.logSpan,this.goal)<1.65){
+      // On a retreat, continue following the old planet until the Sun
+      // fits in the frame. Never teleport a close-up to the wrong orbit.
+      const useSource=destination(was)!==destination(o)&&this.scope(this.logSpan)<-2.63;
+      this.continuePassage({source:was,auto,rate,endA:a,useSource});
     }else{
-      // Blend position mostly where both endpoints fit in the field. A
-      // direct linear interpolation across 10+ orders would lose the target.
       this.flight={source:was,part:0,start:this.logSpan,from:this.pos.slice(),to,fromA:this.angles.slice(),time:0,
-        duration:clamp(.61+.123*d,.62,2.85),apex};
+        duration:clamp(.61+.151*d,.62,3.05),apex};
     }
     this.offset=null;
   }
@@ -156,16 +197,28 @@ export class Camera {
   }
   interrupt() {
     if(this.flight){
+      const f=this.flight;
+      if(f.useSource&&this.scope(this.logSpan)<-2.63)this.target=f.source;
       this.goal=this.logSpan;
-      this.flight=null;
+      this.flight=null;this.velocity=0;
       [this.az,this.el,this.roll]=this.angles;
-      this.offset=sub(this.pos,positionFor(this.target,this.logSpan,this.atlas));
+      const diff=sub(this.pos,this.place(this.target,this.logSpan));
+      this.offset=mag(diff)>1e-6*10**this.logSpan?diff:null;
     }
   }
-  zoomTo(L,immediate=false) {
-    this.interrupt();
+  zoomTo(L,immediate=false,input='wheel'){
+    this.interrupt();this.input=input;
     this.goal=clamp(L,this.min,this.max);
-    if(immediate)this.logSpan=this.goal;
+    if(immediate){
+      if(this.route)this.advanceAngles(this.logSpan,this.goal);
+      this.logSpan=this.goal;this.velocity=0;
+    }
+  }
+  advanceAngles(from,to){
+    if(from===to)return;
+    const shift=sub(this.attitude(to),this.attitude(from));
+    this.az+=shift[0];this.el=clamp(this.el+shift[1],-1.54,1.54);this.roll+=shift[2];
+    this.angles=add(this.angles,shift);this.angles[1]=clamp(this.angles[1],-1.54,1.54);
   }
   move(dx,dy,nearHole=false){
     this.interrupt();
@@ -180,8 +233,25 @@ export class Camera {
   }
   update(dt,now,orbit=false,reduced=false) {
     const f=this.flight;
-    if(f){
-      f.time+=dt;
+    const before=this.logSpan;
+    if(f?.path){
+      if(!f.paused)f.time+=dt;
+      const t=clamp(f.time/f.duration),k=smooth(t);
+      this.logSpan=f.path.at(t);f.part=t;
+      const anchor=f.useSource?f.source:this.target;
+      this.pos=this.place(anchor,this.logSpan);
+      if(!f.useSource&&mag(f.fromOffset)>0){
+        const retreat=10**Math.min(0,this.logSpan-f.start);
+        this.pos=add(this.pos,scale(f.fromOffset,(1-k)*retreat));
+      }
+      this.angles=add(this.attitude(this.logSpan),lerp3(f.offsetA,f.toOffset,k));
+      this.angles[1]=clamp(this.angles[1],-1.54,1.54);
+      if(t>=1){
+        this.pos=this.place(this.target,this.goal);
+        this.angles=f.endA.slice();this.flight=null;
+      }
+    }else if(f){
+      if(!f.paused)f.time+=dt;
       const t=clamp(f.time/f.duration);
       const rise=f.apex-f.start,fall=f.apex-this.goal;
       const midpoint=(rise+.78)/(rise+fall+1.56);
@@ -195,9 +265,14 @@ export class Camera {
     }else{
       const k=reduced?1:1-Math.exp(-dt*12.7);
       if(orbit)this.az+=dt*.095;
-      this.logSpan=mix(this.logSpan,this.goal,k);
-      if(Math.abs(this.logSpan-this.goal)<.00008)this.logSpan=this.goal;
-      this.pos=positionFor(this.target,this.logSpan,this.atlas);
+      const scrubbing=this.input==='scrub',pinching=this.input==='pinch';
+      const speed=scrubbing?clamp(3+Math.abs(this.goal-this.logSpan)*1.85,4,15):
+        pinching?4.6:this.route?3.35:3.95;
+      [this.logSpan,this.velocity]=reduced?[this.goal,0]:
+        settle(before,this.velocity,this.goal,dt,scrubbing?31:pinching?42:22,speed);
+      if(Math.abs(this.logSpan-this.goal)<.000055){this.logSpan=this.goal;this.velocity=0}
+      if(this.route)this.advanceAngles(before,this.logSpan);
+      this.pos=this.place(this.target,this.logSpan);
       if(this.offset){
         this.offset=scale(this.offset,1-k);
         if(mag(this.offset)<Math.pow(10,this.logSpan-5))this.offset=null;
@@ -206,11 +281,17 @@ export class Camera {
       this.angles=lerp3(this.angles,[this.az,this.el,this.roll],k);
     }
     const F=makeFrame(this.pos,Math.pow(10,this.logSpan),this.angles,this.w,this.h,now);
-    const active=f&&f.part<.5?f.source:this.target;
+    const active=f?.path?f.useSource&&this.scope(this.logSpan)<-2.63?f.source:this.target:
+      f&&f.part<.5?f.source:this.target;
+    F.route=inSystem(active)&&(!f||!!f.path);
+    F.travelling=!!(f?.path&&this.flight);
+    F.sailing=!!(F.travelling&&f.auto);
+    F.changing=!!(this.flight&&!f.paused)||Math.abs(this.logSpan-this.goal)>.00006&&!f;
+    F.motion=Math.abs(before-this.logSpan)/Math.max(.001,dt);
     F.target=this.target;F.active=active;F.host=hostFor(active,this.atlas);
     F.inner=innerFor(active,this.atlas);
-    F.scope=F.L-log(Math.max(1,1.12/this.ratio));
-    F.current=this.flight?this.target:displayFor(this.target,F.scope,this.atlas);
+    F.scope=this.scope(F.L);
+    F.current=this.flight&&!f.path?this.target:displayFor(active,F.scope,this.atlas);
     F.yaw=this.yaw;F.pitch=this.pitch;
     F.flying=!!this.flight;
     F.fit=o=>this.fit(o);

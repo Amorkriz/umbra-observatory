@@ -45,3 +45,27 @@ export function focusMarks(f){
   if(f.inner!==SUN&&f.inner.kind!=='planet'&&f.inner.kind!=='field')marks.push([f.inner,[.65,.85,1],41]);
   return marks;
 }
+
+// The first pass shares exact float positions with the full point buffers.
+// Names, measurements and hit testing always come from the original catalog.
+export function quickFields(buffer){
+  const v=new DataView(buffer);
+  if(buffer.byteLength<20||v.getUint32(0)!==0x554d4231)throw Error('Invalid first-pass star field');
+  let pos=20;
+  const result={};
+  for(const [i,key] of ['qsos','twomrs','islands','stars'].entries()){
+    const n=v.getUint32(4+i*4,true);
+    if(!n||n>30000||pos+n*17>buffer.byteLength)throw Error('Incomplete first-pass star field');
+    const a=result[key]=new Float32Array(n*8);
+    for(let j=0;j<n;j++){
+      const k=j*8;
+      a[k]=v.getFloat32(pos,true);a[k+1]=v.getFloat32(pos+4,true);a[k+2]=v.getFloat32(pos+8,true);
+      a[k+3]=v.getUint8(pos+12)/8;
+      a[k+4]=v.getUint8(pos+13)/255;a[k+5]=v.getUint8(pos+14)/255;a[k+6]=v.getUint8(pos+15)/255;
+      a[k+7]=v.getUint8(pos+16)/128;
+      pos+=17;
+    }
+  }
+  if(pos!==buffer.byteLength)throw Error('Unexpected first-pass version');
+  return result;
+}

@@ -42,6 +42,13 @@
 - 直径和平均轨道尺度参考 [NASA 行星资料](https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/)、[冥王星](https://science.nasa.gov/dwarf-planets/pluto/facts/)、[月球](https://science.nasa.gov/moon/facts/) 与[太阳](https://science.nasa.gov/sun/facts/)。未直接观测到的[奥尔特云](https://science.nasa.gov/solar-system/oort-cloud/facts/)没有加入虚构粒子。
 - [人马座 A*](https://www.eso.org/public/news/eso2208/) 和 [M87*](https://www.eso.org/public/news/eso1907/) 使用 EHT 的毫米波干涉重建图和偏振图。亮度和线条分别代表辐射强度与偏振方向。[天鹅座 X-1](https://arxiv.org/abs/2102.09091) 使用钱德拉 X 射线影像，不能分辨黑洞阴影。
 
+## 连续飞行与视野尺度
+
+- 渲染器以光年为长度单位，沿视野跨度的常用对数移动。相机经过本星系群、银心方向和太阳邻域，最后跟随星历中的地球位置。相机速度在银河、行星轨道和地球附近放慢。画面时间不代表天体的运动时间。
+- 网页首次载入远景时，`assets/flight.bin` 先显示 15,947 个星表点，分别取自 SDSS DR16Q、2MRS、星系表和 HYG。它们已计入各自星表。文件保留渲染缓冲区中坐标的三个 Float32 分量，颜色、亮度与点径经过量化。完整数据到达后渐变接替。
+- 在仓库根目录运行 `node tools/flight-fields.mjs --check` 可以逐字节校验这份子集。更新上游星表后，运行 `node tools/flight-fields.mjs` 可重新生成。运行 `node tools/check-flight.mjs` 可检查相机往返路径、暂停、屏幕旋转与手动接管。
+- [ESO 全天照片](https://www.eso.org/public/images/eso0932a/)的中心对齐银河中心方向。照片呈现的是地球观察者的视角。地球的轮廓和云系来自 [NASA / DSCOVR EPIC](https://science.nasa.gov/earth/earth-observatory/an-epic-new-view-of-earth-86257/)。星表点的大小和不同尺度之间的视觉衔接服务于导航，不能据此测量天体直径或推断飞船的真实航迹。
+
 ## 复现
 
 1. 执行 `python3 tools/build_catalog.py` 下载并按固定提交和 SHA-256 核验三个基础目录。可传入本地原始 CSV 文件夹。

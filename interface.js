@@ -1,3 +1,4 @@
+import {EARTH} from './passage.js';
 import {gaiaLink} from './sources.js';
 import {SkyUI} from './sky-ui.js';
 import {formatAngle} from './hips.js';
@@ -314,8 +315,8 @@ export class Panels {
   }
   update(f){
     const p=f.plate;
-    const show=p&&(p.alpha>.49||p.state==='error')&&!f.flying;
-    const chart=show||f.flying?null:chartKey(f);
+    const show=p&&(p.alpha>.49||p.state==='error')&&(!f.flying||f.travelling);
+    const chart=show||f.flying&&!f.travelling?null:chartKey(f);
     const key=show?[p.o.id,p.key,p.state,p.m.key,p.scope?.revision,p.scope?.sources.status,!!p.view,p.scope?.working,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
     if(this.last===key)return;
     this.last=key;
@@ -378,6 +379,9 @@ export class Ruler {
   constructor(cam,atlas) {
     this.cam=cam;this.atlas=atlas;
     this.steps=[...document.querySelectorAll('#levels button')];
+    $('ruler').addEventListener('pointerdown',()=>{this.grabbed=true});
+    const release=()=>{this.grabbed=false};
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])$('ruler').addEventListener(name,release);
     for(let i=0;i<=75;i++)$('ticks').append(el('b'));
     $('ruler').oninput=()=>this.onScale(this.toLog(+$('ruler').value/10000));
     $('out').onclick=()=>this.onDelta(.42);
@@ -385,11 +389,12 @@ export class Ruler {
     this.steps.forEach((b,i)=>b.addEventListener('click',e=>{
       if(!this.special)return;
       e.stopPropagation();
-      this.onScale(this.stops()[i]);
+      if(!i&&!holesOnly){this.onUniverse();return}
+      this.onScale(this.stops()[i],true);
     }));
   }
   stops(){
-    const {cam}=this,end=cam.min,max=cam.max;
+    const {cam}=this,end=cam.homePath?cam.fit(EARTH):cam.min,max=cam.max;
     if(holesOnly)return Array.from({length:6},(_,i)=>max+(end-max)*i/5);
     if(this.special){
       const plate=cam.fit(cam.target),span=max-plate;
@@ -399,9 +404,25 @@ export class Ruler {
     for(let i=4;i>0;i--)levels[i]=Math.max(levels[i],levels[i+1]+.48);
     return levels;
   }
-  toLog(t){
-    const steps=this.stops(),f=clamp(t)*5,i=Math.min(4,Math.floor(f));
-    return steps[i]+(steps[i+1]-steps[i])*(f-i);
+  toLog(t,steps=this.stops()){
+    // Monotone Hermite interpolation keeps the speed continuous as a pointer
+    // crosses a labelled tick. Adjacent intervals span different decades.
+    const f=clamp(t)*5,i=Math.min(4,Math.floor(f)),u=f-i;
+    const d=steps[i+1]-steps[i];
+    const mean=(a,b)=>a*b>0?2*a*b/(a+b):0;
+    const a=i?mean(d,steps[i]-steps[i-1]):d;
+    const b=i<4?mean(d,steps[i+2]-steps[i+1]):d;
+    return steps[i]+u*(a+u*((3*d-2*a-b)+u*(a+b-2*d)));
+  }
+  position(L,steps){
+    if(L>=steps[0])return 0;
+    if(L<=steps[5])return 1;
+    let a=0,b=1;
+    for(let i=0;i<17;i++){
+      const mid=(a+b)*.5;
+      if(this.toLog(mid,steps)>L)a=mid;else b=mid;
+    }
+    return (a+b)*.5;
   }
   update(f) {
     const o=f.current,c=this.cam;
@@ -425,44 +446,50 @@ export class Ruler {
       }));
     }
     for(const b of $('shortcuts').children)b.classList.toggle('chosen',b.dataset.go===o.id);
-    $('back').hidden=c.history.length===0;
+    if($('back').hidden!==(c.history.length===0))$('back').hidden=c.history.length===0;
     const special=holesOnly||isSky(c.target)||c.min>c.fit(view('solar-system'))-.42;
-    if(special!==this.special){
+    if(special!==this.special||this.home!==c.homePath){
+      this.home=c.homePath;
       this.special=special;
       const names=holesOnly?this.stops().map(l=>Number((10**(c.fit(o)-l)).toFixed(1))+'×'):special?
-        ['宇宙','远景','周边','天区','影像','细节']:['宇宙','星系群','银河','恒星','太阳系','近景'];
-      this.steps.forEach((b,i)=>{b.textContent=names[i];if(special)b.removeAttribute('data-go');else b.dataset.go=['universe','local','milky-way','nearby','solar-system','sun'][i]});
+        ['宇宙','远景','周边','天区','影像','细节']:['宇宙','星系群','银河','恒星','太阳系',c.homePath?'地球':'近景'];
+      this.steps.forEach((b,i)=>{b.textContent=names[i];if(special)b.removeAttribute('data-go');else b.dataset.go=['universe','local','milky-way','nearby','solar-system',c.homePath?'earth':'sun'][i]});
     }
-    const steps=this.stops();
-    let i=0;
-    while(i<4&&steps[i+1]>f.L)i++;
-    const t=clamp((f.L-steps[i])/(steps[i+1]-steps[i]));
-    const percent=(i+t)*20;
+    const steps=this.stops(),percent=this.position(f.L,steps)*100;
     if(Math.abs((this.lastPercent??-1)-percent)>.001){
       this.lastPercent=percent;
-      $('thumb').style.left=percent+'%';$('ruler').value=Math.round(percent*100);
-      const index=Math.round(i+t);
+      $('track').style.setProperty('--travel',percent.toFixed(3)+'%');
+      const index=Math.round(percent/20);
       this.steps.forEach((b,j)=>b.classList.toggle('on',j===index));
     }
+    if(!this.grabbed&&$('ruler').valueAsNumber!==Math.round(percent*100))
+      $('ruler').value=Math.round(percent*100);
     const p=f.plate?.alpha>.49?f.plate:null;
-    const heading=p?p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率':'视野';
-    const label=p?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
-    $('ruler').setAttribute('aria-valuetext',heading+' '+label);
-    $('measure').firstElementChild.textContent=heading;
-    $('distanceNow').textContent=label;
-    $('spanNow').hidden=!p?.dynamic;
+    const measured=p&&(!p.limb||p.zoom>=.49);
+    const heading=measured?(p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率'):'视野';
+    const label=measured?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
+    if(this.currentLabel!==heading+label){
+      this.currentLabel=heading+label;
+      $('ruler').setAttribute('aria-valuetext',heading+' '+label);
+      if($('measure').firstElementChild.textContent!==heading)$('measure').firstElementChild.textContent=heading;
+      $('distanceNow').textContent=label;
+    }
+    if($('spanNow').hidden!==!p?.dynamic)$('spanNow').hidden=!p?.dynamic;
     if(p?.dynamic)$('spanNow').textContent='视场 '+formatAngle(p.view.span);
-    $('in').disabled=c.goal<=c.min+.0001;$('out').disabled=c.goal>=c.max-.0001;
+    const atMin=c.logSpan<=c.min+.0001,atMax=c.logSpan>=c.max-.0001;
+    if($('in').disabled!==atMin)$('in').disabled=atMin;
+    if($('out').disabled!==atMax)$('out').disabled=atMax;
   }
 }
 function drawOrbitLines(f,ctx) {
-  if(f.L>-1.8||f.L<-8.6||mag(f.pos)>AU*70||f.plate?.alpha>.07)return;
-  const a=blend(-1.8,-2.85,f.L)*blend(-8.6,-7,f.L);
+  if(f.L>-1.4||f.L<-8.6||mag(f.pos)>AU*70)return;
+  const a=blend(-1.4,-2.68,f.L)*blend(-8.28,-6.77,f.L)*(1-blend(.09,.63,f.plate?.zoom||0));
   for(const p of PLANETS) {
     const apparent=AU*(p.id==='moon'?p.parentDistance:p.au)*f.zoom;
-    if(apparent<3||apparent>f.h*25)continue;
+    if(apparent<2.5||apparent>f.h*25)continue;
+    const exposure=a*blend(2.5,19,apparent)*blend(f.h*25,f.h*7,apparent);
     ctx.lineWidth=p===f.inner?1.28:.95;
-    ctx.strokeStyle='rgba(164,200,245,'+a*(p===f.inner?.75:.38)+')';
+    ctx.strokeStyle='rgba(164,200,245,'+exposure*(p===f.inner?.76:.41)+')';
     ctx.beginPath();let line=false;
     for(const pos of p.track) {
       const s=f.project(pos,12);
@@ -485,7 +512,7 @@ export class Overlays {
   constructor(atlas,go,info,detail) {this.info=info;this.detail=detail;
     this.atlas=atlas;this.go=go;
     this.pins=[];this.targets=[];this.visible=true;
-    this.ctx=$('orbits').getContext('2d');
+    this.guide=$('guideStar');this.ctx=$('orbits').getContext('2d');
   }
   size(w,h){
     const r=Math.min(devicePixelRatio,2);
@@ -502,11 +529,44 @@ export class Overlays {
     return entry;
   }
 
+  guideStar(f,visible){
+    const el=this.guide;
+    if(!el)return;
+    let o,k=0;
+    const L=f.scope;
+    if(visible&&f.travelling){
+      if(L>5.67){
+        o=MW;k=blend(8.4,7.32,L)*blend(5.67,6.1,L);
+      }else if(L>-3.64){
+        o=SUN;k=blend(3.92,3.06,L)*blend(-3.64,-2.71,L);
+      }else{
+        o=f.inner;
+        k=blend(-3.65,-4.37,L)*blend(-7.84,-7.22,L);
+      }
+    }
+    const p=k>.002?(o===MW&&f.plate?.sky?f.plate:f.project(o.pos)):null;
+    if(!p){if(!el.hidden)el.hidden=true;return}
+    const x=p.x??p.cx,y=p.y??p.cy;
+    const opacity=k*blend(12,36,Math.min(x,f.w-x))*blend(72,146,y)*
+      blend(f.h-106,f.h-193,y);
+    if(opacity<.002){el.hidden=true;return}
+    if(this.guideBody!==o){
+      this.guideBody=o;
+      el.lastElementChild.textContent=o===MW?'银河系':o===SUN?'太阳':o===EARTH?'地球':o.name;
+      el.classList.toggle('blue',o!==MW&&o!==SUN);
+    }
+    if(el.hidden)el.hidden=false;
+    el.style.opacity=opacity.toFixed(3);
+    el.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+  }
   update(f,immersive){
     const {w,h,scope:L}=f,small=w<=680||h<541;
     const show=this.visible&&!immersive;
-    this.ctx.clearRect(0,0,w,h);
-    if(show)drawOrbitLines(f,this.ctx);
+    this.guideStar(f,show);
+    const orbitVisible=show&&f.L<=-1.4&&f.L>=-8.6&&mag(f.pos)<=AU*70;
+    if(this.drew) this.ctx.clearRect(0,0,w,h);
+    this.drew=!!(orbitVisible||show&&f.plate?.dots?.length);
+    if(orbitVisible)drawOrbitLines(f,this.ctx);
     let n=0;this.targets=[];this.marks=[];
     const rects=[],upper=(small?60:85);
     const bottom=h-(h<=540?90:w<=680&&f.plate?h<731?225:262:w<=860?209:147);
@@ -516,7 +576,7 @@ export class Overlays {
       if(rect.width)rects.push({l:rect.left,r:rect.right,top:rect.top,b:rect.bottom,px:-100,py:-100});
     }
     const maxCount=photo?(small?3:5):small?6:9;
-    if(!f.flying){
+    if(!f.flying&&!f.inertia){
       if(photo&&show){
         const {dots}=photo;
         this.marks=photo.sky?dots:[];
