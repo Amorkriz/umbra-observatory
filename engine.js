@@ -24,7 +24,7 @@ export function picksFor(f,a) {
     }
     if(L<-.5&&L>-7.2)marks.push(SUN,PLANETS[5],PLANETS[8],PLANETS[2],PLANETS[4],PLANETS[7],PLANETS[6],PLANETS[3],PLANETS[1],PLANETS[0],PLANETS[9]);
   } else if(f.host.m===87)marks.push(HOLES[1]);
-  if(f.target.kind!=='view'&&f.target!==MW&&!f.target.sourceId)marks.unshift(f.target);
+  if(f.target.kind!=='view'&&f.target.kind!=='field'&&f.target!==MW&&!f.target.sourceId)marks.unshift(f.target);
   return [...new Set(marks)].filter(Boolean);
 }
 

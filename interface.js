@@ -1,3 +1,7 @@
+import {gaiaLink} from './sources.js';
+import {SkyUI} from './sky-ui.js';
+import {formatAngle} from './hips.js';
+import {isSky} from './archive.js';
 import {cycle,format,unit,clamp,blend,mag,sub,MW,AU,KM,SUN,HOLES,PLANETS,view,sources} from './atlas.js';
 import {picksFor} from './engine.js';
 import {EYE} from './navigation.js';
@@ -39,6 +43,7 @@ const gaia='https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/358/vcep&So
 const ephem=['JPL · Horizons 星历',jc];
 const objectPath=o=>o.kind==='quasar'?['SDSS · DR16Q','https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=VII/289/dr16q&SDSS='+encodeURIComponent(o.key.slice(6))]:['2MRS · 近红外红移巡天','https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=J/ApJS/199/26/table3&ID='+encodeURIComponent(o.key.slice(7))];
 export function subtitle(o) {
+  if(o.kind==='field')return o.gaia?'星源坐标 · J2016.0':'按天球方向定位';
   if(o===MW)return '从地球看银河';
   if(o.kind==='hole')return '距地球 '+o.distance+' 光年';
   if(o.kind==='view')return ({
@@ -65,7 +70,7 @@ function shortcutsFor(o) {
   if(o.sourceId)return [o.field||'m31','sirius','sun'];
   if(o.id==='m31')return ['hubble-v1','m33','m51'];
   if(o.m===87)return ['m87','m31','m51'];
-  if(o.kind==='galaxy'&&o!==MW||o.kind==='quasar')return ['m31','m51','m87-galaxy'];
+  if(o.kind==='galaxy'&&o!==MW||o.kind==='quasar'||o.kind==='field')return ['m31','m51','m87-galaxy'];
   if(o.kind==='star'||o.id==='nearby')return ['sirius','betelgeuse','sun'];
   if(o.kind==='view'&&o.span>100000)return ['milky-way','m31','m87-galaxy'];
   return ['saturn','pluto','sgr'];
@@ -80,7 +85,18 @@ function sprite(o) {
 function metadata(o) {
   const rows=[['分类',o.type]];
   let note='',story=o.story,source=['NASA · 星系',sources.nasa];
-  if(o.kind==='hole'){
+  if(o.kind==='field'){
+    source=['MAST · 档案入口','https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html'];
+    rows.push(['定位方式',o.gaia?'Gaia DR3 · J2016.0':o.resolver?o.resolver+' · MAST':'ICRS 坐标']);
+    if(o.gaia){
+      source=['VizieR · Gaia DR3',gaiaLink(o.gaia)];
+      rows.push(['星源编号',o.gaia]);
+      if(Number.isFinite(o.gmag))rows.push(['G 星等',o.gmag.toFixed(3)]);
+      if(Number.isFinite(o.pmRa))rows.push(['自行 (α*，δ)',o.pmRa.toFixed(2)+'，'+o.pmDec.toFixed(2)+' mas/年']);
+      story='蓝圈基于 Gaia DR3 目录。它只标出天球方向，前景源也会与更远的星系重合。不同观测日期、仪器和波段会影响辨认。';
+    }
+    note='此处只记录天球方向。没有独立距离时，目标不会被放到三维星图中的假定位置。';
+  }else if(o.kind==='hole'){
     rows.push(['质量',o.mass+' 个太阳'],['距地球',o.distance+' 光年'],['位置',o.location]);
     note=o.id==='cyg'?'X 射线观测揭示了双星系统中高温物质的辐射。':'EHT 组合多座射电望远镜的干涉测量，重建出目标的亮度分布。颜色用于区分信号强弱。';
     source=[o.source,o.url];
@@ -142,7 +158,7 @@ function metadata(o) {
     source=o.id==='solar-system'||o.id==='kuiper-belt'?ephem:o.id==='oort-cloud'?['NASA · 奥尔特云','https://science.nasa.gov/solar-system/oort-cloud/facts/']:o.id==='nearby'?['Nash · HYG 4.1',sources.hyg]:['星表和筛选方法',doc+'DATA.md'];
     note='视野指焦点平面的垂直跨度。光点大小与颜色用于辨认天体，空白区域可能没有巡天覆盖。';
   }
-  if(o!==SUN&&o!==MW&&['star','galaxy','quasar'].includes(o.kind)){
+  if(isSky(o)){
     const {ra,dec}=coords(o);rows.push(['赤经 · 赤纬',ra.toFixed(5)+'°  '+(dec>0?'+':'')+dec.toFixed(5)+'°']);
   }
   return {rows,note,story,source};
@@ -158,7 +174,7 @@ function chartKey(f){
 export class Panels {
   constructor(atlas,navigate,copy,plates){this.plates=plates;
     this.atlas=atlas;this.navigate=navigate;this.copy=copy;
-    this.filter='all';this.index=0;
+    this.filter='all';this.index=0;this.sky=new SkyUI(this);
     document.querySelectorAll('dialog').forEach(d=>{
       d.addEventListener('click',ev=>{
         if(ev.target===d){
@@ -184,7 +200,8 @@ export class Panels {
     };
     $('queryForm').onsubmit=e=>{
       e.preventDefault();
-      if(this.list[this.index])this.navigate(this.list[this.index]);
+      if(this.sky.canFind&&(!this.list.length||this.index===0&&/^(M|NGC|IC|Kepler|TRAPPIST|HIP|HD|WR|Abell)\s*[- ]?\d/i.test($('q').value.trim())))this.sky.lookup();
+      else if(this.list[this.index])this.navigate(this.list[this.index]);
     };
   }
   close() {document.querySelectorAll('dialog[open]').forEach(d=>d.close())}
@@ -204,14 +221,15 @@ export class Panels {
     const term=$('q').value.trim();
     document.querySelector('[data-kind=all]').textContent=term?'全部':'精选';
     this.list=this.atlas.search(term,this.filter);
+    this.sky.search(term,this.filter,!!this.atlas.get(term));
     const fragment=new DocumentFragment();
-    if(!this.list.length)fragment.append(el('p','none','没有匹配的天体。试试“天狼星”、M31 或 HIP 32349。'));
+    if(!this.list.length)fragment.append(el('p','none',this.sky.canFind?'本地星表没有匹配。按回车或点击上方按钮，从 MAST 查询该名称。':'没有匹配的天体。试试“天狼星”、M31 或 HIP 32349。'));
     this.list.forEach((o,i)=>{
       const row=el('button','entry'),title=el('div');
       const alias=o.kind==='star'&&o.hip?'HIP '+o.hip:o.m>0?'M'+o.m:o.key;
       const line=[o.latin!==o.name?o.latin:null,alias!==o.name?alias:null].filter(Boolean);
       title.append(el('strong','',o.name),el('small','',line.join(' · ')||o.type));
-      row.title=o.name;row.dataset.id=o.id;row.append(sprite(o),title,el('em','',o.kind==='view'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
+      row.title=o.name;row.dataset.id=o.id;row.append(sprite(o),title,el('em','',o.kind==='view'||o.kind==='field'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
       row.onclick=()=>this.navigate(o);
       row.onpointermove=()=>this.highlight(i);
       fragment.append(row);
@@ -232,7 +250,11 @@ export class Panels {
     if(match)rows.push(['天区内 Gaia 造父变星',match.toLocaleString('en-US')+' 条']);
     if(media&&media.date)rows.push(['影像观测日期',media.date]);
     if(media&&media.wcs)rows.push(['原始画幅视场',Number(media.wcs.fovX.toPrecision(4))+'° × '+Number(media.wcs.fovY.toPrecision(4))+'°']);
-    if(media?.fov)rows.push(['巡天截取宽度',Number(media.fov.toPrecision(4))+'°']);
+    if(media?.fov)rows.push(['天区视场',formatAngle(media.fov)]);
+    if(media?.live){
+      rows.push(['显示采样间距',Number(media.sampling.toPrecision(3))+'″/像素'],['HiPS 图层',media.layerName],
+        ['当前取景中心',media.eye.ra.toFixed(6)+'°  '+media.eye.dec.toFixed(6)+'°']);
+    }
     const archive=$('archive'),record=$('record'),dl=el('dl'),title=el('h2','',o.name);
     title.id='archiveName';
     for(const [name,value] of rows){
@@ -260,7 +282,7 @@ export class Panels {
     else if(o.kind==='view')next=this.atlas.get(({universe:'supercluster',supercluster:'local',local:'milky-way',satellites:'lmc',nearby:'proximacentauri','oort-cloud':'kuiper-belt','kuiper-belt':'pluto','solar-system':'saturn'})[o.id]);
     else if(o.kind==='star'||o.kind==='planet'){
       next=o.kind==='planet'||o===SUN?view('solar-system'):o.host||view('nearby');
-    }else if(o.kind==='quasar')next=view('universe');
+    }else if(o.kind==='quasar'||o.kind==='field')next=view('universe');
     if(o.kind==='hole'){
       const a=el('a','primary',holesOnly?'返回宇宙星图':'黑洞观测站');a.href=(holesOnly?'./index.html#':'./blackhole.html#')+o.id;a.append(icon('open'));actions.append(a);
     }else{
@@ -273,8 +295,11 @@ export class Panels {
       data.append(el('strong','',media.instrument+' · '+media.mode));
       if(plate?.locating)data.append(el('p','','当前用 ESO 全天图标出目标方向。天体细节可能无法分辨。'));
       else data.append(el('p','',media.note));
-      data.append(el('p','credit',media.credit),link(media.remote?'巡天原始视场':'观测机构原页',media.page));
-      if(media.url!==media.page)data.append(link('查看原图',media.url));
+      data.append(el('p','credit',media.fullCredit||media.credit),link(media.live?'Aladin 同天区':media.remote?'巡天原始视场':'观测机构原页',media.page));
+      if(media.url!==media.page)data.append(link(media.live?'图层资料':'查看原图',media.url));
+      if(plate?.scope){
+        const open=el('button','archiveSwitch','望远镜与 MAST 档案');open.onclick=()=>{archive.close();this.sky.open()};data.append(open);
+      }
       if(media.rights)data.append(link('使用条款',media.rights));
       record.append(data);
     }
@@ -283,7 +308,7 @@ export class Panels {
     if(match)record.append(el('p','note','圆圈表示 Gaia DR3 造父变星的天球坐标，屏幕上只绘出一部分。星场拥挤、观测波段和分辨率都会影响辨认。方向重叠本身无法确认星系成员身份。'));
     if(note)record.append(el('p','note',note));
     record.append(link(...source));
-    if(o!==MW&&o!==SUN&&['galaxy','quasar','star'].includes(o.kind))record.append(link('Aladin 天区',externalField(o)));
+    if(isSky(o))record.append(link('Aladin 天区',externalField(o)));
     record.append(actions);
     archive.showModal();archive.scrollTop=0;
   }
@@ -291,9 +316,10 @@ export class Panels {
     const p=f.plate;
     const show=p&&(p.alpha>.49||p.state==='error')&&!f.flying;
     const chart=show||f.flying?null:chartKey(f);
-    const key=show?[p.o.id,p.key,p.state,p.m.key,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
+    const key=show?[p.o.id,p.key,p.state,p.m.key,p.scope?.revision,p.scope?.sources.status,!!p.view,p.scope?.working,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
     if(this.last===key)return;
     this.last=key;
+    this.sky.switchUI(p,show);
     const group=$('origin'),sources=$('origins'),tabs=$('variants'),note=$('observed');
     group.hidden=!show&&!chart;
     $('observatory').dataset.photo=show?p.key:'';
@@ -323,14 +349,16 @@ export class Panels {
       tabs.hidden=false;
     }
     note.replaceChildren();note.hidden=false;
-    if(p.locating||state==='error'){
+    if(p.scope&&(p.view||p.locating)&&!this.atlas.regions[o.id]?.length){
+      note.hidden=true;
+    }else if(p.locating||state==='error'){
       const status=state==='loading'?'正在调取巡天图，暂以全天图定位':state==='offline'?'离线定位 · 仅标出天球方向':p.locating?'巡天图暂不可用 · 仅标出方向':'影像载入失败';
       note.append(el('span','',status));
       if(state!=='loading'&&location.protocol!=='file:'){
         const retry=el('button','','重试');
         retry.onclick=()=>this.plates.retry(m);note.append(retry);
       }
-    }else if(state==='loading')note.append(el('span','','载入高清影像…'));
+    }else if(state==='loading'&&!p.scope)note.append(el('span','','载入高清影像…'));
     else if(this.atlas.regions[o.id]?.length){
       const b=el('button','sky-list','Gaia DR3 · '+this.atlas.regions[o.id].length.toLocaleString('en-US')+' 颗造父变星');
       b.title='查看天区里的造父变星';
@@ -398,7 +426,7 @@ export class Ruler {
     }
     for(const b of $('shortcuts').children)b.classList.toggle('chosen',b.dataset.go===o.id);
     $('back').hidden=c.history.length===0;
-    const special=holesOnly||c.min>c.fit(view('solar-system'))-.42;
+    const special=holesOnly||isSky(c.target)||c.min>c.fit(view('solar-system'))-.42;
     if(special!==this.special){
       this.special=special;
       const names=holesOnly?this.stops().map(l=>Number((10**(c.fit(o)-l)).toFixed(1))+'×'):special?
@@ -422,6 +450,8 @@ export class Ruler {
     $('ruler').setAttribute('aria-valuetext',heading+' '+label);
     $('measure').firstElementChild.textContent=heading;
     $('distanceNow').textContent=label;
+    $('spanNow').hidden=!p?.dynamic;
+    if(p?.dynamic)$('spanNow').textContent='视场 '+formatAngle(p.view.span);
     $('in').disabled=c.goal<=c.min+.0001;$('out').disabled=c.goal>=c.max-.0001;
   }
 }
@@ -489,7 +519,7 @@ export class Overlays {
     if(!f.flying){
       if(photo&&show){
         const {dots}=photo;
-        this.marks=dots;
+        this.marks=photo.sky?dots:[];
         if(!photo.sky&&dots.length){
           const ctx=this.ctx;
           ctx.strokeStyle='rgba(127,225,255,.77)';ctx.lineWidth=1.1;ctx.beginPath();
@@ -498,7 +528,7 @@ export class Overlays {
           for(let j=0,k=0;j<dots.length&&k<count;j++){
             const p=dots[j].p,cell=Math.floor(p.x/22)+'-'+Math.floor(p.y/22);
             if(bins.has(cell))continue;
-            bins.add(cell);
+            bins.add(cell);this.marks.push(dots[j]);
             const r=photo.zoom<2?3:4;
             ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,Math.PI*2);k++;
           }
@@ -564,7 +594,7 @@ export class Overlays {
         const {px,py}=found;
         entry.detail=mark.role==='detail';entry.info=mark.role==='info'||entry.detail;
         if(entry.item!==o||caption.textContent!==name) {
-          caption.textContent=name;entry.item=o;
+          caption.textContent=name;entry.item=o;node.skyTarget=o;
           node.setAttribute('aria-label',entry.detail?'打开'+name+'近照':entry.info?'查看'+name+'的档案':'飞向'+o.name);
         }
         node.hidden=false;

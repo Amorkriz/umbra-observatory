@@ -115,4 +115,5 @@ for(const file of ['index.html','blackhole.html']){
     assert(fs.existsSync(new URL(name,base)),'Missing '+name);
 }
 await import('./observations.mjs');
+await import('./check-sky.mjs');
 console.log('OK · 232,585 catalog records, coordinates, aliases, camera paths, orbital samples, image registration and page dependencies');

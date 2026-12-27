@@ -1,3 +1,4 @@
+import {isSky,connected} from './archive.js';
 import {clamp,blend,mix,mag,sub,add,dot,cross,scale,ORIGIN,CENTER,AU,MW,SUN,view,HOLES,PLANETS} from './atlas.js';
 
 const log=Math.log10;
@@ -30,6 +31,7 @@ export function innerFor(target,atlas) {
 }
 export function displayFor(target,L,atlas) {
   const host=hostFor(target,atlas),near=mag(host.pos);
+  if(target.kind==='field'&&L<.6)return target;
   if(target.catalog&&L<log(target.size)+1.47)return target;
   if(target.sourceId&&L<log(target.size)+.83)return target;
   if(target.kind==='galaxy'&&target!==MW&&L<log(target.size)+.7)return target;
@@ -94,11 +96,17 @@ export class Camera {
   get max(){return this.holesOnly?this.fit(this.target)+.15:this.fit(view('universe'))}
   get min(){
     const obj=innerFor(this.target,this.atlas);
+    if(isSky(obj)&&connected()){
+      const scale=obj.fov||({m31:6,m33:2,lmc:8,smc:7,'hubble-v1':.044})[obj.id]||
+        (obj.kind==='galaxy'&&obj.diam?obj.diam/obj.dist*72:obj.sourceId?.058:obj.kind==='star'?.15:.08);
+      return this.fit(obj)-clamp(Math.log10(scale*3600/12),1.36,3.58);
+    }
     const range=obj.kind==='galaxy'?1.12:obj.kind==='planet'?.91:obj.kind==='hole'?.72:obj.sourceId?.95:.84;
     return this.fit(obj)-range;
   }
   fit(o) {
     const aspect=this.ratio;
+    if(o.kind==='field')return 0;
     if(o.kind==='view'){
       let factor=o.id==='solar-system'?1.13:o.id==='universe'?.93:1.1;
       return log(o.span*Math.max(1,factor/aspect));

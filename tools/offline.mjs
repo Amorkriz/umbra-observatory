@@ -34,18 +34,18 @@ for(const name of ['index','blackhole']){
   await fs.writeFile(join(out,name+'.html'),html);
 }
 await fs.mkdir(join(out,'assets'),{recursive:true});
-for(const name of ['LICENSE','DATA.md','OBSERVATIONS.md'])await fs.copyFile(join(root,name),join(out,name));
+for(const name of ['LICENSE','DATA.md','OBSERVATIONS.md','SKY.md'])await fs.copyFile(join(root,name),join(out,name));
 await fs.copyFile(join(site,'assets/space-grotesk-license.txt'),join(out,'assets/space-grotesk-license.txt'));
 if(process.argv[3])await fs.copyFile(process.argv[3],join(out,'UMBRA-Universe-QR.png'));
 const text=[
-  'UMBRA · 宇宙观测站   /   观测影像离线版 3.0.0','',
+  'UMBRA · 宇宙观测站   /   观测影像离线版 4.0.0','',
   '完整解压 UMBRA 文件夹，用浏览器打开 index.html。请将 media.js 与两个 HTML 文件放在同一目录。',
   '拖动照片可平移，滚轮或双指可缩放。按 / 搜索“土星”“爱心”“M31”或天体编号。',
   '点卡西尼环缝或汤博区的标记可切换到局部近照。点击左下角天体名称查看观测信息。',
   '按 L 开关标注，按 R 复位，按 I 查看档案，按空格轮播精选影像。blackhole.html 是黑洞专题。','',
   '离线包内置 77 张观测影像、星表与星历。没有独立照片的天体会标出全天图方向或所在星场。',
-  '在线版本可按坐标调取 2MASS 和 SDSS 天区。外部资料页和分享链接需要联网。',
-  '代码许可见 LICENSE。影像署名及观测资料见 OBSERVATIONS.md。数据与许可见 DATA.md。','',
+  '要按坐标自动读取韦布、哈勃、巡天图、Gaia 星源或 MAST 底片，请打开在线版。离线包不会主动查询这些服务。',
+  '在线来源见 SKY.md。代码许可见 LICENSE。影像署名及观测资料见 OBSERVATIONS.md。数据与许可见 DATA.md。','',
   '在线观测  https://cogniflux.me/universe/',
   '开源项目  https://github.com/Amorkriz/umbra-observatory',''
 ];

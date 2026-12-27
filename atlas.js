@@ -1,3 +1,4 @@
+import {parseDirection} from './archive.js';
 import {galactic,position,RedshiftCatalog,V1,projectPlate} from './astrometry.js';
 import {tracks} from './ephemeris.js';
 import {photos} from './observations.js';
@@ -273,6 +274,10 @@ export class Atlas {
   get(id) {
     if(typeof id==='object')return id;
     if(!id)return;
+    if(this.objects.has(id))return this.objects.get(id);
+    if(id.startsWith('sky~')||/^[0-9.+-].*[,， ]/.test(id)){
+      const point=parseDirection(id);if(point)return point;
+    }
     const normed=fold(id),obj=this.objects.get(id)||this.byName.get(normed);
     if(obj)return obj;
     if(normed==='m87')return this.objects.get('m87-galaxy');

@@ -490,3 +490,129 @@ kbd{display:inline-grid;place-items:center;height:22px;padding:0 6px;min-width:2
 @media(max-height:540px){
   #observatory[data-photo=""] .byline{font-size:10px;max-width:195px}
 }
+
+/* Sky survey controls. Keep the photograph and its attribution visible. */
+#skyJump,#skyTools,#bands,#skySearch,.skyLine,#lookup,#expTools{display:flex;align-items:center}
+#skyJump{gap:8px;pointer-events:auto}
+#skyJump .glass{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;color:#edf3ff;border-radius:22px;min-height:34px;padding:6px 13px}
+#skyJump .glass:hover{background-color:#3f4c67a8}
+#skyJump svg,.skyLine svg,#lookup svg{height:17px;width:17px;color:#f4d2a7}
+#skyTools{flex-direction:column;align-items:flex-start;gap:9px;max-width:100%}
+#bands{gap:2px;padding:3px;border-radius:24px;pointer-events:auto;max-width:100%;background-color:#0f1624b3}
+#bands button{font-size:.875rem;letter-spacing:.04em;font-weight:500;padding:7px 13px;white-space:nowrap;border-radius:26px;color:#ced6e2}
+#bands button.notHere{color:#9ca8bb}
+#bands button:hover,#skySearch button:hover{background:#fff1;color:white}
+#bands button[aria-pressed=true],.bandGroup button[aria-pressed=true]{background:#ca914031;color:#ffdfb3;box-shadow:inset 0 0 0 1px #e4ab6460}
+.skyLine{gap:11px;max-width:100%;font-size:.8125rem;line-height:1.52;letter-spacing:.015em;color:#dce6f2}
+#skyData{font-weight:500;display:flex;align-items:center;gap:6px;color:#c2e3ff;white-space:nowrap}
+#skyData svg{color:#b3dcff;width:16px;height:16px}
+#skyData:hover,#skyRetry{color:#ffdfb3}
+#skyStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c3cddc;font-size:.75rem}
+#skyStatus.pending:before{content:'';border:1.5px solid #afc9e155;border-top-color:#b9deff;display:inline-block;border-radius:50%;width:9px;height:9px;margin:0 6px 0 0;animation:skyspin 1.15s linear infinite;vertical-align:middle}
+@keyframes skyspin{to{transform:rotate(1turn)}}
+#skyRetry{white-space:nowrap;font-size:.8125rem}
+#spanNow{letter-spacing:.01em;color:#b8c6da;font-variant-numeric:tabular-nums;white-space:nowrap}
+#spanNow:before{content:'·';color:#7587a1;margin-right:9px}
+#observatory[data-telescope] #origin{max-width:min(405px,calc(100vw - var(--left)*2 - var(--pad)))}
+#observatory[data-telescope] #origin .byline{font-size:.75rem}
+#observatory[data-telescope] #origin .source{font-size:.875rem}
+#observatory[data-telescope] #origin{filter:drop-shadow(0 1px 7px #000)}
+#observatory[data-telescope] .shade{background:linear-gradient(180deg,#000718a8 0%,#05081624 21%,transparent 42%,transparent 58%,#01040b30 70%,#01040bce 100%),radial-gradient(ellipse 43% 28% at 7% 17%,#0006118a,transparent)}
+#observatory.immersive #skyTools,#observatory.immersive #skyJump{display:none}
+#observatory.immersive[data-telescope] #origin{max-width:calc(100vw - 36px)}
+#skySearch{flex-wrap:wrap;gap:6px;padding:2px 21px 11px}
+#skySearch button,.bandGroup button{background:#6376971a;border-radius:20px;font-size:.8125rem;line-height:1.4;padding:6px 11px;color:#d4e3fa;border:1px solid #b9d1fa22}
+#lookup{margin:0 13px 8px;border-radius:13px;background:#5978a524;padding:12px 14px;gap:12px;color:#c7e5ff;text-align:left;line-height:1.4;font-size:.875rem;overflow-wrap:anywhere}
+#lookup:hover,.bandGroup button:hover{background:#6c9fdd30}
+#skyPanel{width:570px;padding:30px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+#skyPanel h2{letter-spacing:.015em;font-size:clamp(22px,3.1vw,32px);margin-bottom:6px}
+#skyPanel h3{font-size:1rem;color:#fff;margin:0 0 11px;letter-spacing:.035em;font-weight:550}
+#skyPanel #skyAim{font-variant-numeric:tabular-nums;font-size:.8125rem;color:#9db9d8;margin:0;line-height:1.55}
+#skyPanel>section{margin-top:20px;border-top:1px solid #ecf5ff21;padding-top:18px}
+.bandGroup,.pubLinks,#skyPanel .liveSource{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bandGroup button{padding:7px 13px}
+#skyPanel .layerIntro,#skyPanel .archiveHint,#skyPanel .liveSource{font-size:.8125rem;color:#bfc9d7;line-height:1.7;letter-spacing:.01em;margin:10px 0 0}
+#skyPanel .liveSource{font-size:.75rem;color:#9faec3}
+#skyPanel .source{margin:0 6px 0 0;overflow-wrap:anywhere;font-size:.8125rem}
+#skyPanel .source:hover,.archiveSwitch:hover,#skyData:hover{text-decoration:underline;text-underline-offset:4px}
+.pubLinks{max-height:83px;overflow:auto;gap:5px 10px}
+.pubLinks a{padding:3px 0}
+#skyPanel .obsTitle{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
+.obsTitle strong{font-size:.9375rem;font-weight:550;color:#e8edf5}
+.obsList{overflow-y:auto;max-height:200px;scrollbar-width:thin;scrollbar-color:#ffffff47 transparent;border-radius:12px;background:#050a156b}
+.obsList .obsRow{display:flex;align-items:center;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums;font-size:.875rem;padding:10px 13px;width:100%;border-bottom:1px solid #fff1;line-height:1.4;text-align:left;color:#f0f3fb}
+.obsRow:last-child{border-bottom:none}
+.obsRow span{flex:1;overflow-wrap:anywhere}
+.obsRow time{font-size:.8125rem;color:#a5b6ce}
+.obsRow small{font-size:.8125rem;color:#ffe0af}
+.obsRow:hover{background-color:#38466366}
+.archiveSwitch,.obsRetry{font-size:.875rem;display:block;color:#bae3ff;margin-top:12px}
+#exposure{width:min(1020px,95vw);max-height:94dvh}
+#exposure h2{font-size:clamp(19px,3.5vw,27px)}
+#expView{width:100%;height:min(56dvh,61vw);min-height:185px;background:#000;border-radius:12px;overflow:hidden;position:relative;touch-action:none;cursor:grab}
+#expView:active{cursor:grabbing}
+#expCanvas{width:100%;height:100%;display:block}
+#expLoading{position:absolute;top:45%;left:16px;right:16px;line-height:1.5;text-align:center;color:#b7c5d9;font-size:.875rem}
+#expTools{gap:8px;margin:14px 0}
+#expTools button{font-size:1.125rem;border-radius:24px;min-width:38px;padding:6px;height:36px}
+#expTools #expScale{min-width:70px;font-variant-numeric:tabular-nums;font-size:.875rem}
+#expOpen{margin:0 0 0 auto;font-size:.875rem}
+#exposure p{font-size:.8125rem;line-height:1.6;margin:6px 0 0}
+#exposure #expFile{font-size:.75rem;letter-spacing:.01em;overflow-wrap:anywhere;color:#9dafc5}
+@media(max-width:760px){
+  #observatory[data-telescope] #origin{gap:7px}
+  #bands button{font-size:.8125rem;padding:7px clamp(8px,2.85vw,14px)}
+  #skyTools{gap:6px}
+  #observatory[data-telescope] #origin .source{font-size:.8125rem}
+  #observatory[data-telescope] #origin .byline{font-size:.75rem;letter-spacing:0}
+  #skyData{font-size:.75rem;gap:4px}
+  .skyLine{gap:8px}
+  #skyJump .glass{font-size:.75rem;padding:5px 10px;min-height:32px}
+  #skyPanel,#exposure{padding:22px 18px}
+  #skySearch{padding-inline:11px;gap:5px}
+  #skySearch button{font-size:.75rem;padding:6px 9px}
+  #observatory[data-telescope] #measure{letter-spacing:.02em}
+  .obsList .obsRow{gap:8px;font-size:.8125rem;padding:11px 9px}
+  .obsRow time,.obsRow small{font-size:.75rem}
+  #skyPanel .source{font-size:.75rem}
+}
+@media(max-width:390px),(max-height:540px){
+  #bands{gap:0}
+  #bands button{font-size:.75rem;padding:6px 9px}
+  #skyStatus{font-size:.75rem}
+  #skyData{font-size:.75rem}
+  #observatory[data-telescope] #origin{gap:5px}
+  #skyTools{gap:5px}
+}
+@media(max-height:540px) and (min-width:500px){
+  #observatory[data-telescope] #origin{max-width:315px}
+  #observatory[data-telescope] #origin .source{font-size:.75rem}
+  #observatory[data-telescope] #origin .byline{max-width:240px;font-size:.6875rem}
+  #skyJump{gap:5px}
+}
+
+
+.skyControls{display:flex;align-items:center;gap:7px;max-width:100%;flex-wrap:wrap}
+#skyStars{pointer-events:auto;border-radius:22px;padding:8px 12px;font-size:.8125rem;white-space:nowrap;color:#c3e9ff;background-color:#0f1624b3}
+#skyStars[aria-pressed=true],#skyStars:hover{background-color:#143c52ba;box-shadow:inset 0 0 0 1px #8ad7f960}
+@media(max-width:540px),(max-height:540px){
+  .skyControls{gap:5px}
+  #skyStars{font-size:.75rem;padding:7px 10px}
+}
+@media(max-width:399px),(max-height:540px){
+  #bands button{padding:6px 8px}
+  #skyStars{padding:6px 8px}
+}
+@media(max-width:345px){
+  #bands button{padding:6px}
+  #skyStars{padding:6px}
+  .skyControls{gap:3px}
+}
+
+.spectral{margin:13px 0 5px}
+.spectral summary{font-size:.875rem;color:#cde8ff;cursor:pointer;line-height:1.8}
+.spectral .bandGroup{gap:6px}
+.filterMission{font-size:.8125rem;color:#a6b5cb;letter-spacing:.14em;margin:12px 0 8px}
+.spectral .bandGroup button{font-size:.8125rem;min-height:31px;padding:6px 13px}
+#skyAim{white-space:pre-line}
+#skyPanel .newField{margin:8px 0 5px}

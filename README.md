@@ -1,12 +1,19 @@
 # UMBRA · 宇宙观测站
 
-[开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [影像索引](OBSERVATIONS.md) · [数据与许可](DATA.md)
+[开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [在线观测](SKY.md) · [离线影像](OBSERVATIONS.md) · [数据与许可](DATA.md)
 
 ![ESO 从地球拍摄的银河全景，摄影 S. Brunier](assets/galaxy-cover.jpg)
 
 [ESO / S. Brunier · GigaGalaxy Zoom 全天照片](https://www.eso.org/public/images/eso0932a/) · [使用条款](https://www.eso.org/public/copyright/)
 
-用鼠标滚轮或双指，从数万颗类星体的红移分布一路放大到太阳系。点开天体，查看探测器、地面天文台和空间望远镜的观测影像。每幅图都能回到原始发布页，核对拍摄设备、波段、色彩处理和署名。
+沿星表从类星体和星系群放大到一颗恒星。选择目标后继续放大，观测站会按取景坐标调取韦布、哈勃或巡天影像。左上角显示当前画面的仪器和波段，点“观测档案”可对照滤镜与 NASA / STScI 的 MAST 档案。按需访问的在线图层不受本地照片数量限制。
+
+## 试试在线观测
+
+- [M51 · 韦布的旋臂](https://cogniflux.me/universe/#m51@auto,11)　用滚轮继续放大，或切换到[哈勃 Hα 波段](https://cogniflux.me/universe/#m51@h_Halpha,11)观察发光的气体。
+- [M31 · 哈勃 PHAT 星场](https://cogniflux.me/universe/#m31@hst,26)　点蓝圈查看星表中的造父变星。在其他天区，打开“星源”可从 Gaia DR3 检索附近目标。
+- [M74 · 韦布 F200W](https://cogniflux.me/universe/#m74@w_F200W,9)　对比同一方向的[红外合成图](https://cogniflux.me/universe/#m74@auto,9)。
+- [TRAPPIST-1 所在天区](https://cogniflux.me/universe/#sky~346.622369~-5.041399~0.048~TRAPPIST-1)　查阅附近的哈勃影像和单次观测。标记给出检索方向，目标可能太暗或因自行而偏离标记。
 
 ## 从这几处开始
 
@@ -31,23 +38,25 @@
 
 内置 77 张有来源的观测影像和 232,585 条目录记录。HYG 4.1 提供 109,399 条恒星记录，Gaia DR3 提供 15,021 条造父变星记录。OpenNGC 与 LVDB 提供 10,060 条星系记录，另含 35,573 条 2MRS 红移记录和 62,532 条 SDSS DR16Q 类星体记录。跨目录可能存在重复，目录本身也有覆盖范围和亮度限制。
 
-第 3 版移除了程序生成的星系外观、星球表面、随机星野和宇宙网。银河采用地球视角的全景照片。星图光点大小、颜色是可视化编码，部分距离由红移估算。图片来自不同时间和波段，部分为增强色、伪彩色或射电干涉重建，均在界面中说明。
+在线版可查询 54 个图层，包括韦布 NIRCam、NIRISS 和 MIRI，哈勃 PHAT、GOODS 与多种滤镜组，DESI Legacy DR11、Pan-STARRS1、DECaPS2，以及 NASA/IPAC 提供的 DSS2、2MASS、AllWISE 和 SDSS 巡天。图层覆盖和最高采样级别因天区而异。详见[观测服务与实现](SKY.md)。
 
-没有独立照片的天体可按坐标查询 2MASS 或 SDSS 的真实天区。未分辨的天体可能只有一个光点，也可能太暗而无法辨认。网络请求失败或离线时，会显示已收录的星场或只标出全天图方向。观测站不显示实时天象。
+搜索可用中文名、星表编号和十进制赤经赤纬，例如 `202.469625, 47.195167`。未收录的名称可通过 MAST 查找。点“复制链接”分享正在看的目标、图层和取景位置。
+
+站内使用历史观测，包含可见光照片、多波段合成、灰度和射电干涉重建图。星图光点的大小与颜色用于导航，部分距离由红移估算。没有可用的望远镜拼图时，自动模式会尝试其他巡天，已有清晰近照的亮星可保留近照。网络不可用时，会回到内置星场、独立照片或全天图方向标记。没有人造恒星表面或虚构的远景细节。
 
 ## 离线使用
 
-在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v3.0.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。黑洞专题可直接打开 `blackhole.html`。离线版的内置图和星表不需要网络，查阅外部资料和动态巡天视场需要联网。
+在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v4.0.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。黑洞专题可直接打开 `blackhole.html`。离线包内置图像与星表，不会发起在线观测查询。要获取新的天区影像，请打开[在线版](https://cogniflux.me/universe/)。
 
 ## 本地运行
 
-仓库内的静态页面可直接部署到子目录，无需服务端程序或密钥。用 WebGL 2 绘制三维星图，缺少 WebGL 2 时自动使用 Canvas。
+星图、内置照片和按需加载的 HiPS 图层支持静态发布。MAST 目录及名称解析另有两个只读查询路由，详见[部署说明](SKY.md#在其他站点运行)。用 WebGL 2 绘制三维星图，缺少 WebGL 2 时自动使用 Canvas。
 
 ```sh
 python3 -m http.server 8000
 ```
 
-访问 [本地页面](http://localhost:8000/)。线上源码包含 ES 模块，直接双击仓库里的 HTML 会受浏览器的本地文件权限限制。需要直接双击时请使用离线版。
+访问[本地页面](http://localhost:8000/)，或[在本地使用主站公开的 MAST 查询入口](http://localhost:8000/?mast=public#m51@auto,11)。线上源码包含 ES 模块，直接双击仓库里的 HTML 会受浏览器的本地文件权限限制。需要直接双击时请使用离线版。
 
 使用 Node.js 20 或更新版本可以离线验证目录、图像校验值、观测标定和导航路径。
 
@@ -62,4 +71,4 @@ npm install
 npm run offline
 ```
 
-星表下载、筛选和坐标变换见 [DATA.md](DATA.md)。[OBSERVATIONS.md](OBSERVATIONS.md) 列出全部图片来源。原创代码采用 [MIT 许可](LICENSE)。观测资料、星表、字体与其他素材保留各自的署名和许可。
+星表下载、筛选和坐标变换见 [DATA.md](DATA.md)。[OBSERVATIONS.md](OBSERVATIONS.md) 列出内置图片来源。原创代码采用 [MIT 许可](LICENSE)。观测资料、星表、字体与其他素材保留各自的署名和许可。

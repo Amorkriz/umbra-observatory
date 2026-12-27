@@ -42,6 +42,6 @@ export function focusMarks(f){
   const marks=[[SUN,[1,.79,.44],74]];
   if(f.L>-.9&&f.L<6.3)marks.push([HOLES[0],[1,.75,.44],49],[HOLES[2],[.54,.73,1],32]);
   if(f.L<-.75)for(const p of PLANETS)marks.push([p,planetColors[p.index],p.id==='moon'?19:29]);
-  if(f.inner!==SUN&&f.inner.kind!=='planet')marks.push([f.inner,[.65,.85,1],41]);
+  if(f.inner!==SUN&&f.inner.kind!=='planet'&&f.inner.kind!=='field')marks.push([f.inner,[.65,.85,1],41]);
   return marks;
 }
