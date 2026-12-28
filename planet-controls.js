@@ -1,3 +1,4 @@
+import {FlightControls,gridSize,metres} from './pilot-controls.js';
 import {terrainSites} from './terrain.js';
 import {bodies} from './planet-data.js';
 import {connected} from './archive.js';
@@ -40,14 +41,15 @@ export class PlanetTools{
    this.glow.setAttribute('aria-label','切换球面光照');
    this.glow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path fill="currentColor" stroke="none" d="M12 4.5a7.5 7.5 0 1 1 0 15Z"/><path d="M12 1v1m0 20v1M1 12h1m20 0h1M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg>';
    this.slope=btn('斜看地形',()=>{this.close();this.events.tilt()},'reliefMode');
-   this.slope.title='根据实测高程绕地标飞行 · T';this.slope.hidden=true;
+   this.slope.title='斜看当前位置的实测高程 · T';this.slope.hidden=true;
    this.elevation=byId('elevation');this.elevation.hidden=true;
    this.place=el('span');this.pitch=el('span');this.survey=el('a');
    this.survey.target='_blank';this.survey.rel='noopener noreferrer';
    this.elevation.append(this.place,this.pitch,this.survey);
    bar.append(this.sphere,this.photo,this.more,this.slope,this.glow);
+   this.flight=new FlightControls(this,bar);
    this.line=byId('landingLine');this.hint=el('span');
-   this.again=btn('重试',()=>{this.scene.tiles.retry();this.scene.regions.retry();if(this.scene.current?.demError||this.scene.current?.demPartial){const g=this.scene.current;this.scene.relief.maps.delete(g.zone);if(g.state.pitch)this.scene.relief.load(g.zone);else this.events.tilt()}this.scene.preload(this.body)});
+   this.again=btn('重试',()=>{this.scene.tiles.retry();this.scene.stream.retry();this.scene.regions.retry();if(this.scene.current?.demError||this.scene.current?.demPartial&&!this.scene.current?.field?.error){const g=this.scene.current;this.scene.relief.maps.delete(g.zone);if(!g.zone?.dynamic){if(g.state.pitch)this.scene.relief.load(g.zone);else this.events.tilt()}}this.scene.preload(this.body)});
    this.line.append(this.hint,this.again);
    holder.append(bar,this.elevation,this.line,menu);
    $('origin').insertBefore(holder,$('variants'));
@@ -86,6 +88,7 @@ export class PlanetTools{
      menu.append(group);
    };
    row('全球视角','复位',this.events.reset);
+   if(['earth','moon','mars'].includes(o.id))row('自选坐标','经度，纬度',()=>this.events.coordinates(o));
    for(const s of b.spots){
      const scale=Math.min(this.scene.limit(o,s),s.zoom);
      row(s.name,Number(scale.toFixed(1))+'×',()=>this.events.visit(s),s);
@@ -104,12 +107,13 @@ export class PlanetTools{
    if(!display&&!this.body)return;
    if(!display||this.body!==p.o){this.close();this.body=display?p.o:null}
    const active=!!g;
+   this.flight.update(g,f);
    if(this.holder.hidden===!!display)this.holder.hidden=!display;
    if(this.info.hidden===active)this.info.hidden=!active;
    const app=$('observatory');
    if(app.hasAttribute('data-globe')!==active)app.toggleAttribute('data-globe',active);
    if(this.credit.hidden===!!g?.hasEOX)this.credit.hidden=!g?.hasEOX;
-   const terrain=!!g?.state.pitch;
+   const terrain=!!(g?.state.pitch||g?.state.flight);
    if(app.hasAttribute('data-relief')!==terrain)app.toggleAttribute('data-relief',terrain);
    if(app.hasAttribute('data-ground')!==(g?.zoom>1.61))app.toggleAttribute('data-ground',g?.zoom>1.61);
    const turn=!!(g&&(this.scene.isDown||this.scene.rotor));
@@ -124,21 +128,32 @@ export class PlanetTools{
    if(!active)return;
    const def=g.def;
    const body=def.id;
-   const available=!!g.zone&&!f.flying&&!this.scene.arc;
+   const available=!!g.zone&&!f.flying&&!this.scene.arc&&!g.state.flight;
    if(this.slope.hidden===available)this.slope.hidden=!available;
-   if(this.elevation.hidden===(terrain&&available))this.elevation.hidden=!(terrain&&available);
+   const showDEM=!!(g.field&&g.field.source||terrain&&available);
+   if(this.elevation.hidden===showDEM)this.elevation.hidden=!showDEM;
    if(available){
      const z=g.zone;
      status(this.slope,terrain);set(this.slope,terrain?'回到俯视':'斜看地形');
-     if(this.activeZone!==z){
+     if(!g.field&&this.activeZone!==z){
        this.activeZone=z;
        set(this.place,def.spots.find(s=>s.id===z.id)?.name||'局部地形');
        set(this.survey,z.source);this.survey.href=z.link;this.survey.title='查看高程来源 · '+z.credit;
      }
-     set(this.pitch,g.terrain?'倾角 '+Math.round(g.terrain.angle*180/Math.PI)+'°':'');
+     if(!g.field)set(this.pitch,g.terrain?'倾角 '+Math.round(g.terrain.angle*180/Math.PI)+'°':'');
+   }
+   if(g.field?.source){
+     const h=g.field,z=h.source;
+     this.activeZone=null;
+     set(this.place,'高程 '+metres(h.value));
+     set(this.pitch,(g.terrain&&!g.state.flight?'倾角 '+Math.round(g.terrain.angle*180/Math.PI)+'° · ':'')+'网格约 '+gridSize(h.step));
+     if(this.sourceURL!==z.link||this.survey.textContent!==z.source){
+       this.sourceURL=z.link;set(this.survey,z.source);this.survey.href=z.link;
+       this.survey.title=(z.datum?z.datum+' · ':'')+z.credit;
+     }
    }
    set($('dragHint'),terrain?'左右环绕':'拖动环绕');
-   set($('clickHint'),terrain?'上下调角度':'双击放大');
+   set($('clickHint'),terrain?'上下调角度':g.canFly&&g.zoom>.6?'右键飞到此处':'双击放大');
    const where=g.live?.id||'base';
    if(this.layer!==where||app.dataset.surfaceLayer!==where){
      this.layer=where;app.dataset.surfaceLayer=where;
@@ -151,7 +166,7 @@ export class PlanetTools{
    set(this.coord,labelLocation(...g.center,g.zoom>=100?4:g.zoom>=8?2:1));
    this.scale.style.width=(size/g.mpp).toFixed(1)+'px';
    set(this.size,labelKm(size/1000));
-   const busy=this.scene.tiles.busy||g.reading||g.demReading,issue=g.demError||g.demPartial||g.partial||def.rings&&this.scene.ringFailed||this.scene.tiles.issue||g.regionalError&&!g.live,limited=!!def.clip||body==='pluto'||body==='venus'||body==='jupiter';
+   const busy=this.scene.tiles.busy||g.reading||g.demReading||g.field?.busy,issue=g.demError||g.demPartial||g.partial||def.rings&&this.scene.ringFailed||this.scene.tiles.issue||g.regionalError&&!g.live,limited=!!def.clip||body==='pluto'||body==='venus'||body==='jupiter';
    const missing=def.clip&&(g.center[1]<def.clip[0]||g.center[1]>def.clip[1])||
       body==='pluto'&&g.center[1]<-56||body==='jupiter'&&Math.abs(g.center[1])>85;
    const offline=!connected();
@@ -170,6 +185,15 @@ export class PlanetTools{
    else if(g.previewDEM||g.previewRegion)note=terrain?'实测地形 · 正在加载高清细节…':'正在加载高清影像…';
    else if(terrain)note=issue?'部分影像暂不可用':g.terrain?'实测高程 · '+(f.narrow?'左右环绕，上下调角度':g.state.full?'均匀照明':'展示光照'):'正在调整视角…';
    else if(available&&g.zoom>8&&!busy&&!issue)note='可斜看实测地形 · '+shade;
+   if(g.field){
+     if(g.field.error&&!offline)note='在线高程不可用 · 沿用实测底图';
+     else if(g.field.busy&&!g.field.ready)note='正在读取高程…';
+     else if(g.state.flight){
+       note=offline?g.field.cached?'离线 · 已保留缓存地形':'离线实测地形 · 拖动转向':g.field.busy||this.scene.tiles.busy||g.reading?'沿航向加载影像与高程…':
+         issue?'部分图块不可用 · 保留底图':f.narrow?'拖动转向 · 双指升降':'拖动转向 · Q 降低 · E 升高';
+     }else if(!terrain&&!busy&&!issue)note=offline?'离线实测地形 · 可贴地飞行':g.zoom>=cap*.999?'继续放大可进入贴地飞行':f.narrow?'双指缩放 · 可贴地飞行':'右键飞往指针位置 · V';
+     else if(terrain&&!busy&&!issue)note='实测地形 · 拖动调整视角';
+   }else if(g.canFly&&g.zoom>.69&&!g.state.flight&&!busy&&!issue)note=f.narrow?'双指缩放 · 拖动选择飞行起点':'在星球上右键或按 V 飞往指针位置';
    set(this.hint,note);this.again.hidden=!!(busy&&!g.demPartial&&!g.partial||!issue&&p.state!=='error');
    if(!this.menu.hidden&&(f.flying||!active))this.close();
    const bearing=attitude(g,def)[2];

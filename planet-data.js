@@ -60,6 +60,10 @@ export function maxSurface(o,online=true){
  return def?(online?def.limit:def.offline):1;
 }
 export const closeups={
+ arctic:surf('NOAA-20 · VIIRS','北极真彩色','NASA GIBS / ESDIS · NOAA-20','https://nasa-gibs.github.io/gibs-api-docs/',
+  '极区卫星影像采用 EPSG 3413 投影。夏季观测保留当日云层和海冰，极点附近多轨影像可能有接缝。','2025-06-21'),
+ antarctic:surf('NOAA-20 · VIIRS','南极真彩色','NASA GIBS / ESDIS · NOAA-20','https://nasa-gibs.github.io/gibs-api-docs/',
+  '极区卫星影像采用 EPSG 3031 投影。影像中的云、积雪与冰面不一定与测绘高程的采集日期相同。','2025-12-21'),
  summit:surf('Sentinel-2A','珠峰 · 真彩色','ESA / Copernicus · 2024-12-17','https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_45RVL_20241217_0_L2A',
  '同一次过境的两幅地表反射率影像，以红、绿、蓝波段重投影，统一调整曝光。云、积雪和阴影会随拍摄时间而变化。','2024-12-17','Contains modified Copernicus Sentinel data 2024 · ESA · Sentinel-2A MSI L2A · 45RVL / 45RVM','https://www.copernicus.eu/en/access-data/copyright-and-licences'),
  earth:surf('Sentinel-2 cloudless','卫星拼图','EOX IT Services GmbH · ESA / Copernicus','https://s2maps.eu',
@@ -87,7 +91,27 @@ const aliases={
  tenzing:['丹增','Tenzing Montes'],edge:['侧看星环','星环侧视'],'red-spot':['Great Red Spot']
 };
 const clean=q=>q.normalize('NFKC').toLowerCase().replace(/[·\s_.,'’\-]/g,'');
+export function groundCoordinates(query,atlas){
+ const s=query.normalize('NFKC').trim().replace(/−/g,'-');
+ // Body + signed east longitude + signed north latitude. A body prefix
+ // keeps celestial right ascension and declination queries unambiguous.
+ const m=/^(地球|月球|月亮|火星|earth|moon|mars)\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))°?\s*([EeWw])?(?:\s*,\s*|\s+)([+-]?(?:\d+(?:\.\d*)?|\.\d+))°?\s*([NnSs])?$/i.exec(s);
+ if(!m)return;
+ const id=({'地球':'earth','月球':'moon','月亮':'moon','火星':'mars'})[m[1]]||m[1].toLowerCase();
+ const o=atlas.get(id);
+ let lon=+m[2],lat=+m[4];
+ if(!o||Math.abs(lon)>360||Math.abs(lat)>90||m[3]&&lon<0||m[5]&&lat<0)return;
+ if(m[3]?.toUpperCase()==='W')lon=-lon;
+ if(m[5]?.toUpperCase()==='S')lat=-lat;
+ lon=+(lon-Math.floor((lon+180)/360)*360).toFixed(7);
+ const label=Math.abs(lon)+'°'+(lon<0?'W':'E')+'  '+Math.abs(+lat.toFixed(7))+'°'+(lat<0?'S':'N');
+ const zoom={earth:1650,moon:740,mars:1530}[id];
+ const spot={lon,lat,name:label,zoom,coordinates:true,id:'surface,'+lon+','+lat+','+zoom+',0'};
+ return {body:o,spot,id,name:label,latin:o.name,key:'地表坐标',kind:o.kind,exact:true};
+}
 export function landmarksFor(query,atlas){
+ const point=groundCoordinates(query,atlas);
+ if(point)return [point];
  const term=clean(query);
  if(!term||/^\d+$/.test(term))return [];
  const hits=[];

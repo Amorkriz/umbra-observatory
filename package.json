@@ -1,12 +1,12 @@
 {
   "name": "umbra-observatory",
   "private": true,
-  "version": "4.3.0",
+  "version": "4.4.0",
   "type": "module",
   "license": "MIT",
-  "description": "Explore stars and galaxies, orbit planets and zoom from spacecraft maps to measured terrain. Includes Webb, Hubble, Gaia and MAST observations.",
+  "description": "Explore stars and galaxies and fly over Earth, the Moon and Mars with imagery and measured elevation streamed by location.",
   "scripts": {
-    "test": "node tools/check.mjs && node tools/check-planets.mjs && node tools/flight-fields.mjs --check",
+    "test": "node tools/check.mjs && node tools/check-planets.mjs && node tools/check-ground.mjs && node tools/flight-fields.mjs --check",
     "offline": "node tools/offline.mjs"
   },
   "devDependencies": {

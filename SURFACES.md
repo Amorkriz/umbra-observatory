@@ -9,7 +9,7 @@
 - 拖动时跟踪指针下的地表点，允许越过两极和经度接缝。滚轮或双指缩放围绕光标或两指中点进行。坐标统一显示东西经和南北纬，比例尺指中心附近的水平距离。
 - 可环绕八大行星、月球和冥王星。四颗巨行星显示云层，金星显示雷达反射。靠近时只在有对应资料的区域加载更高分辨率影像。倍率表示相对全球视角的缩放量，不直接等于地面分辨率。
 - 使用不同日期、仪器和波段的地图，可能看到亮度接缝、地标偏差、云雪、阴影及轨道条带。高纬、未照亮区域和原始拼图空洞有缺测。深色、透明或网纹区域不能解释为真实地貌。放大不会生成观测中不存在的建筑、岩石或地形。
-- 「斜看」在有实测高程的窗口内沿观察射线求地形交点，使用局部水平尺度和等比例高程。无法从正射影像恢复垂直崖壁被遮住的纹理。接近边界会限制俯角。画面可用于浏览，不作为测绘、着陆或登山依据。
+- 地球、月球、火星的「斜看地形」和「贴地飞行」支持自选坐标。地形网格在相机周围展开，按当地水平距离与实际高差等比绘制，并计入球面曲率。相机跟随脚下地形，地表坐标用指针射线与地形求交。冥王星的倾斜视角限于局部实测窗口。正射影像无法恢复被遮住的垂直崖壁，画面仅供浏览。
 
 ## 影像来源与署名
 
@@ -38,7 +38,29 @@ EOX 署名与改动说明
 
 [旅行者 2 号 ISS](https://pds-rings.seti.org/voyager/iss/derived.html) 的反射亮度与 [PPS 掩星](https://pds-rings.seti.org/voyager/pps/profiles.html) 的法向光学深度来自 NASA PDS Ring-Moon Systems Node。原表为 `IS2_P0001_V01_KM002.TAB` 第二列与 `PS1P01.TAB` 第四列。截取距中心 74,000 至 138,700 千米的共同范围，分别按半径汇总到 4,096 个区间并绕赤道展开。颜色参考[卡西尼号 PIA11142](https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/)（NASA / JPL / Space Science Institute）。该展示保留径向结构，不能还原所有方位的辐条、螺旋波或瞬时变化。可对照[卡西尼号照片](https://cogniflux.me/universe/#saturn@photo)与[环缝特写](https://cogniflux.me/universe/#saturn-division)。
 
-## 九组可倾斜的高程窗口
+## 由坐标选择高程和正射影像
+
+在星球上右键选点或按 `V`。也可以直接打开[阿尔卑斯山](https://cogniflux.me/universe/#earth@fly,7.82,45.98,1320,12,78)、[哥白尼环形山](https://cogniflux.me/universe/#moon@fly,-20.08,9.62,2200,230,75)、[水手谷](https://cogniflux.me/universe/#mars@fly,-59.53,-13.45,2000,37,76)和[盖尔陨石坑](https://cogniflux.me/universe/#mars@fly,137.487,-4.568,166,189,78)。分享视角从暂停状态开始，空格可巡航。相机朝向与航速用于浏览。左上角「高程」是当前取样的地表高度，下方「离地」是镜头相对于该地面的距离。读数可随分辨率和参考基准的变化而变动。
+
+| 天体 | 连续底图和在线近景 | 有覆盖时使用的测绘资料 |
+|---|---|---|
+| 地球 | [NOAA NCEI ETOPO 2022 Surface](https://doi.org/10.25921/fd45-gt74) 全球预览取自 60 角秒产品。绝对纬度超过 84.5° 时按位置读取 15 角秒 GeoTIFF 的表面高程。为避免把海底显示在海面上，ETOPO 负值置零，这也会抹平低于海平面的陆地。 | [Mapterhorn](https://mapterhorn.com/attribution/) 的 Terrarium 高程瓦片，含 Copernicus DEM 和地方测绘。按画面范围选层，同时加载较远山脊，近地时按区域索引继续检查更细的图块。图像层用 Sentinel-2，瑞士部分区域还可读取 SWISSIMAGE。 |
+| 月球 | [NASA / GSFC LRO LOLA Science Team](https://pds-geosciences.wustl.edu/missions/lro/lola.htm) 的 LDEM_16 为全球预览。在线用 [USGS LOLA](https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m) 约 118 米网格，中低纬近景用 [SLDEM2015](https://pgda.gsfc.nasa.gov/products/54) 约 59 米网格。后者来自 NASA LOLA 与 JAXA SELENE / Kaguya Terrain Camera，范围限南北纬 60° 之间。[Barker 等，2016](https://doi.org/10.1016/j.icarus.2015.07.039)。 | [USGS 辉夜号 TC 地形 v2](https://stac.astrogeology.usgs.gov/docs/data/moon/kaguyatc_dtms/) 和同区正射图。JAXA / SELENE，DARTS，[J. R. Laura，2026](https://doi.org/10.5066/P16KFCUX)，CC0。高程相对半径 1,737.4 公里的参考球。 |
+| 火星 | [NASA / GSFC MGS MOLA Science Team](https://pds-geosciences.wustl.edu/missions/mgs/megdr.html) 的 MEGDR 16 像素/度地形用作全球预览。在线按需读取 [USGS HRSC + MOLA v2](https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_global_200m) 的概览金字塔。母图标称 200 米，浏览器选用的最细概览约 400 米。 | [USGS CTX](https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms/) 地形与 [USGS HiRISE](https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/) 地形和正射图。NASA / JPL / MSSS / University of Arizona / USGS Astrogeology。[Laura 等，2023](https://doi.org/10.5066/P9JKVWR3)。部分地区可见约 20 米 CTX 或 1–2 米 HiRISE 网格。高程相对火星重力等势面。 |
+
+- 地球正射图与地形署名为 © Mapterhorn，SWISSIMAGE © Federal Office of Topography swisstopo，Contains modified Copernicus Sentinel data，NASA Blue Marble。采样后按当前投影绘制，完整提供者和各地许可见 [Mapterhorn 署名清单](https://mapterhorn.com/attribution/)。分级目录只限定搜索范围，实际细节以返回的有效瓦片为准。近地网格间距可能比原始测量间距更小。
+- 地球高纬真彩色影像取自 [NASA GIBS / ESDIS](https://nasa-gibs.github.io/gibs-api-docs/) 的 NOAA-20 VIIRS Corrected Reflectance。北侧采用 2025 年 6 月 21 日 EPSG:3413 影像，南侧采用 2025 年 12 月 21 日 EPSG:3031 影像。按极地立体投影重采样。云层、浮冰和观测空洞会影响地表可见度。
+- 火星混合地形由 R. L. Fergason、T. M. Hare 和 J. Laura（2018）发布，USGS Astrogeology PDS Annex。NASA / GSFC MOLA 为 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)，ESA / DLR / FU Berlin Mars Express HRSC 为 [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/)。HRSC 部分用于重采样和三维展示，相关改编沿用该许可。USGS 在上述三组立体产品的说明中列出 CC0 和引用方式。浏览器按需读取这些在线产品，离线包不含这些远程图集。
+
+### 加载与校验
+
+[ground-sources.js](ground-sources.js) 根据经纬度和视距计算所需网格。[ground-stream.js](ground-stream.js) 优先请求镜头下方和前方的小块，跨经度接缝时按同一地理位置复用。离开视野的请求可取消。失去网络时，已解码的局部数据可以继续显示。移动到未缓存地点则回落到已读底图。清除缓存或关闭页面后，网页本身未必能离线重开。
+
+月球和火星的[局部产品检索](survey-detail.js)使用 USGS Astrogeology STAC。每次按照小范围包围框取最多 14 个候选记录，再检查覆盖多边形、[GeoTIFF 坐标参数](survey-cog.js)、分块地址和落点实际像素。只读取所需字节，拒收错误长度、不认识的投影与无效样本。正射图采用灰度拉伸，空值处保留原拼图。目录检索有数量、格式和响应时间限制，不能保证找全在某一点拍过的所有资料。
+
+[地形渲染器](ground-gl.js)按邻近样本插值并在相邻层之间渐变。网格约值取当前显示层在视点附近的采样间距，不能据此推断影像像素尺寸、实际精度或原始激光测点密度。不同时间和不同高程基准的数据接合时可能出现台阶或位置偏差。相机、空气散射和展示光照由程序计算。
+
+## 额外保存的九组局部高程
 
 | 位置 | 地形来源 |
 |---|---|
@@ -54,6 +76,18 @@ EOX 署名与改动说明
 高程源与光学图的时间、间距和水平配准可以不同。上表为源数据的标称间距，站内另做重采样。显示采用原始高程差与水平距离等比的局部坐标。球面和贴图可在软件渲染下使用。实测斜视需要 WebGL 2 和浏览器 gzip 解压支持。
 
 ## 数据、校验与复现
+
+[全球高程索引](assets/ground/atlas.json)记录源文件地址、SHA-256、派生图块及在线文件头的校验值。每个天体保存一张每度 2 个样本的快速底图和 4 × 2 张每度 8 个样本的细一级底图。原始高程按覆盖面积平均为米数，按行差分后以小端有符号 16 位整数和 gzip 保存。后一级的南北间距约为地球 13.9 公里、月球 3.8 公里、火星 7.4 公里。另有两份月球在线文件的分块长度表，表内无高程值。
+
+用 Python 3.11 或更新版本、NumPy、Rasterio 与 curl 重建。第一个参数是仓库外的下载缓存目录。生成的目录依赖远程数据版本，更新时检查变化。
+
+```sh
+python3 tools/global-relief.py ../mission/global
+python3 tools/mapterhorn-index.py
+npm test
+```
+
+[全球高程脚本](tools/global-relief.py)还支持在目录之后指定 `earth`、`moon`、`mars` 的任意组合。[Mapterhorn 索引脚本](tools/mapterhorn-index.py)可传含 `dlist.json` 和 `ilist.json` 的本地目录，省略目录时读取公开的分区清单。它只保存分区上限。离线测试 [check-ground.mjs](tools/check-ground.mjs) 同时校验文件、瓦片寻址、解码、日期变更线、极区投影和飞行控制。
 
 - [planet-sources.json](tools/planet-sources.json) 列出底图、环剖面、立体测量产品和珠峰三波段输入，以及 83 个发布文件的 SHA-256。对只按窗口读取的大型 GeoTIFF，清单保留完整源文件地址，不标注整份文件的哈希。
 - [region-sources.json](tools/region-sources.json) 列出另外 42 个区域拼图的逐块来源与校验值。加上单独制作的珠峰影像，共 43 幅局部图。在线选层和 URL 见 [planet-tiles.js](planet-tiles.js)，范围和离线选择见 [planet-regions.js](planet-regions.js)。浏览时只请求可见范围附近的图块，分层渐入。服务失败会保留已读影像。

@@ -1,6 +1,6 @@
 # UMBRA · 宇宙观测站
 
-[环绕土星](https://cogniflux.me/universe/?v=4.3.0#saturn) · [飞到珠峰](https://cogniflux.me/universe/?v=4.3.0#earth@everest,3d) · [从星系群出发](https://cogniflux.me/universe/?v=4.3.0#local) · [开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [在线观测](SKY.md) · [离线影像](OBSERVATIONS.md) · [数据与许可](DATA.md)
+[地球低飞](https://cogniflux.me/universe/?v=4.4.0#earth@fly,7.82,45.98,1320,12,78) · [月球环形山](https://cogniflux.me/universe/?v=4.4.0#moon@fly,-20.08,9.62,2200,230,75) · [火星峡谷](https://cogniflux.me/universe/?v=4.4.0#mars@fly,-59.53,-13.45,2000,37,76) · [从星系群出发](https://cogniflux.me/universe/?v=4.4.0#local) · [开始观测](https://cogniflux.me/universe/) · [GitHub Pages](https://amorkriz.github.io/umbra-observatory/) · [下载离线版](https://github.com/Amorkriz/umbra-observatory/releases/latest) · [在线观测](SKY.md) · [离线影像](OBSERVATIONS.md) · [数据与许可](DATA.md)
 
 ![ESO 从地球拍摄的银河全景，摄影 S. Brunier](assets/galaxy-cover.jpg)
 
@@ -8,30 +8,46 @@
 
 沿星表从类星体和星系群放大到一颗恒星。选择目标后继续放大，观测站会按取景坐标调取韦布、哈勃或巡天影像。左上角显示当前画面的仪器和波段，点“观测档案”可对照滤镜与 NASA / STScI 的 MAST 档案。按需访问的在线图层不受本地照片数量限制。
 
-## 从整颗星球飞到地表
+## 自选起点贴地飞行
+
+在[地球](https://cogniflux.me/universe/#earth)、[月球](https://cogniflux.me/universe/#moon)或[火星](https://cogniflux.me/universe/#mars)上随意选一点。**在球面上点右键，或把指针停在那里按 `V`**，镜头就会靠近并沿地表飞行。也可以一直放大，达到俯视上限后再向前滚动。手机上把目标拖到中央，点「贴地飞行」。
+
+| 想做什么 | 操作 |
+|---|---|
+| 改变航向和俯仰角 | 按住左键拖动，手机用单指拖动 |
+| 前后左右移动 | 按住 `W A S D`、方向键或屏幕方向按钮。按住 `Shift` 加速 |
+| 调整离地高度 | 滚轮、双指缩放，或按 `Q` 下降、`E` 上升 |
+| 巡航或停住 | 按空格或点巡航按钮。点倍速切换 0.25× 至 8× |
+| 回到当前位置上空 | 按 `Esc`、`V`，或点「返回俯视」。按 `R` 重看整颗星球 |
+
+按 `/` 搜索 `火星 137.487, -4.568`，也可以在「地标」里输入坐标。先经度后纬度，东经和北纬为正。直接打开[盖尔陨石坑低空视角](https://cogniflux.me/universe/?v=4.4.0#mars@fly,137.487,-4.568,166,189,78)后按空格开始巡航。分享链接的五个数依次为经度、纬度、离地米数、由北顺时针的航向和从垂直向下起算的视角，角度单位为度。打开分享链接时会停在原处。
+
+左上角显示脚下地表的高程、当前网格间距和测绘来源。下方「离地」是相机相对地面的高度。沿途自动挑选有实测覆盖的图块，有些区域有米级测绘，有些只有较粗的全球拼图。网格间距不等于测量精度。飞行画面由历史影像和测绘数据生成，光照和大气效果用于展示。
+
+## 环绕星球与斜看地形
 
 在[地球](https://cogniflux.me/universe/#earth)上按住鼠标左键拖动，或用一根手指滑动。把指针放在想看的位置，用滚轮继续靠近。手机上用双指放大。反向缩放回到全球视角，再往外可以退回星图。
 
 - 试试[土星侧面](https://cogniflux.me/universe/#saturn@edge)，上下拖动，观察光环如何挡住另一侧的云层。也可以绕到[冥王星的心形地貌](https://cogniflux.me/universe/#pluto@heart)，或者找[木星大红斑](https://cogniflux.me/universe/#jupiter@red-spot)。
 - 点击「地标」或按 `/` 搜索「珠峰」「月背」「嫦娥四号」。搜索地标会先飞向所属星球，再绕至目标。点「实拍」可对照原始观测照片。
-- 选择地标旁的「斜看」，或在有高程数据的区域按 `T`。左右拖动环绕地标，上下拖动改变俯角。再按 `T` 回到俯视，按 `R` 回到整颗星球。按 `O` 可自动环绕。
+- 放大后按 `T` 或点「斜看地形」。左右拖动环绕当前地点，上下拖动改变俯角。再按 `T` 回到俯视，按 `R` 回到整颗星球。按 `O` 可自动环绕。
 - 直接打开[富士山](https://cogniflux.me/universe/#earth@fuji,3d)、[第谷中央峰](https://cogniflux.me/universe/#moon@tycho-peak,3d)、[火星杰泽罗岩层](https://cogniflux.me/universe/#mars@jezero-hirise,3d)或[冥王星丹增山脉](https://cogniflux.me/universe/#pluto@tenzing,3d)。停稳后复制链接，可保留经纬度、倍率、画面方向和倾角。
 
-八大行星、月球和冥王星均可环绕。球面由制图影像投影而成，照明可切换。四颗巨行星显示云层，金星显示雷达地貌。在线版按覆盖区域调取更细的地图，缺测区域不补画。离线版保存 43 幅区域图和 9 组高程数据。倾斜地形需要支持 WebGL 2 和 gzip 解压的浏览器。详见[影像来源与覆盖](SURFACES.md)。
+八大行星、月球和冥王星均可环绕。球面由制图影像投影而成，照明可切换。四颗巨行星显示云层，金星显示雷达地貌。在线版按覆盖区域调取更细的地图，缺测区域不补画。离线版包含地球、月球和火星的全球高程底图，另存 43 幅区域图和 9 组局部高程。倾斜地形需要支持 WebGL 2 和 gzip 解压的浏览器。详见[影像来源与覆盖](SURFACES.md)。
 
 ## 指向星点，自由飞行
 
 把鼠标移到星点或它的名称上，向上滚动飞近。反向滚动可以在途中掉头，也可以在抵达后退回原视角。放大过照片时，先缩回全图，再向外滚动。手机上对准目标张开双指，捏合返回。
 
-- 从[本星系群](https://cogniflux.me/universe/?v=4.3.0#local)进入仙女座星系，再放大标出的哈勃变星 V1。连续退两层，试试另一侧的银河系。
-- 在[太阳系](https://cogniflux.me/universe/?v=4.3.0#solar-system)选择土星或冥王星。对准「内太阳系」放大，水星、金星、地球和火星的轨道会分开。
-- 从[近邻恒星](https://cogniflux.me/universe/?v=4.3.0#nearby)或[深空巡天](https://cogniflux.me/universe/?v=4.3.0#universe)出发。无标签的星表光点也能选取，悬停时可查看匹配名称。
+- 从[本星系群](https://cogniflux.me/universe/?v=4.4.0#local)进入仙女座星系，再放大标出的哈勃变星 V1。连续退两层，试试另一侧的银河系。
+- 在[太阳系](https://cogniflux.me/universe/?v=4.4.0#solar-system)选择土星或冥王星。对准「内太阳系」放大，水星、金星、地球和火星的轨道会分开。
+- 从[近邻恒星](https://cogniflux.me/universe/?v=4.4.0#nearby)或[深空巡天](https://cogniflux.me/universe/?v=4.4.0#universe)出发。无标签的星表光点也能选取，悬停时可查看匹配名称。
 - 在[银河全景](https://cogniflux.me/universe/)里选择一颗星。在线版放大到约 2.2 倍后，对准未匹配的位置再次滚动，就会按全天照片的估计方向打开巡天图。星表中没有对应目标时只标天区。
 - 在空白处滚动可围绕指针缩放。星点密集时，按住 `Shift` 滚动可只调视野，按住 `Shift` 拖动可平移星图。`Backspace` 或「返回」可退回上一层。开启系统「减少动态效果」会直接到达选中的目标。
 
 ## 可选的地球导览
 
-打开[连续飞行](https://cogniflux.me/universe/?v=4.3.0#journey)，用约 26 秒从可观测宇宙的巡天分布穿过本星系群和银河系，经过太阳附近的恒星，沿太阳系轨道接近地球。想自己掌握节奏，可以从[宇宙远景](https://cogniflux.me/universe/#universe)开始，滚动、双指缩放或拖动底部刻度。
+打开[连续飞行](https://cogniflux.me/universe/?v=4.4.0#journey)，用约 26 秒从可观测宇宙的巡天分布穿过本星系群和银河系，经过太阳附近的恒星，沿太阳系轨道接近地球。想自己掌握节奏，可以从[宇宙远景](https://cogniflux.me/universe/#universe)开始，滚动、双指缩放或拖动底部刻度。
 
 - 点击「地球导览」从当前位置出发。按 `G` 暂停或继续，按 `Esc` 停在当前尺度。点击倍速可选 0.5×、1×、1.5×、2×。
 - 缩放或拖动可随时接管镜头。自由选择新目标后，地址栏改为该目标的链接。到达地球后，点击「飞回宇宙」沿原路返回。
@@ -77,7 +93,7 @@
 
 ## 离线使用
 
-在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v4.3.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。直接在图上选取天体，用滚轮或双指往返。点击底部「宇宙」后按 `G`，也可离线观看地球导览。黑洞专题可直接打开 `blackhole.html`。离线包内置图像、星表与地形数据，不会发起在线观测查询。远离已保存的地标时，可用倍率会随底图分辨率降低。要获取新的天区影像，请打开[在线版](https://cogniflux.me/universe/)。
+在 [Releases](https://github.com/Amorkriz/umbra-observatory/releases/latest) 中下载 **UMBRA-Observations-v4.4.0.zip**，解压后打开 `UMBRA/index.html`。保留同目录下的 `media.js`。直接在图上选取天体，用滚轮或双指往返。点击底部「宇宙」后按 `G`，也可离线观看地球导览。黑洞专题可直接打开 `blackhole.html`。离线包内置图像、星表与地形数据，不会发起在线观测查询。三颗天体都可以任意选点飞行。离线版大多数地区使用较粗的全球底图，适合提高飞行高度。要按位置调取高清影像和高程，请打开[在线版](https://cogniflux.me/universe/)。
 
 ## 本地运行
 
@@ -89,7 +105,7 @@ python3 -m http.server 8000
 
 访问[本地页面](http://localhost:8000/)，或[在本地使用主站公开的 MAST 查询入口](http://localhost:8000/?mast=public#m51@auto,11)。线上源码包含 ES 模块，直接双击仓库里的 HTML 会受浏览器的本地文件权限限制。需要直接双击时请使用离线版。
 
-使用 Node.js 20 或更新版本可以离线验证目录、图像校验值、观测标定、导航路径、球面投影及地形解码。
+使用 Node.js 20 或更新版本可以离线验证目录、图像校验值、观测标定、导航路径、球面投影、飞行控制、图块寻址及地形解码。
 
 ```sh
 npm test

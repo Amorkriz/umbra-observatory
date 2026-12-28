@@ -101,7 +101,8 @@ const fine=levelFor(beijing),wide=overviewFor(beijing,fine);
 assert(wide&&wide.z<fine.z&&wide.group===fine.group&&wide.jobs.length<=4);
 assert(wide.jobs.some(j=>j.key===wide.center));
 assert(!overviewFor(beijing,{group:sets.earth,z:sets.earth.min}));
-assert(!groupAt('earth',0,89,1e7));assert(!groupAt('jupiter',0,0,1e7));
+assert.equal(groupAt('earth',0,89,1e7).id,'arctic');
+assert.equal(groupAt('earth',0,-89,1e7).id,'antarctic');assert(!groupAt('jupiter',0,0,1e7));
 for(const id of ['venus','pluto']){
   const params=new URL(sets[id].src(3,0,0)).searchParams;
   assert.equal(params.get('STYLES'),'');
@@ -168,4 +169,4 @@ for(const z of terrainSites.values()){
   assert.equal(new URL(z.link).protocol,'https:');
 }
 assert.throws(()=>readHeights(new ArrayBuffer(6),{n:3}),/Invalid DEM/);
-console.log('Verified 10 globes, '+count+' destinations, drag and zoom projection, '+(regions.length+1)+' image windows and 9 elevation grids.');
+console.log('Verified 10 globes, '+count+' destinations, drag and zoom projection, '+(regions.length+1)+' image windows and 9 supplemental local elevation grids.');

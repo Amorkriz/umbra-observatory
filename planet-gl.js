@@ -1,6 +1,8 @@
 // Continuous perspective rays intersect the current ellipsoid and, for
 // Saturn, its equatorial ring plane. The colours come from mission rasters.
 // Nothing in this shader generates geography, clouds, or a star background.
+import {SurveyImages,detailShader,detailKeys} from './survey-gl.js';
+import {terrainShaders,Landscape} from './ground-gl.js';
 import {coordinates,D} from './planet-math.js';
 import {pointAt,COLS,ROWS,SLOTS} from './planet-tiles.js';
 const vertex=`#version 300 es
@@ -11,13 +13,7 @@ void main(){
  uv=rect.xy+a*rect.zw;
  gl_Position=vec4(uv.x*2.-1.,1.-uv.y*2.,0.,1.);
 }`;
-const fragment=`#version 300 es
-precision highp float;
-precision highp int;
-precision highp sampler2DArray;
-in vec2 uv;
-out vec4 pixel;
-uniform sampler2D mapSmall,mapLarge,extra,ring,patchA,patchB,patchC;
+const library=`uniform sampler2D mapSmall,mapLarge,extra,ring,patchA,patchB,patchC;
 uniform vec4 localA,localB,localC;
 uniform vec3 weights;
 uniform sampler2D heights,lowHeights;
@@ -25,7 +21,7 @@ uniform vec4 focusBox,localMeters,highLow,look;
 uniform sampler2DArray tiles;
 uniform vec3 east,north,pole,sky,bx,by,bz;
 uniform vec4 screen,shape,color,atmo,options,background,foreground;
-uniform vec2 ctr,view;
+uniform vec2 ctr,view,polarSigns;
 uniform vec4 cells[${Math.ceil(SLOTS*2/4)}];
 const int columns=${COLS},rows=${ROWS};
 float code(ivec2 p,int offset){
@@ -44,6 +40,7 @@ float phase(float y,float x){
  if(x>0.&&abs(y)<.03*x){float a=y/x;return a*(1.-a*a*(.33333333-.2*a*a));}
  return atan(y,x);
 }
+${detailShader}
 vec3 region(vec3 rgb,vec2 delta,vec4 box,sampler2D data,float amount){
  if(amount<=0.)return rgb;
  vec2 loc=delta*box.zw+box.xy;
@@ -52,10 +49,25 @@ vec3 region(vec3 rgb,vec2 delta,vec4 box,sampler2D data,float amount){
  vec4 src=texture(data,loc);
  return mix(rgb,src.rgb,amount*src.a*(1.-smoothstep(.38,.5,edge)));
 }
+vec2 stereoOffset(vec2 st,float signPole){
+ float lat=signPole*(.5-st.y)*pi;
+ float l=(st.x-.5)*tau+(signPole>0.?.25*pi:0.);
+ float es=.08181919084*sin(lat);
+ float t=tan(.25*pi-.5*lat)/pow((1.-es)/(1.+es),.04090959542);
+ float radius=t*(signPole>0.?2.9397938691:2.9486170336);
+ return radius*vec2(sin(l),signPole*cos(l));
+}
 vec3 sampleGrid(vec3 rgb,vec2 delta,vec4 desc,int offset){
  if(desc.z<.5)return rgb;
- vec2 xy=delta*desc.z+desc.xy;
- xy.x=mod(xy.x,2.*desc.z);
+ float cap=offset==0?polarSigns.x:polarSigns.y;
+ vec2 displacement=delta;
+ if(cap!=0.){
+   vec2 st=ctr+delta*vec2(.5,1.);
+   if(cap*(.5-st.y)<.27)return rgb;
+   displacement=stereoOffset(st,cap)-stereoOffset(ctr,cap);
+ }
+ vec2 xy=displacement*desc.z+desc.xy;
+ if(cap==0.)xy.x=mod(xy.x,2.*desc.z);
  ivec2 cell=ivec2(floor(xy));
  float slot=code(cell,offset);
  if(slot<0.)return rgb;
@@ -71,14 +83,44 @@ vec3 sampleGrid(vec3 rgb,vec2 delta,vec4 desc,int offset){
  ivec2 side=ivec2(sign(rel));
  // A wide fade would hide the centre near a tile boundary, especially
  // when the current overview occupies several screen widths.
- vec2 edge=smoothstep(vec2(.465),vec2(.5),abs(rel));
+ vec2 edge=smoothstep(vec2(atmo.w>0.?.15:.465),vec2(.5),abs(rel));
  float l=weight(cell+ivec2(side.x,0),offset);
  float t=weight(cell+ivec2(0,side.y),offset);
  float c=weight(cell+side,offset);
  a=min(a,min(mix(1.,l,edge.x),mix(1.,t,edge.y)));
  a=min(a,mix(1.,c,edge.x*edge.y));
+ if(atmo.w>0.&&cap==0.){
+   vec2 dr=displacement*desc.z;
+   dr.x-=round(dr.x/(2.*desc.z))*2.*desc.z;
+   float d=length(dr*vec2(max(.06,view.x),1.));
+   a*=1.-smoothstep(2.05,4.6,d);
+ }
  return mix(rgb,pic.rgb,pic.a*a);
 }
+`;
+const sampling=`vec2 st=ctr+relative*vec2(.5,1.);
+   vec2 dx=dFdx(st),dy=dFdy(st);
+   dx.x-=round(dx.x);dy.x-=round(dy.x);
+   vec3 src=textureGrad(mapSmall,st,dx,dy).rgb;
+   if(atmo.x>.0)src=mix(src,textureGrad(mapLarge,st,dx,dy).rgb,atmo.x);
+   if(sat)src=mix(src,textureGrad(extra,st,dx,dy).rgb,smoothstep(445./900.,459./900.,st.y));
+   src=region(src,relative,localA,patchA,weights.x);
+   src=region(src,relative,localB,patchB,weights.y);
+   src=region(src,relative,localC,patchC,weights.z);
+   src=sampleGrid(src,relative,background,0);
+   src=sampleGrid(src,relative,foreground,${SLOTS});
+   src=surveyImage(src,relative);
+   if(weights.x<0.)src=region(src,relative,localA,patchA,-weights.x);
+   if(weights.y<0.)src=region(src,relative,localB,patchB,-weights.y);
+   if(weights.z<0.)src=region(src,relative,localC,patchC,-weights.z);
+   `;
+const fragment=`#version 300 es
+precision highp float;
+precision highp int;
+precision highp sampler2DArray;
+in vec2 uv;
+out vec4 pixel;
+${library}
 // Rays are parameterised by height relative to the target. In tilted
 // views the camera circles that point. March from the observer to find
 // the first visible face, then bisect the height crossing. The DEM uses
@@ -180,20 +222,7 @@ void main(){
      relative=mix(relative,hit,localMeters.z);
      valid=mix(1.,valid,localMeters.z);
    }
-   vec2 st=ctr+relative*vec2(.5,1.);
-   vec2 dx=dFdx(st),dy=dFdy(st);
-   dx.x-=round(dx.x);dy.x-=round(dy.x);
-   vec3 src=textureGrad(mapSmall,st,dx,dy).rgb;
-   if(atmo.x>.0)src=mix(src,textureGrad(mapLarge,st,dx,dy).rgb,atmo.x);
-   if(sat)src=mix(src,textureGrad(extra,st,dx,dy).rgb,smoothstep(445./900.,459./900.,st.y));
-   src=region(src,relative,localA,patchA,weights.x);
-   src=region(src,relative,localB,patchB,weights.y);
-   src=region(src,relative,localC,patchC,weights.z);
-   src=sampleGrid(src,relative,background,0);
-   src=sampleGrid(src,relative,foreground,${SLOTS});
-   if(weights.x<0.)src=region(src,relative,localA,patchA,-weights.x);
-   if(weights.y<0.)src=region(src,relative,localB,patchB,-weights.y);
-   if(weights.z<0.)src=region(src,relative,localC,patchC,-weights.z);
+   ${sampling}
    bool missing=st.y<color.z||st.y>color.w||((options.z==1.||(options.z==2.&&st.y>.649))&&max(max(src.r,src.g),src.b)<.022);
    rgb=src*color.x;
    if(color.y!=1.)rgb=pow(max(rgb,vec3(0.)),vec3(color.y));
@@ -267,9 +296,9 @@ void main(){
  }
  pixel=vec4(outRGB,a)*atmo.z;
 }`;
-function program(gl){
+function program(gl,vertexShader=vertex,fragmentShader=fragment){
  const prog=gl.createProgram();
- for(const [kind,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+ for(const [kind,src] of [[gl.VERTEX_SHADER,vertexShader],[gl.FRAGMENT_SHADER,fragmentShader]]){
    const shader=gl.createShader(kind);
    gl.shaderSource(shader,src);gl.compileShader(shader);
    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
@@ -283,8 +312,10 @@ const ringLen=4096;
 export class PlanetGL{
  constructor(gl){
    this.gl=gl;this.prog=program(gl);
-   const keys='rect east north pole sky bx by bz screen shape color atmo options ctr view mapSmall mapLarge extra ring tiles background foreground cells localA localB localC weights patchA patchB patchC heights lowHeights focusBox localMeters highLow look';
-   this.u=Object.fromEntries(keys.split(' ').map(k=>[k,gl.getUniformLocation(this.prog,k)]));
+   const keys=detailKeys+' rect east north pole sky bx by bz screen shape color atmo options ctr view polarSigns mapSmall mapLarge extra ring tiles background foreground cells localA localB localC weights patchA patchB patchC heights lowHeights focusBox localMeters highLow look';
+   this.uniforms=prog=>Object.fromEntries(keys.split(' ').map(k=>[k,gl.getUniformLocation(prog,k)]));
+   this.orbit=this.uniforms(this.prog);
+   this.surveys=new SurveyImages(gl);
    this.rasters=new Map();this.codes=new Float32Array(Math.ceil(SLOTS*2/4)*4);
  }
  bind(slot,img,ring=false){
@@ -362,12 +393,13 @@ export class PlanetGL{
      gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
    }else gl.bindTexture(t,this.book);
    this.codes.fill(-1);
+   gl.uniform2f(u.polarSigns,layers?.[0]?.group.polar||0,layers?.[1]?.group.polar||0);
    gl.uniform4f(u.background,0,0,0,0);gl.uniform4f(u.foreground,0,0,0,0);
    let transferred=0;
    const reserved=new Set();
    for(let i=(layers?.length||0)-1;i>=0;i--){
      const layer=layers[i],offset=i*SLOTS;
-     const [x,y]=pointAt(...p.center,layer.n);
+     const [x,y]=pointAt(...p.center,layer.n,layer.group);
      const n=layer.group.size;
      gl.uniform4f(i?u.foreground:u.background,x-layer.ox,y-layer.oy,layer.n,n===this.width?n:-n);
      for(const {job,tile,alpha} of layer.loaded){
@@ -393,8 +425,18 @@ export class PlanetGL{
    gl.uniform4fv(u.cells,this.codes);
  }
  draw(f,p){
-   const gl=this.gl,u=this.u,def=p.def;
-   gl.useProgram(this.prog);gl.bindVertexArray(null);
+   const gl=this.gl,def=p.def;
+   if(p.mesh&&!this.land){
+     try{
+       const prog=program(gl,...terrainShaders(library,sampling));
+       this.land={prog,u:this.uniforms(prog),scene:new Landscape(gl,prog)};
+     }catch(e){
+       console.warn('Terrain fallback',e.message);
+       p.failTerrain?.();return;
+     }
+   }
+   const u=this.u=p.mesh?this.land.u:this.orbit;
+   gl.useProgram(p.mesh?this.land.prog:this.prog);gl.bindVertexArray(null);
    const {small,full,extra,ring}=p.maps;
    this.bind(0,small);this.bind(1,full||small);this.bind(2,extra);this.bind(3,ring,true);
    // A coarse, intermediate and close range map may be visible together.
@@ -407,7 +449,8 @@ export class PlanetGL{
    if(r0)gl.uniform4f(u.localA,r0.x,r0.y,r0.sx,r0.sy);
    if(r1)gl.uniform4f(u.localB,r1.x,r1.y,r1.sx,r1.sy);
    if(r2)gl.uniform4f(u.localC,r2.x,r2.y,r2.sx,r2.sy);
-   this.heightMap(p);this.sheet(p.layers,p);
+   if(!p.mesh)this.heightMap(p);
+   this.sheet(p.layers,p);this.surveys.draw(u,p);
    gl.uniform1i(u.mapSmall,0);gl.uniform1i(u.mapLarge,1);gl.uniform1i(u.extra,2);gl.uniform1i(u.ring,3);gl.uniform1i(u.tiles,4);
    gl.uniform3fv(u.bx,p.r);gl.uniform3fv(u.by,p.u);gl.uniform3fv(u.bz,p.n);gl.uniform3fv(u.sky,def.sky);
    gl.uniform4f(u.screen,f.w,f.h,p.cx,p.cy);
@@ -417,8 +460,9 @@ export class PlanetGL{
    gl.uniform2f(u.view,cb,sb);
    gl.uniform2f(u.ctr,(lon-def.first)/360,.5-lat/180);
    gl.uniform4f(u.options,def.id==='earth'?1:def.rings?2:0,p.fullLight,p.mask?1:def.id==='pluto'?2:0,def.graphic?1:0);
-   gl.uniform4f(u.atmo,p.maps.fade,p.cloud,p.alpha,0);
+   gl.uniform4f(u.atmo,p.maps.fade,p.cloud,p.alpha,p.mesh?1:0);
    gl.uniform4f(u.color,p.gain,p.gamma,(90-(def.clip?.[1]??90))/180,(90-(def.clip?.[0]??-90))/180);
+   if(p.mesh){this.land.scene.draw(p);return}
    const width=Math.max(20,p.radius*(def.rings?3.45:1.23)+3);
    const x=Math.max(0,p.cx-width),y=Math.max(0,p.cy-width);
    const x2=Math.min(p.w,p.cx+width),y2=Math.min(p.h,p.cy+width);

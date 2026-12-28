@@ -55,7 +55,7 @@
 - 渲染器以光年为长度单位，沿视野跨度的常用对数移动。可选的地球导览经过本星系群、银心方向和太阳邻域，最后跟随星历中的地球位置。相机速度在银河、行星轨道和地球附近放慢。画面时间不代表天体的运动时间。
 - 网页首次载入远景时，`assets/flight.bin` 先显示 15,947 个星表点，分别取自 SDSS DR16Q、2MRS、星系表和 HYG。它们已计入各自星表。文件保留渲染缓冲区中坐标的三个 Float32 分量，颜色、亮度与点径经过量化。完整数据到达后渐变接替。
 - 在仓库根目录运行 `node tools/flight-fields.mjs --check` 可以逐字节校验这份子集。更新上游星表后，运行 `node tools/flight-fields.mjs` 可重新生成。运行 `node tools/check-flight.mjs` 可检查相机往返路径、暂停、屏幕旋转与手动接管。
-- [ESO 全天照片](https://www.eso.org/public/images/eso0932a/)的中心对齐银河中心方向。照片呈现的是地球观察者的视角。地球球面使用 NASA 蓝色弹珠与 MODIS 云图，在线近景使用 Sentinel-2。各星球的底图、地图服务、环剖面、高程数据和许可另见[星球影像与实测地形](SURFACES.md)。地球「实拍」模式来自 [NASA / DSCOVR EPIC](https://science.nasa.gov/earth/earth-observatory/an-epic-new-view-of-earth-86257/)。星表点的大小和不同尺度之间的视觉衔接服务于导航，不能据此测量天体直径或推断飞船的真实航迹。
+- [ESO 全天照片](https://www.eso.org/public/images/eso0932a/)的中心对齐银河中心方向。照片呈现的是地球观察者的视角。地球球面使用 NASA 蓝色弹珠与 MODIS 云图，在线近景包括 Sentinel-2、极区 VIIRS 和局部航拍数据。地球、月球和火星可以自选飞行起点，按位置加载高程与影像。各星球的底图、地图服务、环剖面、高程数据和许可另见[星球影像与实测地形](SURFACES.md)。地球「实拍」模式来自 [NASA / DSCOVR EPIC](https://science.nasa.gov/earth/earth-observatory/an-epic-new-view-of-earth-86257/)。星表点的大小和不同尺度之间的视觉衔接服务于导航，不能据此测量天体直径或推断飞船的真实航迹。
 
 ## 复现
 

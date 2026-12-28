@@ -43,9 +43,11 @@ MAST 的名称解析与档案目录需要同源中转。主站 `/universe/observ
 
 部署独立服务时，将 [缓存与限流配置](tools/observations-cache.conf) 引入 Nginx 的 `http`，将 [查询路由](tools/observations-nginx.conf) 引入 HTTPS 的 `/universe/` 路径。按实际环境调整路径前缀、缓存目录、CA 证书路径和 `RESOLVER_IPV4`。使用系统 DNS 解析器，先检查配置再加载。上游固定为 `mast.stsci.edu`，启用 TLS 核验，不转发用户 Cookie 或任意查询参数。正常结果缓存六小时，上游超时可暂时使用已有缓存。此中转不存放观测图像。
 
-直接打开 Release 离线包时不发起在线观测请求。使用内置的 77 张观测图和本地星表，另有全天图方向标记、星球底图、43 幅区域图和 9 组高程。在线图层和单次观测需要在网站中查看。
+直接打开 Release 离线包时不发起在线观测请求。使用内置的 77 张观测图和本地星表，另有全天图方向标记、星球底图、地球/月球/火星全球高程底图、43 幅区域图和 9 组局部高程。在线图层和单次观测需要在网站中查看。
 
 
 ## 星球影像服务
 
-在球面视角放大时，浏览器会按经纬度、屏幕大小与地图覆盖范围请求 `tiles.maps.eox.at`、`trek.nasa.gov`、`planetarymaps.usgs.gov` 或 `astro.arcgis.com` 的公共地图。请求参数包含所看区域和级别。地表影像不经过 MAST，具体来源、在线范围、图块选择和许可见[星球影像与实测地形](SURFACES.md)。
+浏览器按视野中心、视距和覆盖范围访问公共地图。影像服务包括 `tiles.maps.eox.at`、`trek.nasa.gov`、`planetarymaps.usgs.gov`、`astro.arcgis.com` 和 `gibs.earthdata.nasa.gov`。地球的区域高程和航拍图来自 `tiles.mapterhorn.com`，极区高程来自 `www.ngdc.noaa.gov`。
+
+月球与火星的全球高程按文件字节范围从 `asc-pds-services.s3.us-west-2.amazonaws.com` 读取。靠近时在 `stac.astrogeology.usgs.gov` 查询视野所在的小范围，再向 `astrogeo-ard.s3-us-west-2.amazonaws.com` 请求候选产品的索引与局部数据。服务可能获知浏览器的网络地址和正在查看的地图区域。应用不读取设备的 GPS 位置，地表请求不经过 MAST。覆盖范围和许可见[星球影像与实测地形](SURFACES.md)。

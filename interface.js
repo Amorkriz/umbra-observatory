@@ -238,7 +238,7 @@ export class Panels {
       const alias=o.kind==='star'&&o.hip?'HIP '+o.hip:o.m>0?'M'+o.m:o.key;
       const line=[o.latin!==o.name?o.latin:null,alias!==o.name?alias:null].filter(Boolean);
       title.append(el('strong','',o.name),el('small','',line.join(' · ')||o.type));
-      row.title=o.name;row.dataset.id=o.id+(o.spot?'@'+o.spot.id:'');row.append(sprite(o.body||o),title,el('em','',o.spot?'飞往地标':o.kind==='view'||o.kind==='field'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
+      row.title=o.name;row.dataset.id=o.id+(o.spot?'@'+o.spot.id:'');row.append(sprite(o.body||o),title,el('em','',o.spot?.coordinates?'飞往坐标':o.spot?'飞往地标':o.kind==='view'||o.kind==='field'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
       row.onclick=()=>this.navigate(o);
       row.onpointermove=()=>this.highlight(i);
       fragment.append(row);
@@ -262,8 +262,19 @@ export class Panels {
     if(media?.fov)rows.push(['天区视场',formatAngle(media.fov)]);
     if(plate?.surface){
       const g=plate.surface;
-      rows.push(['视野中心',labelLocation(...g.center,5)],[g.terrain?'视点斜距':'视点高度',labelKm(g.height*g.def.radius)]);
-      if(g.terrain)rows.push(['参考面以上高程',Math.round(g.elevation).toLocaleString('zh-CN')+' 米'],['距垂直方向',Math.round(g.terrain.angle*180/Math.PI)+'°']);
+      const flying=g.flyingLow;
+      rows.push([flying?'飞行位置':'视野中心',labelLocation(...g.center,5)],
+        [flying?'离地高度':g.terrain?'视点斜距':'视点高度',labelKm(flying?g.terrain.agl/1000:g.height*g.def.radius)]);
+      if(Number.isFinite(g.elevation))rows.push(['地表高程',Math.round(g.elevation).toLocaleString('zh-CN')+' 米']);
+      if(g.field?.step)rows.push(['高程网格间距',labelKm(g.field.step/1000)]);
+      if(g.field?.source?.datum)rows.push(['高程基准',g.field.source.datum]);
+      if(g.terrain)rows.push(['距垂直方向',Math.round(g.terrain.angle*180/Math.PI)+'°']);
+      if(flying)rows.push(['航向',+(360-g.roll*180/Math.PI).toFixed(2)%360+'°'],['本次航程',labelKm(flying.distance/1000)]);
+      if(g.ortho&&g.live===g.ortho.g.group){
+        const layer=g.ortho.g;
+        const meters=layer.proj?.step??2*Math.PI*g.def.radius*1000*Math.cos(g.center[1]*Math.PI/180)/layer.w;
+        rows.push(['影像像素间距',labelKm(meters/1000)]);
+      }
     }
     if(media?.live){
       rows.push(['显示采样间距',Number(media.sampling.toPrecision(3))+'″/像素'],['HiPS 图层',media.layerName],
@@ -317,11 +328,14 @@ export class Panels {
       if(media.rights)data.append(link('使用条款',media.rights));
       record.append(data);
     }
-    if(plate?.surface?.terrain){
-      const {z}=plate.surface.terrain;
+    if(plate?.surface?.field?.source||plate?.surface?.terrain){
+      const z=plate.surface.field?.source||plate.surface.terrain.z;
       const data=el('section','mediaData');
-      data.append(el('strong','','三维地形 · '+z.source),el('p','','以拍摄区域的实测高程塑造地表。垂直比例为 1∶1。山影、拼接缝与定位差异可能来自不同测绘任务。数值基于对应产品的高程基准。'),
-        el('p','credit',z.credit),link('高程资料',z.link));record.append(data);
+      data.append(el('strong','','三维地形 · '+z.source),el('p','','垂直比例为 1∶1。高程相对于数据源的参考面，离地高度相对于镜头下的地面。网格间距与测量精度不同，地表会随实测数据抵达逐步细化。前方远景、立体影像空洞和离线区域会使用较粗的实测底图。'),
+        el('p','credit',z.credit),link('高程资料',z.link));
+      if(z.catalog)data.append(link('查看该位置的测绘记录',z.catalog));
+      if(plate.surface.field)data.append(el('p','note','地表采用卫星或探测器影像。大气颜色、透视与光照用于显示地形，不代表拍摄时的天空或当前天气。'));
+      record.append(data);
     }
     if(plate?.surface)record.append(el('p','note','观测图投影到参考椭球。光照用于辨认球面轮廓，不代表当前时刻。网纹表示影像缺失，未添加推测地貌。'));
     else if(story)record.append(el('p','',story));
@@ -501,8 +515,8 @@ export class Ruler {
     const p=f.plate?.alpha>.49?f.plate:null;
     const measured=p&&(!p.limb||p.zoom>=.49);
     const globe=p?.surface;
-    const heading=globe?globe.terrain?'视点斜距':'视点高度':measured?(p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率'):'视野';
-    const label=globe?labelKm(globe.height*globe.def.radius):measured?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
+    const heading=globe?globe.flyingLow?'离地高度':globe.terrain?'视点斜距':'视点高度':measured?(p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率'):'视野';
+    const label=globe?labelKm(globe.flyingLow?globe.terrain.agl/1000:globe.height*globe.def.radius):measured?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
     if(this.currentLabel!==heading+label){
       this.currentLabel=heading+label;
       $('ruler').setAttribute('aria-valuetext',heading+' '+label);

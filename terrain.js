@@ -41,12 +41,12 @@ export function elevation(map,z,x,y){
  return z.base+z.step*((d[at]*(1-u)+d[at+1]*u)*(1-v)+(d[m]*(1-u)+d[m+1]*u)*v);
 }
 const offset=(z,lon,lat)=>[.5+wrap(lon-z.lon)/z.sx,.5+(z.lat-lat)/z.sy];
-export function zoneAt(id,lon,lat,zoom){
+export function zoneAt(id,lon,lat,zoom,inset=.15){
  let best;
  for(const z of terrainSites.values()){
    if(z.body!==id)continue;
    const [x,y]=offset(z,lon,lat);
-   if(Math.min(x,y,1-x,1-y)<.15)continue;
+   if(Math.min(x,y,1-x,1-y)<inset)continue;
    if(!best||Math.abs(Math.log(z.zoom/zoom))<Math.abs(Math.log(best.zoom/zoom)))best=z;
  }
  return best;

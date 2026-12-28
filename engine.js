@@ -36,7 +36,7 @@ export function picksFor(f,a) {
 export class Engine{
   constructor(canvas,atlas,light=false,invalidate=()=>{}){
     this.canvas=canvas;this.atlas=atlas;this.batches={};this.previewData={};
-    const gl=this.gl=light?null:canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
+    const gl=this.gl=light?null:canvas.getContext('webgl2',{alpha:false,antialias:false,depth:true,powerPreference:'low-power'});
     if(!gl){this.ctx=canvas.getContext('2d',{alpha:false});this.light=true;return}
     const program=this.program=gl.createProgram();
     for(const [type,source] of [[gl.VERTEX_SHADER,pointVertex],[gl.FRAGMENT_SHADER,pointFragment]]){

@@ -26,7 +26,7 @@ export function maxAt(def,lon,lat,online=true){
    max=id==='moon'?1750:id==='mars'?5700:def.limit;
    const edge=k=>{
      const [w,s,e,n]=sets[k].bounds;
-     return Math.min(lon-w,e-lon,lat-s,n-lat);
+     return Math.min(w===-180&&e===180?360:Math.min(lon-w,e-lon),lat-s,n-lat);
    };
    if(id==='moon'||id==='mars'){
      const keys=id==='moon'?['apollo','tycho','change4']:['hirise','curiosity'];
@@ -34,7 +34,8 @@ export function maxAt(def,lon,lat,online=true){
      max=weight(max,def.limit,blend(.002,.021,gap));
      if(id==='moon')max=weight(160,max,blend(83.28,82.6,lat));
      else max=weight(58,max,blend(0,1,edge('ctx')));
-   }else if(id==='earth'||id==='venus')max=weight(def.offline,max,blend(0,.35,edge(id)));
+   }else if(id==='earth')max=weight(315,max,blend(0,.35,edge(id)));
+   else if(id==='venus')max=weight(def.offline,max,blend(0,.35,edge(id)));
    if(id==='pluto')max=weight(def.offline,max,blend(-57,-49,lat));
    return Math.round(max*10)/10;
  }

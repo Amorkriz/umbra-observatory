@@ -831,3 +831,107 @@ html[data-far] #viewport:before{
  #observatory[data-relief] #elevation{gap:5px;font-size:11px}
  #observatory[data-relief] #landingLine{display:none}
 }
+
+/* Ground flight. Keep the horizon clear and the datum close to the
+   imagery credit. The instruments replace the logarithmic space ruler. */
+#globeModes #flyMode{color:#ffdaa9;gap:6px;background:#ffc58112}
+#globeModes #flyMode svg{width:16px;height:16px;transform:rotate(32deg)}
+#observatory[data-pilot] :is(#navigator,#shortcuts,#orbit,#tags,#play,#photoMode,#sphereMode){display:none}
+#observatory[data-pilot] #tools .column{border-radius:50%}
+#observatory[data-ground] #elevation{font-size:12.5px;gap:3px 10px;font-variant-numeric:tabular-nums}
+#observatory[data-ground] #elevation a{width:auto;flex-basis:auto;color:#eef3ff}
+#observatory[data-pilot] #geo i,#observatory[data-pilot] #geo span:last-child{display:none}
+#observatory[data-pilot] #origin:before{inset:-55px -85px -70px -75px;background:radial-gradient(ellipse at 30% 40%,#030813a6 9%,#0308136b 50%,transparent 74%)}
+#observatory[data-pilot] #readout h1{font-size:clamp(28px,2.5vw,42px);margin:.22em 0}
+#pilot{bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(498px,calc(100% - var(--left) - var(--right)));pointer-events:none}
+#flyHints{display:flex;gap:20px;justify-content:center;color:#f3f6fc;font-size:12px;letter-spacing:.04em;margin-bottom:12px;text-shadow:0 1px 5px #020311,0 0 10px #000}
+#instruments,#controlPad{pointer-events:auto;border-radius:21px;display:flex;align-items:center;background:linear-gradient(118deg,#111b2ad9,#0b101ccb);font-variant-numeric:tabular-nums}
+#instruments{padding:13px 14px;justify-content:space-between;gap:5px}
+#instruments button,#controlPad button{border-radius:99px;height:38px;width:38px;display:inline-flex;justify-content:center;align-items:center;flex:none}
+#instruments #groundCruise{font-size:14px;font-weight:500;gap:6px;width:87px;color:#ffdbad;background:#ffb86520;box-shadow:inset 0 0 0 1px #ffca885e}
+#instruments #groundCruise svg{width:17px;height:17px}
+#instruments #throttle{font-weight:600;font-size:14px;width:48px;color:#ffcf97}
+#instruments #disembark{color:#e3e7ed;border:1px solid #d4eaff32}
+#instruments .telemetry{display:flex;flex-direction:column;align-items:center;flex:1 1 0;border-left:1px solid #afcaff26;white-space:nowrap}
+#instruments .telemetry span{font-size:11.5px;color:#bac7dc;letter-spacing:.095em}
+#instruments .telemetry strong{font-size:15.5px;font-weight:500;line-height:1.55}
+#instruments #agl{color:#ffdaac}
+#controlPad{bottom:var(--bottom);right:var(--right);display:grid;grid-template-areas:"a w d e" "a s d q";grid-template-columns:repeat(3,38px) 45px;padding:8px 10px;gap:1px 3px;touch-action:none}
+#controlPad button{touch-action:none;user-select:none;-webkit-touch-callout:none;color:#e8edf7}
+#controlPad [data-key=w]{grid-area:w}
+#controlPad [data-key=s]{grid-area:s}
+#controlPad [data-key=a]{grid-area:a}
+#controlPad [data-key=d]{grid-area:d}
+#controlPad [data-key=q]{grid-area:q}
+#controlPad [data-key=e]{grid-area:e}
+#controlPad :is([data-key=e],[data-key=q]){color:#ffdaac;margin-left:7px}
+#controlPad:before{content:"";position:absolute;inset:14px 53px 14px auto;width:1px;background:#bbd8ff30}
+@media(hover:hover){
+ #instruments button:not(:disabled):hover,#controlPad button:hover,#globeModes #flyMode:hover{background:#ffbf7a28;color:#ffce95}
+}
+#controlPad button[data-down]{background:#ffc0743b;color:#ffd6a0}
+#flightAim{top:49.3%;left:50%;transform:translate(-50%,-50%);display:flex;gap:6px;align-items:center;color:#fff1dbb5;filter:drop-shadow(0 1px 2px #131726);pointer-events:none}
+#flightAim:before,#flightAim:after{content:"";width:14px;height:1px;background:currentColor}
+#flightAim i{border:1px solid currentColor;width:6px;height:6px;border-radius:50%}
+@media(max-width:1100px) and (min-width:921px){
+ #pilot{width:450px}
+ #instruments{padding-inline:10px}
+ #instruments .telemetry strong{font-size:14px}
+}
+@media(max-width:920px) and (min-height:531px){
+ #observatory[data-pilot] #readout{bottom:calc(92px + var(--bottom));max-width:50vw}
+ #pilot{width:min(586px,calc(100% - var(--left) - var(--right)))}
+ #controlPad{bottom:calc(89px + var(--bottom))}
+ #flyHints{display:none}
+}
+@media(max-width:860px),(max-height:530px){
+ #globeModes #flyMode svg{display:none}
+ #observatory[data-globe] #globeModes button{padding-inline:8px;min-width:39px}
+}
+@media(max-width:520px){
+ #observatory[data-globe] #globeModes button{padding-inline:7px;font-size:12.5px;min-width:34px}
+ #observatory[data-ground] #elevation{font-size:11.5px;gap:2px 7px}
+ #observatory[data-ground] #elevation a{font-size:11px}
+ #observatory[data-pilot] #readout{bottom:calc(89px + var(--bottom));max-width:45vw}
+ #observatory[data-pilot] #readout h1{font-size:26px}
+ #observatory[data-pilot] #geo{white-space:normal;max-width:132px;line-height:1.45;font-size:12px}
+ #controlPad{border-radius:17px;bottom:calc(80px + var(--bottom));grid-template-columns:repeat(3,34px) 39px;gap:1px;padding:6px}
+ #controlPad button{width:34px;height:36px}
+ #controlPad :is([data-key=e],[data-key=q]){margin-left:5px}
+ #controlPad:before{right:44px}
+ #instruments{padding:10px 6px;gap:1px;border-radius:16px}
+ #instruments #groundCruise{width:39px}#groundCruise span{display:none}
+ #instruments #throttle{width:37px;font-size:12px}
+ #instruments #disembark{width:28px;height:31px;border:none}
+ #instruments .telemetry span{font-size:10px}
+ #instruments .telemetry strong{font-size:12.5px}
+}
+@media(max-width:410px){
+ #observatory[data-globe] #globeModes button{padding-inline:5px;min-width:32px;font-size:12px}
+ #observatory[data-globe] #globeModes #lightMode{min-width:26px;width:26px;padding:0}
+ #observatory[data-globe] #back:not([hidden])~#origin{--pad:40px}
+}
+@media(max-width:365px){
+ #observatory[data-globe]:not([data-pilot]) #globeModes #lightMode{display:none}
+ #instruments .telemetry strong{font-size:11px}
+}
+@media(max-height:530px){
+ #pilot{width:min(450px,calc(100% - 270px));left:var(--left);transform:none}
+ #instruments{padding:7px 9px;gap:2px;border-radius:14px}
+ #instruments .telemetry strong{font-size:12px}
+ #instruments .telemetry span{font-size:10px}
+ #instruments #groundCruise{width:37px}
+ #instruments #throttle{width:35px;font-size:12px}
+ #instruments #disembark{width:32px;height:32px}
+ #observatory[data-pilot] #readout,#flyHints,#groundCruise span{display:none}
+ #controlPad{padding:3px 6px;border-radius:16px}
+ #controlPad button{height:33px}
+ #controlPad:before{right:48px}
+ #observatory[data-ground] #elevation{font-size:11px;gap:5px}
+ #observatory[data-ground] #elevation a{font-size:10px}
+ #observatory[data-pilot] #origin{gap:3px}
+}
+@media(max-height:530px) and (max-width:680px){
+ #pilot{width:calc(100% - 212px)}
+ #instruments .telemetry:last-of-type{display:none}
+}

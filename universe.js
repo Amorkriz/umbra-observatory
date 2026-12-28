@@ -1,3 +1,7 @@
+import {pointOnGround} from './ground-flight.js';
+import {sampleField} from './ground-stream.js';
+import {metres} from './pilot-controls.js';
+import {labelLocation} from './planet-math.js';
 import {PlanetView,surfaceLink} from './planet-view.js';
 import {PlanetCPU} from './planet-cpu.js';
 import {PlanetTools} from './planet-controls.js';
@@ -33,6 +37,16 @@ function softwareGlobe(p){
 const planets=plates.planets=new PlanetView(camera,request);
 camera.surfaceLimit=o=>planets.limit(o);
 const planetTools=new PlanetTools(planets,{change:choosePlanetMode,visit:visitPlace,reset:resetView,info,message,
+  fly:flySurface,
+  coordinates:o=>{
+    const g=planets.current;if(!g)return;
+    if(planets.pilot?.cruise)planets.cruise();
+    panels.search('planet');
+    const q=$('q'),prefix=o.name+' ';
+    q.value=prefix+g.center.map(v=>+v.toFixed(6)).join(', ');
+    panels.results();q.setSelectionRange(prefix.length,q.value.length);
+    message('先输入经度，再输入纬度。西经和南纬用负数。',3800);
+  },
   tilt:()=>{stopRide();if(playing)play(false);if(orbit)toggleOrbit();planets.tilt()},
   closeup:o=>{choosePlanetMode(o,'photo',related[o.id])}});
 plates.onImage=(key,image,preview)=>engine?.photos?.warm(key,image,preview);
@@ -97,6 +111,13 @@ function visitPlace(spot,terrain=false){
   stopRide();hideCursor();if(orbit)toggleOrbit();if(playing)play(false);
   explore.burst=explore.rewind=null;clearTimeout(locationTimer);trailPending=false;
   planets.travel(spot,false,terrain);
+}
+function flySurface(x,y){
+  if(!planets.current?.canFly||camera.flight)return;
+  stopRide();hideCursor();gotUpdate=true;
+  if(playing)play(false);if(orbit)toggleOrbit();
+  explore.burst=explore.rewind=null;clearTimeout(locationTimer);trailPending=false;
+  if(!planets.fly(x,y))message('请把指针放到可见地表上',1500);
 }
 function detail(o){
   const key=related[plates.last?.key];
@@ -298,6 +319,7 @@ function resetView(){
   message('视角已复位',1200);
 }
 function back(){
+  if(planets.pilot){planets.leave();return}
   planets.cancel();
   if(!holesOnly&&explore.back())return;
   explore.clear();
@@ -352,6 +374,7 @@ function recordView(){
 }
 let landingUntil=0;
 function zoom(delta,direct=false,x,y,precise=false) {
+  if(planets.pilot){planets.changeHeight(delta);return}
   planets.destination=null;
   hideCursor();gotUpdate=true;
   if(playing)play(false);
@@ -497,10 +520,26 @@ function hideCursor(){
   $('cursor').hidden=true;port.style.cursor='';
   if($('aim'))$('aim').hidden=true;
 }
+let mouseGround;
 function hover(x,y,mark){
   if(!frame||held.size||immersive||camera.flight||document.querySelector('dialog[open]'))return hideCursor();
+  const g=planets.current,ui=$('cursor'),aim=$('aim');
+  if(planets.pilot)return hideCursor();
+  if(g?.canFly&&!mark&&!planets.arc&&g.zoom>.64){
+    const point=pointOnGround(g,x,y);
+    if(point){
+      mouseGround={x,y,id:g.o.id};
+      const h=g.field&&sampleField(g.field,...point);
+      if(g.zoom>=6){
+        if(aim)aim.hidden=true;
+        ui.textContent=labelLocation(...point,g.zoom>=120?4:2)+(h?' · '+metres(h.v):'')+' · 右键飞行';
+        ui.hidden=false;port.style.cursor='crosshair';
+        ui.style.left=clamp(x+14,5,Math.max(5,frame.w-ui.offsetWidth-12))+'px';
+        ui.style.top=Math.max(y-40,8)+'px';return;
+      }
+    }else mouseGround=null;
+  }else if(g?.canFly&&mark)mouseGround={x,y,id:g.o.id};
   const hit=mark?.hit||overlay.hit(frame,x,y,8)||openField(frame,x,y),o=hit?.o;
-  const ui=$('cursor'),aim=$('aim');
   if(!o&&!hit?.wait)return hideCursor();
   const land=hit?.role==='land';
   const dive=!holesOnly&&(canDive(hit,frame)||hit.wait);
@@ -513,7 +552,15 @@ function hover(x,y,mark){
   ui.style.left=clamp(x+14,5,Math.max(5,frame.w-ui.offsetWidth-12))+'px';
   ui.style.top=Math.max(y-(mark?47:39),8)+'px';
 }
+let limitTime=0;
 function pointZoom(delta,x,y,opt){
+  if(planets.pilot){planets.changeHeight(delta*(opt.precise?1:.87));return}
+  const p=planets.current;
+  const atLimit=p?.canFly&&!planets.arc&&!camera.flight&&p.zoom>7&&p.zoom>=planets.limit(p.o)*.999;
+  if(atLimit&&delta<0&&pointOnGround(p,x,y)){
+    const now=performance.now(),last=limitTime;limitTime=now;
+    if(last&&now-last>170||delta<-.05&&!last){flySurface(x,y);return}
+  }else limitTime=0;
   if(planets.current&&planets.arc)planets.cancel();
   if(planets.current&&delta<0&&opt.mark?.hit?.role==='land'){
     const point=opt.mark.hit.p;x=point.x;y=point.y;
@@ -591,11 +638,28 @@ function pointerEnd(e) {
   pinch=gap();
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])port.addEventListener(event,pointerEnd);
-port.addEventListener('pointerleave',hideCursor);
+port.addEventListener('pointerleave',()=>{mouseGround=null;hideCursor()});
+port.addEventListener('contextmenu',e=>{
+  if(!planets.current?.canFly||planets.pilot||camera.flight||e.target.closest('button'))return;
+  if(!pointOnGround(planets.current,e.clientX,e.clientY))return;
+  e.preventDefault();flySurface(e.clientX,e.clientY);
+});
 port.addEventListener('dblclick',e=>{
+  if(e.shiftKey&&planets.current?.canFly&&!planets.pilot){flySurface(e.clientX,e.clientY);return}
   if(!e.target.closest('button')&&!camera.flight){pointZoom(-.51,e.clientX,e.clientY,{})}
 });
-window.addEventListener('blur',()=>{held.clear();planets.up(true);hideCursor()});
+function releaseControls(){
+  mouseGround=null;held.clear();planets.up(true);hideCursor();
+  if(planets.pilot){
+    planets.pilot.keys.clear();planets.pilot.cruise=false;
+    planets.changed();request();
+  }
+}
+window.addEventListener('blur',releaseControls);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseControls();else request()});
+window.addEventListener('keyup',e=>{
+  if(planets.pilot)planetTools.flight.press(e.key==='='?'+':e.key.toLowerCase(),false);
+});
 app.addEventListener('wheel',e=>{
   if(document.querySelector('dialog[open]'))return;
   if(e.target.closest('#landMenu'))return;
@@ -683,7 +747,8 @@ function save(){
   const attributions=[caption];
   if(p?.surface?.hasEOX&&p.surface.live?.id!=='earth')attributions.push(EOXcredit);
   if(p?.surface?.hasEOX)attributions.push('CC BY 4.0 · https://maps.eox.at/');
-  if(terrain)attributions.push('高程 '+terrain.z.source,terrain.z.credit);
+  const heightSource=p?.surface?.field?.source||terrain?.z;
+  if(heightSource)attributions.push('高程 '+heightSource.source,heightSource.credit);
   const text=attributions.join(' · ')+'   /   github.com/Amorkriz/umbra-observatory';
   const lines=[''];ctx.font='12px sans-serif';
   for(const word of text.split(' ')){
@@ -740,6 +805,25 @@ $('sound').onclick=toggleSound;
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
   const k=e.key.toLowerCase();
+  if(k==='v'&&planets.current?.canFly){
+    e.preventDefault();
+    if(!e.repeat){
+      const m=mouseGround?.id===planets.current.o.id?mouseGround:null;
+      flySurface(m?.x,m?.y);
+    }
+    return;
+  }
+  if(planets.pilot){
+    const cmd=k==='='?'+':k;
+    if(['w','a','s','d','e','q','arrowup','arrowleft','arrowdown','arrowright','shift','-','+'].includes(cmd)){
+      e.preventDefault();planetTools.flight.press(cmd,true);return;
+    }
+    if([' ','escape','t','backspace','o'].includes(k)){
+      e.preventDefault();
+      if(!e.repeat){if(k===' '||k==='o')planets.cruise();else planets.leave()}
+      return;
+    }
+  }
   if(e.target===$('ruler')&&k.startsWith('arrow'))return;
   if(!holesOnly&&(k==='g'||leg&&k===' '&&e.target!==pace)){e.preventDefault();toggleRide();return}
   if(planets.current?.zone&&(k==='t'||k==='escape'&&planets.current.state.pitch)){

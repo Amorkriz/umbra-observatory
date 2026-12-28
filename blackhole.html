@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="application-name" content="UMBRA 4.4.0">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#03050a">
   <meta name="color-scheme" content="dark">
@@ -24,6 +25,16 @@
   <link rel="modulepreload" href="./planet-regions.js">
   <link rel="modulepreload" href="./region-index.js">
   <link rel="modulepreload" href="./planet-gl.js">
+  <link rel="modulepreload" href="./ground-sources.js">
+  <link rel="modulepreload" href="./ground-stream.js">
+  <link rel="modulepreload" href="./ground-flight.js">
+  <link rel="modulepreload" href="./ground-gl.js">
+  <link rel="modulepreload" href="./survey-cog.js">
+  <link rel="modulepreload" href="./survey-detail.js">
+  <link rel="modulepreload" href="./survey-gl.js">
+  <link rel="modulepreload" href="./earth-detail.js">
+  <link rel="modulepreload" href="./earth-index.js">
+  <link rel="modulepreload" href="./pilot-controls.js">
   <link rel="modulepreload" href="./planet-cpu.js">
   <link rel="modulepreload" href="./terrain.js">
   <link rel="modulepreload" href="./terrain-index.js">
@@ -230,7 +241,9 @@
       <h2 id="guideTitle">观测指南</h2>
       <p>滚动鼠标、双指捏合或拖动底部刻度缩放。拖动星图可转动视角，拖动照片可平移。点图上的标记查看天体，再点左下角名称打开档案。</p>
       <p>靠近星球后，按住鼠标或用单指拖动，绕到背面或越过两极。把指针放在想看的位置继续放大。点「地标」或搜索「珠峰」「月背」「大红斑」。按 R 回到全球视角。</p>
-      <p>在有实测高程的位置，点「斜看地形」或按 T。左右拖动环绕山峰，上下拖动调整俯角。再按 T 回到俯视。点「实拍」可对照探测器或望远镜原图。</p>
+      <p>在地球、月球或火星上，指向任意位置滚动放大，按 T 斜看地形。右键点击地表或按 V 从指针位置飞行。手机上把目标拖到视野中心，点「贴地飞行」。继续放大到地图上限后再向前滚动，也能进入飞行。</p>
+      <p>拖动转向，滚轮或双指缩放调整离地高度。按空格开始或暂停巡航，W A S D 移动，Q 降低，E 升高。按住右下方的方向键或加减号也能操控。按 Esc 返回当前位置的俯视图，R 回到全球。</p>
+      <p>搜索「火星 137.487, -4.568」可按经度、纬度定位。西经与南纬用负数。点左下角的天体名称，能查看测绘来源、复制当前飞行位置链接。点「实拍」可对照探测器或望远镜原图。</p>
       <p>选择星系或恒星，继续放大会按坐标调取更细的影像。选择“自动”让网站匹配图层，或手动切换韦布、哈勃、巡天与原图。“观测档案”列出不同波段、公开资料和 MAST 单次观测。档案中的“复制链接”会保留在线图层、倍率和取景方向。</p>
       <p>在线影像中的“星源”会检索当前视野内较亮的 Gaia DR3 星源。点蓝圈或在圆圈上向前滚动可进入该方向。搜索也支持 Gaia DR3 星源编号。星源坐标的参考历元为 2016.0，与照片的观测日期可能相差多年。</p>
       <p>搜索支持赤经和赤纬的十进制度数，例如 202.4696, 47.1953。也可用 M42、TRAPPIST-1 等名称查询 MAST。没有距离的天区仅按方向显示。</p>
@@ -245,7 +258,9 @@
       <div class="keygrid">
         <div>搜索<kbd>/</kbd></div><div>缩放<kbd>− / +</kbd></div>
         <div>转动或平移<kbd>方向键</kbd></div><div>精选影像轮播<kbd>空格</kbd></div>
-        <div>斜看地形<kbd>T</kbd></div><div>退出斜视<kbd>Esc</kbd></div>
+        <div>贴地飞行<kbd>V</kbd></div><div>斜看地形<kbd>T</kbd></div>
+        <div>平移飞行<kbd>W A S D</kbd></div><div>降高或升高<kbd>Q / E</kbd></div>
+        <div>暂停或继续巡航<kbd>空格</kbd></div><div>返回俯视<kbd>Esc</kbd></div>
         <div>复位<kbd>R</kbd></div><div>环绕或档案<kbd>O</kbd></div>
         <div>天体标注<kbd>L</kbd></div><div>天体档案<kbd>I</kbd></div>
         <div>环境音<kbd>M</kbd></div><div>保存图片<kbd>S</kbd></div>
@@ -255,7 +270,8 @@
         <p>光点取自 HYG 4.1、OpenNGC、LVDB、2MRS 和 SDSS DR16Q。太阳系采用 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。星图的光点大小仅为便于点选，视野表示焦点平面的垂直跨度。AU 是天文单位。</p>
         <p>倍率以每张照片的初始取景为 1 倍。照片拍摄于不同时间，保留观测机构发布的颜色和朝向。银河是从地球拍摄的全景。其他星系的造父变星按 Gaia DR3 坐标叠加，圆圈只表示方向。可点选圆圈和附近已编目的变星。</p>
         <p>在线版按天球坐标和视野调取哈勃、韦布或 NASA/IPAC 巡天图块。望远镜只观测过部分天区，亮星可能过曝，暗星未必能分辨。档案记录来自以往观测。网络不通时使用内置照片或标注天球方向。</p>
-        <p>球面按经纬度贴合观测拼图，光照用于辨认形状。金星展示雷达影像，四颗巨行星展示云层。网纹表示缺测，放大极限随观测覆盖变化。地形倾斜需要支持 WebGL 2 与 gzip 解压的浏览器。</p>
+        <p>球面按经纬度贴合观测拼图，光照用于辨认形状。金星展示雷达影像，四颗巨行星展示云层。网纹表示缺测，放大极限随观测覆盖变化。三维地形和贴地飞行需要支持 WebGL 2 与数据解压的浏览器。</p>
+        <p>影像与高程按位置分别加载，分辨率会变化。高程相对各天体的参考面，离地高度相对当前位置的地面。显示的网格间距是采样间隔。天空渐变、透视与斜坡光照用于显示地形，图像与高度来自观测产品。无详细覆盖时保留实测底图。</p>
         <p><a href="https://github.com/Amorkriz/umbra-observatory/blob/main/SURFACES.md" target="_blank" rel="noopener">球面影像、星环与高程来源</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/OBSERVATIONS.md" target="_blank" rel="noopener">内置影像与缩略图署名</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/DATA.md" target="_blank" rel="noopener">星表与坐标说明</a></p>
       </details>
       <a class="source" target="_blank" rel="noopener" href="https://github.com/Amorkriz/umbra-observatory">在 GitHub 查看源码与数据说明 <svg><use href="#i-open"/></svg></a>
