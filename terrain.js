@@ -33,10 +33,10 @@ export function readHeights(data,z){
  return {values,rgba,n:z.n};
 }
 export function elevation(map,z,x,y){
- const X=x*z.n-.5,Y=y*z.n-.5;
+ const X=x*map.n-.5,Y=y*map.n-.5;
  const a=Math.floor(X),b=Math.floor(Y),u=X-a,v=Y-b;
- if(a<0||b<0||a>=z.n-1||b>=z.n-1)return;
- const at=b*z.n+a,d=map.values,m=at+z.n;
+ if(a<0||b<0||a>=map.n-1||b>=map.n-1)return;
+ const at=b*map.n+a,d=map.values,m=at+map.n;
  if(!d[at]||!d[at+1]||!d[m]||!d[m+1])return;
  return z.base+z.step*((d[at]*(1-u)+d[at+1]*u)*(1-v)+(d[m]*(1-u)+d[m+1]*u)*v);
 }
@@ -106,12 +106,20 @@ export class Relief{
    let row=this.maps.get(z);
    if(row){this.maps.delete(z);this.maps.set(z,row);return row}
    row={};this.maps.set(z,row);
-   const url=asset('planets/relief/'+z.id+'.bin');
-   fetch(url,{credentials:'same-origin'}).then(async r=>{
+   const read=async small=>{
+     const url=asset('planets/'+(small?'fast/':'relief/')+z.id+'.bin');
+     const r=await fetch(url,{credentials:'same-origin',priority:'high'});
      if(!r.ok)throw Error('DEM');
      const stream=r.body.pipeThrough(new DecompressionStream('gzip'));
-     const bytes=await new Response(stream).arrayBuffer();
-     row.map=readHeights(bytes,z);row.at=performance.now();
+     return readHeights(await new Response(stream).arrayBuffer(),small?{n:z.n/4}:z);
+   };
+   // The offline package has the complete grid available locally.
+   if(location.protocol!=='file:')read(true).then(map=>{
+     if(row.map)return;
+     row.coarse=row.map=map;row.at=performance.now();this.request();
+   }).catch(()=>{});
+   row.done=read(false).then(map=>{
+     row.map=map;row.fullAt=performance.now();row.at??=row.fullAt;
    }).catch(()=>{row.error=true}).finally(this.request);
    if(this.maps.size>3)this.maps.delete(this.maps.keys().next().value);
    return row;
@@ -128,8 +136,21 @@ export class Relief{
      return;
    }
    const [x,y]=offset(z,lon,lat);
-   const focus=elevation(row.map,z,x,y);
-   if(!Number.isFinite(focus)){p.demError=true;st.pitch=st.angle=0;return}
+   let focus=elevation(row.map,z,x,y);
+   const first=!row.fullAt;
+   if(!Number.isFinite(focus)){
+     if(first&&!row.error){p.demReading=true;return}
+     p.demError=true;st.pitch=st.angle=0;return;
+   }
+   p.previewDEM=first;
+   if(row.error)p.demPartial=true;
+   const coarse=row.coarse;
+   const detail=first||!coarse||reduced?1:blend(0,420,now-row.fullAt);
+   if(detail<1){
+     const low=elevation(coarse,z,x,y);
+     if(Number.isFinite(low))focus=low+(focus-low)*detail;
+     this.request();
+   }else if(!first)row.coarse=null;
    p.elevation=focus;
    if(!st.angle)return;
    const [mx,my]=metric(p.def,lat);
@@ -141,7 +162,7 @@ export class Relief{
    const roll=attitude(p,p.def)[2]*D;
    const angle=tiltLimit(p,z,D*st.angle*fade*near,x,y,mx,my,focus,range,roll);
    if(angle<.0001)return;
-   p.terrain={z,map:row.map,x,y,focus,range,angle,roll,mx,my,
+   p.terrain={z,map:row.map,coarse:detail<1?coarse:null,detail,x,y,focus,range,angle,roll,mx,my,
       strength:blend(0,.45,angle),ca:Math.cos(roll),sa:Math.sin(roll)};
  }
 }

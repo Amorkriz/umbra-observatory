@@ -47,7 +47,7 @@ export class PlanetTools{
    this.elevation.append(this.place,this.pitch,this.survey);
    bar.append(this.sphere,this.photo,this.more,this.slope,this.glow);
    this.line=byId('landingLine');this.hint=el('span');
-   this.again=btn('重试',()=>{this.scene.tiles.retry();this.scene.regions.retry();if(this.scene.current?.demError){this.scene.relief.maps.delete(this.scene.current.zone);this.events.tilt()}this.scene.preload(this.body)});
+   this.again=btn('重试',()=>{this.scene.tiles.retry();this.scene.regions.retry();if(this.scene.current?.demError||this.scene.current?.demPartial){const g=this.scene.current;this.scene.relief.maps.delete(g.zone);if(g.state.pitch)this.scene.relief.load(g.zone);else this.events.tilt()}this.scene.preload(this.body)});
    this.line.append(this.hint,this.again);
    holder.append(bar,this.elevation,this.line,menu);
    $('origin').insertBefore(holder,$('variants'));
@@ -151,7 +151,7 @@ export class PlanetTools{
    set(this.coord,labelLocation(...g.center,g.zoom>=100?4:g.zoom>=8?2:1));
    this.scale.style.width=(size/g.mpp).toFixed(1)+'px';
    set(this.size,labelKm(size/1000));
-   const busy=this.scene.tiles.busy||g.reading||g.demReading,issue=g.demError||def.rings&&this.scene.ringFailed||this.scene.tiles.issue||g.regionalError&&!g.live,limited=!!def.clip||body==='pluto'||body==='venus'||body==='jupiter';
+   const busy=this.scene.tiles.busy||g.reading||g.demReading,issue=g.demError||g.demPartial||g.partial||def.rings&&this.scene.ringFailed||this.scene.tiles.issue||g.regionalError&&!g.live,limited=!!def.clip||body==='pluto'||body==='venus'||body==='jupiter';
    const missing=def.clip&&(g.center[1]<def.clip[0]||g.center[1]>def.clip[1])||
       body==='pluto'&&g.center[1]<-56||body==='jupiter'&&Math.abs(g.center[1])>85;
    const offline=!connected();
@@ -164,11 +164,13 @@ export class PlanetTools{
    const cap=this.scene.limit(g.o);
    if(g.zoom>=cap*.999&&!busy&&!missing&&!issue)note=offline?'已到离线影像上限':'已到本图缩放上限';
    if(def.rings&&this.scene.ringFailed)note='星环数据暂不可用';
+   else if(g.demPartial||g.partial)note='保留实测预览 · 高清数据暂不可用';
    else if(g.demReading)note='正在读取高程…';
    else if(g.demError)note='高程暂不可用，保留俯视影像';
+   else if(g.previewDEM||g.previewRegion)note=terrain?'实测地形 · 正在加载高清细节…':'正在加载高清影像…';
    else if(terrain)note=issue?'部分影像暂不可用':g.terrain?'实测高程 · '+(f.narrow?'左右环绕，上下调角度':g.state.full?'均匀照明':'展示光照'):'正在调整视角…';
    else if(available&&g.zoom>8&&!busy&&!issue)note='可斜看实测地形 · '+shade;
-   set(this.hint,note);this.again.hidden=!!(busy||!issue&&p.state!=='error');
+   set(this.hint,note);this.again.hidden=!!(busy&&!g.demPartial&&!g.partial||!issue&&p.state!=='error');
    if(!this.menu.hidden&&(f.flying||!active))this.close();
    const bearing=attitude(g,def)[2];
    $('reset').style.setProperty('--north',bearing.toFixed(2)+'deg');

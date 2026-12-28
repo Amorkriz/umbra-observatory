@@ -14,6 +14,16 @@
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="./assets/umbra.svg" type="image/svg+xml">
   <script>
+    const closeup=location.protocol!=='file:'&&/^#(?:earth|moon|mars|pluto)@(everest|fuji|grand-canyon|sahara|tycho-peak|apollo11|jezero|jezero-hirise|tenzing),3d$/.exec(location.hash);
+    if(closeup){
+      for(const type of ['image','fetch']){
+        const link=document.createElement('link');
+        link.rel='preload';link.as=type;link.fetchPriority='high';
+        if(type==='fetch')link.crossOrigin='anonymous';
+        link.href='./assets/planets/fast/'+closeup[1]+(type==='fetch'?'.bin':'.webp');
+        document.head.append(link);
+      }
+    }
     if(location.protocol!=='file:'&&/^#(journey|flight|universe|supercluster|local|nearby|solar-system|travel~-?\d{1,2}(\.\d{1,6})?)$/.test(location.hash)){
       document.documentElement.dataset.far='';
       const link=document.createElement('link');
@@ -29,6 +39,7 @@
   <link rel="modulepreload" href="./exploration.js">
   <link rel="modulepreload" href="./passage.js">
   <link rel="modulepreload" href="./navigation.js">
+  <link rel="modulepreload" href="./first-pass-index.js">
   <link rel="modulepreload" href="./planet-data.js">
   <link rel="modulepreload" href="./planet-view.js">
   <link rel="modulepreload" href="./planet-controls.js">

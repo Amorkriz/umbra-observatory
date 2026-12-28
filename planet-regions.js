@@ -5,6 +5,7 @@ import {wrap} from './planet-math.js';
 import {closeups} from './planet-data.js';
 import {sets} from './planet-tiles.js';
 import {regions} from './region-index.js';
+import {smallRegion} from './first-pass-index.js';
 const list=regions.map(([body,id,key,z,x,y,w,h])=>{
  const n=2**z,d=180/n;
  return {body,group:sets[id],key,z,n,w,h,d,lon:(x+w/2)*d-180,lat:90-(y+h/2)*d,file:'planets/regions/'+key+'-'+z+'.webp'};
@@ -49,25 +50,42 @@ export class RegionCache{
  constructor(request){
    this.request=request;this.images=new Map();
  }
- get(r){
+ get(r,priority='auto'){
    let entry=this.images.get(r);
    if(entry){this.images.delete(r);this.images.set(r,entry);return entry}
    const img=new Image();entry={};
    this.images.set(r,entry);
-   img.decoding='async';
-   img.onload=()=>{
-     if(img.width===r.group.size*r.w&&img.height===r.group.size*r.h){
-       entry.img=img;entry.at=performance.now();
-     }else entry.error=true;
-     this.request();
-   };
-   img.onerror=()=>{entry.error=true;this.request()};
-   img.src=asset(r.file);
+   const key=smallRegion[r.file];
+   if(key&&location.protocol!=='file:'){
+     const first=new Image();first.decoding='async';first.fetchPriority='high';
+     first.onload=()=>{
+       if(entry.img||first.width!==576||first.height!==576)return;
+       entry.first=first;entry.since=performance.now();this.request();
+     };
+     first.src=asset('planets/fast/'+key+'.webp');
+   }
+   img.decoding='async';img.fetchPriority=priority;
+   entry.done=new Promise(resolve=>{
+     img.onload=()=>{
+       if(img.width===r.group.size*r.w&&img.height===r.group.size*r.h){
+         entry.img=img;entry.at=performance.now();
+       }else entry.error=true;
+       resolve();this.request();
+     };
+     img.onerror=()=>{entry.error=true;resolve();this.request()};
+     img.src=asset(r.file);
+   });
    if(this.images.size>7)this.images.delete(this.images.keys().next().value);
    return entry;
  }
- prefetch(def,lon,lat){
-   for(const r of list)if(r.body===def.id&&overlap(r,lon,lat)<.5)this.get(r);
+ prefetch(def,lon,lat,zoom=0){
+   const matches=list.filter(r=>r.body===def.id&&overlap(r,lon,lat)<.5);
+   if(!zoom){for(const r of matches)this.get(r);return}
+   // On a shared deep link put the requested scale first. During a flight
+   // the wider maps are also needed while descending from orbit.
+   const target=matches.filter(r=>zoom*1140/(r.group.size*r.n)>=(r.priority?.034:.19))
+     .sort((a,b)=>b.z-a.z)[0];
+   return target&&this.get(target,'high').done;
  }
  apply(p,now){
    const [lon,lat]=p.center;
@@ -78,21 +96,28 @@ export class RegionCache{
      if(dist>.93)continue;
      const k=Math.PI*p.ppm/(r.group.size*r.n);
      if(k<(r.priority?.025:.13)||p.zoom<2.5)continue;
-     const row=this.get(r);
-     if(!row.img){
-       if(row.error)p.regionalError=true;
-       else p.reading=true;
-       continue;
-     }
-     const fade=blend(0,330,now-row.at);
-     if(fade<1)this.request();
+     const row=this.get(r,k>4?'low':'auto');
      const intensity=(r.priority?blend(.033,.175,k):blend(.19,.71,k))*blend(.93,.53,dist);
      if(intensity<=0)continue;
-     nearby.push({img:row.img,alpha:fade*intensity,group:r.group,z:r.z,dist,priority:r.priority,
-       x:.5+wrap(lon-r.lon)/(r.d*r.w),y:.5+(r.lat-lat)/((r.dy||r.d)*r.h),sx:r.n/r.w,sy:180/((r.dy||r.d)*r.h)});
+     const patch={group:r.group,z:r.z,dist,priority:r.priority,
+       x:.5+wrap(lon-r.lon)/(r.d*r.w),y:.5+(r.lat-lat)/((r.dy||r.d)*r.h),sx:r.n/r.w,sy:180/((r.dy||r.d)*r.h)};
+     if(!row.img){
+       if(row.error){p.regionalError=true;if(row.first)p.partial=true}
+       else p.reading=true;
+     }
+     const fade=row.img?blend(0,330,now-row.at):0;
+     if(r.priority&&!row.error&&fade<1)p.incoming={...patch,alpha:intensity};
+     if(row.first&&fade<1){
+       const weight=blend(0,145,now-row.since);
+       if(weight<1)this.request();
+       nearby.push({...patch,img:row.first,alpha:weight*intensity,first:true});
+     }
+     if(!row.img)continue;
+     if(fade<1)this.request();else row.first=null;
+     nearby.push({...patch,img:row.img,alpha:fade*intensity});
    }
    const patches=p.patches=nearby.sort((a,b)=>a.z-b.z||b.dist-a.dist).slice(-3);
-   for(const cut of patches)if(cut.dist<.49)p.live=cut.group;
+   for(const cut of patches)if(cut.dist<.49){p.live=cut.group;p.previewRegion=!!cut.first}
  }
  retry(){for(const [r,item] of this.images)if(item.error)this.images.delete(r)}
 }

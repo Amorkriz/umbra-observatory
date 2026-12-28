@@ -20,7 +20,7 @@ out vec4 pixel;
 uniform sampler2D mapSmall,mapLarge,extra,ring,patchA,patchB,patchC;
 uniform vec4 localA,localB,localC;
 uniform vec3 weights;
-uniform sampler2D heights;
+uniform sampler2D heights,lowHeights;
 uniform vec4 focusBox,localMeters,highLow,look;
 uniform sampler2DArray tiles;
 uniform vec3 east,north,pole,sky,bx,by,bz;
@@ -84,6 +84,10 @@ vec3 sampleGrid(vec3 rgb,vec2 delta,vec4 desc,int offset){
 vec2 metresAt(vec2 uv){
  if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))return vec2(highLow.y-.01,0.);
  vec4 t=textureLod(heights,uv,0.);
+ if(highLow.w<1.){
+   vec4 first=textureLod(lowHeights,uv,0.);
+   if(first.a>=.999&&t.a>=.999)t=mix(first,t,highLow.w);
+ }
  if(t.a<.999)return vec2(highLow.y-.01,0.);
  return vec2(dot(t.rg,vec2(65280.,255.))*highLow.x+highLow.y,1.);
 }
@@ -277,7 +281,7 @@ const ringLen=4096;
 export class PlanetGL{
  constructor(gl){
    this.gl=gl;this.prog=program(gl);
-   const keys='rect east north pole sky bx by bz screen shape color atmo options ctr view mapSmall mapLarge extra ring tiles background foreground cells localA localB localC weights patchA patchB patchC heights focusBox localMeters highLow look';
+   const keys='rect east north pole sky bx by bz screen shape color atmo options ctr view mapSmall mapLarge extra ring tiles background foreground cells localA localB localC weights patchA patchB patchC heights lowHeights focusBox localMeters highLow look';
    this.u=Object.fromEntries(keys.split(' ').map(k=>[k,gl.getUniformLocation(this.prog,k)]));
    this.rasters=new Map();this.codes=new Float32Array(Math.ceil(SLOTS*2/4)*4);
  }
@@ -315,15 +319,30 @@ export class PlanetGL{
      gl.texImage2D(t,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
    }else gl.bindTexture(t,this.hmap);
    gl.uniform1i(u.heights,7);
+   gl.activeTexture(gl.TEXTURE9);
+   if(local?.coarse){
+     if(!this.lowMap){
+       this.lowMap=gl.createTexture();gl.bindTexture(t,this.lowMap);
+       gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(t,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+       gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+     }else gl.bindTexture(t,this.lowMap);
+     if(this.oldGrid!==local.coarse){
+       const g=local.coarse;
+       gl.texImage2D(t,0,gl.RGBA,g.n,g.n,0,gl.RGBA,gl.UNSIGNED_BYTE,g.rgba);
+       this.oldGrid=g;
+     }
+   }else gl.bindTexture(t,this.hmap);
+   gl.uniform1i(u.lowHeights,9);
+   gl.activeTexture(gl.TEXTURE7);
    if(!local){gl.uniform4f(u.localMeters,0,0,0,0);return}
    const {z,map,x,y,focus,range,angle,ca,sa,mx,my,strength}=local;
    if(map!==this.heightData){
-     gl.texImage2D(t,0,gl.RGBA,z.n,z.n,0,gl.RGBA,gl.UNSIGNED_BYTE,map.rgba);
+     gl.texImage2D(t,0,gl.RGBA,map.n,map.n,0,gl.RGBA,gl.UNSIGNED_BYTE,map.rgba);
      this.heightData=map;
    }
    gl.uniform4f(u.focusBox,x,y,180/z.sx,180/z.sy);
    gl.uniform4f(u.localMeters,range/mx,range/my,strength,p.moving||p.auto?1:0);
-   gl.uniform4f(u.highLow,z.step/range,(z.base-focus)/range,(z.peak-focus)/range,0);
+   gl.uniform4f(u.highLow,z.step/range,(z.base-focus)/range,(z.peak-focus)/range,local.detail);
    gl.uniform4f(u.look,Math.sin(angle),Math.cos(angle),ca,sa);
  }
  sheet(layers,p){

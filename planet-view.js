@@ -80,7 +80,8 @@ export class PlanetView{
  }
  preload(o){
    if(!this.enabled(o))return;
-   const def=bodies[o.id],m=this.prepare(o.id);
+   const def=bodies[o.id],cold=this.arrival?.o===o,m=this.prepare(o.id,cold);
+   if(cold)return {done:this.arrival.done};
    if(def.extra)this.prepare(def.extra);
    if(def.rings&&!this.rings){
      this.rings=fetch(asset('planets/saturn-rings.bin')).then(r=>r.arrayBuffer()).then(raw=>{
@@ -91,19 +92,32 @@ export class PlanetView{
    return {done:m.ready||m.smallDone};
  }
  start(o,config){
-   this.stop();this.flat=config?.photo?o.id:null;
+   this.arrival?.release();this.stop();this.flat=config?.photo?o.id:null;
    if(!this.enabled(o))return;
    const state=newState(bodies[o.id],config?.center);
    state.spot=config?.key;this.states.set(o.id,state);
+   let heights;
    if(config?.pitch&&this.relief.enabled){
      const zone=zoneAt(o.id,config.center[0],config.center[1],config.zoom);
-     if(zone){state.pitch=config.pitch;this.relief.load(zone)}
+     if(zone){state.pitch=config.pitch;heights=this.relief.load(zone).done}
+   }
+   const map=config?.zoom>2.5&&this.regions.prefetch(bodies[o.id],config.center[0],config.center[1],config.zoom);
+   if(map&&config.zoom>11&&location.protocol!=='file:'){
+     // Direct surface URLs get their map and elevation before the full
+     // global mosaic. A wider view or a slow server releases the queue.
+     const entry=this.arrival={o};
+     entry.done=new Promise(resolve=>{
+       const release=entry.release=()=>{
+         if(entry!==this.arrival)return;
+         clearTimeout(entry.timer);this.arrival=null;
+         this.preload(o);resolve();this.request();
+       };
+       entry.timer=setTimeout(release,11500);
+       Promise.allSettled([map,heights]).then(release);
+     });
    }
    this.preload(o);
-   if(config?.zoom){
-     if(config.zoom>2.5)this.regions.prefetch(bodies[o.id],...config.center);
-     return cameraHeight(this.cam,o,config.zoom);
-   }
+   if(config?.zoom)return cameraHeight(this.cam,o,config.zoom);
  }
  stop(){
    this.pin=this.rotor=this.arc=null;
@@ -234,6 +248,7 @@ export class PlanetView{
    }
  }
  frame(f,o,zoom,alpha){
+   if(this.arrival&&(this.arrival.o!==o||zoom<7&&!f.flying))this.arrival.release();
    const def=bodies[o.id];
    if(this.on!==o.id){
      if(this.on)this.tiles.clear();

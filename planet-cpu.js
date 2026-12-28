@@ -56,7 +56,7 @@ export class PlanetCPU{
    const ring=def.rings&&maps.ring,earth=def.id==='earth';
    const base=this.read(maps.full||maps.small),other=this.read(maps.extra);
    const cuts=(p.patches||[]).map(a=>({...a,map:this.read(a.img)}));
-   const low=cuts.filter(a=>!a.priority),high=cuts.find(a=>a.priority);
+   const low=cuts.filter(a=>!a.priority),high=cuts.filter(a=>a.priority);
    const levels=(p.layers||[]).map(g=>{
      const cells=Array(SLOTS);
      for(const {job,tile,alpha} of g.loaded)cells[job.index]={map:this.read(tile.img),alpha};
@@ -96,7 +96,7 @@ export class PlanetCPU{
          if(def.rings&&other)sample(other,x,y,rgb,blend(445,459,y*900),true);
          for(let i=0;i<low.length;i++)region(low[i],lon-p.center[0]/180,p.center[1]/180-lat,rgb);
          for(let i=0;i<levels.length;i++)patch(levels[i],1+lon,y,rgb);
-         if(high)region(high,lon-p.center[0]/180,p.center[1]/180-lat,rgb);
+         for(let i=0;i<high.length;i++)region(high[i],lon-p.center[0]/180,p.center[1]/180-lat,rgb);
          const missing=lat*180<lo||lat*180>hi||((p.mask||def.id==='pluto'&&lat<-.149)&&Math.max(...rgb)<5.6);
          const lit=sun[0]*X+sun[1]*Y+sun[2]*Z*Q;
          const light=1-ambient*(.865-.885*Math.pow(clamp((lit+.092)/1.092),.64));

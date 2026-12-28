@@ -182,6 +182,24 @@
     "saturn-south.webp": "2c26230b1a785b176ff30c147ce1c8619ebf016f3a4fc2b6e3d3e64f692134cf",
     "saturn.webp": "592258090de975cf67fe33bcd1de646b766f5a03fba7975af4996524223c1d30",
     "uranus.webp": "eb7e1fb9ebd054bc029f82e0996f038203719cde233444d9722c9436f4f8a123",
-    "venus.webp": "25559f65fb290f113bd75dca0c8dc276223befb55d6dd634fd27b7f341a1b1dc"
+    "venus.webp": "25559f65fb290f113bd75dca0c8dc276223befb55d6dd634fd27b7f341a1b1dc",
+    "fast/fuji.bin": "e06871fac8ef7ab3025ce25e2254c3a2e066e610516d588c39a5850f5babca91",
+    "fast/fuji.webp": "b91108a0f5099fc8ddda689c7abf7a4443353fd6fe38ab15925d0746b1b857ed",
+    "fast/everest.bin": "30162a56d8433049a32f2fa090d5a3282d18f6978d03c11ea02c0ca8eefb9a2d",
+    "fast/everest.webp": "ce526644565526a3fa3dc100c3b8822ea30e66009a3f8bf71d69a9230f2b7081",
+    "fast/grand-canyon.bin": "fbd9e96aed7b2f2ba4d1e462e76132da96ab3cb8ea0b5aa40e5e3991958587db",
+    "fast/grand-canyon.webp": "91faa386057fd6a7c810632b811e7fb520b69362e26b70f474f22cfee8538914",
+    "fast/sahara.bin": "462192659f5bac4624dfdd3b277b3db5d3e8ef3b7661c07f170f3e4a5d5c3b23",
+    "fast/sahara.webp": "7a5c31718b818d39cf32bc88aa0c279c7f4d2942d3ac5776138b11a2841f4081",
+    "fast/apollo11.bin": "7d4aee7ba50602a2cd6d40d802d01d36421fdb7ebca14edf84017a0a9cd2ea76",
+    "fast/apollo11.webp": "cd6f6c907e9bf117f6fa9397429325a331c96e96cf99b4c40d3ae54ac5cd5b08",
+    "fast/tycho-peak.bin": "d8c805db791ce3e35f3057a77dfdf161e61c0ef31b5d79b42d8da9d5efbb31e0",
+    "fast/tycho-peak.webp": "aafa6cabf77969623f5e10008d087874dc53fe52891e022a35679bb799e16273",
+    "fast/jezero.bin": "cfe6ee0a020b44825c30bc037030c9ea09e3a99ac9a2b8585c734971dd1242bd",
+    "fast/jezero.webp": "979b922d8e15521ebd1ae228d1f6ffc98e56e41d4c42482f23612404e0b26891",
+    "fast/jezero-hirise.bin": "9edfcfa60d9628e2bdc2f20da8399418c3ecc615c823e649033eb35b3670d1a9",
+    "fast/jezero-hirise.webp": "e9ed5aec08dd539cf191ff8b973b6d6ada9edd27551f9c4cb74da446da610b13",
+    "fast/tenzing.bin": "82fb1b004c3b7737e73181cdf3619dee71fa8c9177f9f19e508b7b98a200cfac",
+    "fast/tenzing.webp": "92b2072cfb9560c1c12849c806fa4009546b2b610791a95556a39eaca391cea5"
   }
 }

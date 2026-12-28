@@ -813,7 +813,7 @@ async function main(){
   const chosen=fromHash();
   const start=chosen&&(!holesOnly||chosen.kind==='hole')?chosen:home;
   camera.go(start,{snap:true,save:false,...targetOptions(start,{...viewOptions(),restorePath:true})});
-  if(!location.hash||chosen)plates.preload(camera.target);
+  const firstPlate=(!location.hash||chosen)&&plates.preload(camera.target);
   play(false);
   const deep=chosen?.id==='universe',cinema=startingTrip()&&!motion.matches;
   let firstPass;
@@ -830,7 +830,20 @@ async function main(){
   if(cinema)startRide(false,true);
   refreshTransport();
   let queue=Promise.resolve();
-  if(cinema&&firstPass){
+  if(planets.enabled(start)&&firstPlate?.done&&location.protocol!=='file:'){
+    // Large catalogue tables are useful on departure, not at the foot
+    // of a mountain. Never delay search, a new link or a flight back out.
+    queue=new Promise(resolve=>{
+      const list=['pointerdown','wheel','keydown','hashchange'];
+      const release=()=>{
+        clearTimeout(timer);for(const e of list)window.removeEventListener(e,release);
+        resolve();
+      };
+      const timer=setTimeout(release,12000);
+      for(const e of list)window.addEventListener(e,release,{passive:true});
+      firstPlate.done.then(release,release);
+    });
+  }else if(cinema&&firstPass){
     queue=new Promise(resolve=>{
       const release=()=>{
         clearTimeout(timer);resolve();

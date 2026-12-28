@@ -55,9 +55,10 @@ EOX 署名与改动说明
 
 ## 数据、校验与复现
 
-- [planet-sources.json](tools/planet-sources.json) 列出底图、环剖面、立体测量产品和珠峰三波段输入，以及 65 个发布文件的 SHA-256。对只按窗口读取的大型 GeoTIFF，清单保留完整源文件地址，不标注整份文件的哈希。
+- [planet-sources.json](tools/planet-sources.json) 列出底图、环剖面、立体测量产品和珠峰三波段输入，以及 83 个发布文件的 SHA-256。对只按窗口读取的大型 GeoTIFF，清单保留完整源文件地址，不标注整份文件的哈希。
 - [region-sources.json](tools/region-sources.json) 列出另外 42 个区域拼图的逐块来源与校验值。加上单独制作的珠峰影像，共 43 幅局部图。在线选层和 URL 见 [planet-tiles.js](planet-tiles.js)，范围和离线选择见 [planet-regions.js](planet-regions.js)。浏览时只请求可见范围附近的图块，分层渐入。服务失败会保留已读影像。
 - [terrain-index.js](terrain-index.js) 记录各窗口的范围、尺寸、量化间距和校验值。[terrain.py](tools/terrain.py) 用源栅格的坐标系重投影，保留空值，按行差分后 gzip 压缩。解码与窗口边界约束见 [terrain.js](terrain.js)。
+- 打开斜视链接时，在线版优先取同一地标的 576 像素宽影像和低分辨率高程。每 4 × 4 个有效高程样本组成一个均值，有缺测的块继续标为缺测。完整影像和高程到达后在当前相机位置过渡。首屏用的 18 个派生小文件与原图使用相同的署名。离线包直接读取完整数据。
 - 在仓库根目录执行 `npm test` 即可离线校验发布数据。可选重建需要 Node.js、sharp、NumPy、Rasterio、pyproj 和 curl。将原始文件按 `inputs` 的相对路径保存到仓库外，例如 `../mission`。最后一步按清单使用 NASA Trek、USGS 和 EOX 的固定地标范围。来源随时间或服务更新可能发生变化，重建时应核对输出差异。
 
 ```sh
@@ -65,6 +66,7 @@ python3 tools/everest.py ../mission/terrain/sentinel
 node tools/planet-assets.mjs ../mission
 python3 tools/terrain.py ../mission/terrain
 node tools/planet-regions.mjs ../mission/cache
+node tools/planet-first-pass.mjs
 ```
 
 原创代码使用 [MIT](LICENSE)。影像、地图、模型和资料按各自的使用条款与署名要求提供。另见 [NASA 图像指南](https://www.nasa.gov/nasa-brand-center/images-and-media/)、[JPL 图像政策](https://www.jpl.nasa.gov/jpl-image-use-policy/)、[LROC 使用条款](https://www.lroc.im-ldi.com/about/terms)、[星表与数据](DATA.md)及[实拍索引](OBSERVATIONS.md)。

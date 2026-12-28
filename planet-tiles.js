@@ -141,7 +141,8 @@ export class SurfaceTiles{
    const cut=p.patches?.at(-1);
    const supplied=level&&cut&&(cut.priority||cut.group.id===level.group.id&&cut.z>=level.z||
      cut.group.id==='hirise'&&level.group.id==='ctx'&&cut.z>level.z)&&coveredBy(p,cut);
-   if(!level||supplied){
+   const arriving=p.incoming&&coveredBy(p,p.incoming);
+   if(!level||supplied||arriving){
      if(supplied){p.patches=[cut];p.live=cut.group}
      if(this.front||this.wanted)this.clear();
      return;

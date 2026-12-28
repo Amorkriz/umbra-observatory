@@ -14,6 +14,7 @@ const {maxAt}=await load('planet-regions');
 const {regions}=await load('region-index');
 const {readHeights,terrainSites,zoneAt,elevation}=await load('terrain');
 const {previews}=await load('planet-previews');
+const {smallRegion}=await load('first-pass-index');
 const atlas=new Atlas();
 const json=file=>JSON.parse(fs.readFileSync(new URL(file,import.meta.url),'utf8'));
 const sha=buf=>createHash('sha256').update(buf).digest('hex');
@@ -114,12 +115,30 @@ for(const [body,group,id,z,x,y,w,h] of regions){
   });
 }
 assert.equal(terrainSites.size,9);
+assert.equal(Object.keys(smallRegion).length,terrainSites.size);
+for(const [full,id] of Object.entries(smallRegion)){
+  assert(terrainSites.has(id));assert(outputs[full.slice('planets/'.length)]);
+  assert(outputs['fast/'+id+'.webp']);
+}
 for(const z of terrainSites.values()){
   const b=bodies[z.body],spot=b.spots.find(s=>s.id===z.id);
   const raw=asset('relief/'+z.id+'.bin');assert.equal(sha(raw),z.sha256,z.id);
   const unzipped=gunzipSync(raw);
   const grid=readHeights(unzipped.buffer.slice(unzipped.byteOffset,unzipped.byteOffset+unzipped.byteLength),z);
+  // A lower-resolution response must never fill an unmeasured sample.
+  const first=gunzipSync(asset('fast/'+z.id+'.bin'));
+  const quick=readHeights(first.buffer.slice(first.byteOffset,first.byteOffset+first.byteLength),{n:z.n/4});
+  for(let y=0;y<quick.n;y++)for(let x=0;x<quick.n;x++){
+    let total=0,ok=true;
+    for(let j=0;j<4;j++)for(let i=0;i<4;i++){
+      const sample=grid.values[(y*4+j)*z.n+x*4+i];
+      if(!sample)ok=false;
+      total+=sample;
+    }
+    assert.equal(quick.values[y*quick.n+x],ok?Math.round(total/16):0);
+  }
   const x=.5+wrap(spot.lon-z.lon)/z.sx,y=.5+(z.lat-spot.lat)/z.sy;
+  assert(Number.isFinite(elevation(quick,z,x,y)),z.id+' quick centre');
   const m=elevation(grid,z,x,y);
   assert(Number.isFinite(m)&&m>=z.base&&m<=z.peak,z.id+' measured centre');
   assert.equal(elevation(grid,z,-.1,.5),undefined);

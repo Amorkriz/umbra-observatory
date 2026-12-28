@@ -13,7 +13,7 @@ const types={'.jpg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.w
 const folder=join(site,'assets'),media={};
 for(const entry of (await fs.readdir(folder,{recursive:true})).sort()){
   const kind=types[extname(entry)];
-  if(!kind||entry==='flight.bin')continue;
+  if(!kind||entry==='flight.bin'||entry.split(sep).join('/').startsWith('planets/fast/'))continue;
   const file=join(folder,entry);
   const key=relative(folder,file).split(sep).join('/');
   media[key]='data:'+kind+';base64,'+(await fs.readFile(file)).toString('base64');
