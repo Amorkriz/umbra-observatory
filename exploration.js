@@ -60,6 +60,7 @@ export class Exploration{
     this.trim();
     this.pending=this.rewind=null;
     p.clearForecast();p.reset();p.preset=null;
+    if(hit.o.kind==='planet')p.planets?.start(hit.o);
     delete p.variants[hit.o.id];
     p.preload(hit.o);p.forecast(hit.o,f);
     fly(c,link,1,this.motion.matches);
@@ -81,6 +82,7 @@ export class Exploration{
     if(!link)return false;
     this.takeControl();
     const c=this.camera,p=this.plates;
+    p.planets?.cancel();
     this.pending=null;
     if(Math.abs(c.logSpan-link.to.L)>.002&&!this.motion.matches){
       this.rewind=link;p.recenter();c.zoomTo(link.to.L,false,'scrub');

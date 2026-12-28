@@ -1,3 +1,4 @@
+import {PlanetGL} from './planet-gl.js';
 import {FlightPlates} from './flight-gl.js';
 import {MW,SUN,PLANETS,HOLES,AU,ORIGIN,sub,mag,scale,blend,clamp,view} from './atlas.js';
 import {EARTH} from './passage.js';
@@ -175,6 +176,7 @@ export class Engine{
       if(o.kind==='planet'){
         const projected=(o.id==='moon'?o.parentDistance:o.range)*AU*f.zoom;
         strength*=blend(1.8,9,projected);
+        if(f.plate?.surface&&o===f.plate.o)strength*=1-blend(.003,.06,f.plate.zoom);
         if(o===EARTH){
           k=1+.56*blend(-3.6,-5.51,L);
           if(f.plate?.limb)strength*=1-blend(.003,.064,f.plate.zoom);
@@ -191,5 +193,15 @@ export class Engine{
     }
     if(f.departure)this.photos.draw(f,f.departure);
     if(f.texture)this.photos.draw(f);
+    const p=f.plate?.surface;
+    if(p){
+      if(gl&&!this.noGlobe){
+        try{
+          this.planet??=new PlanetGL(gl);
+          this.planet.draw(f,p);return;
+        }catch(e){this.noGlobe=true;console.warn('Planet fallback',e.message)}
+      }
+      this.surfaceFallback?.(p);
+    }
   }
 }

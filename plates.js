@@ -122,6 +122,7 @@ export class Plates {
   }
   retry(m){if(this.telescope?.state==='error')this.telescope.retry();this.cache.delete(m.key);this.delayed=null;this.request()}
   preload(o){
+    if(this.planets?.enabled(o))return this.planets.preload(o);
     const m=this.selected(o);if(m&&!m.remote)return this.load(m);
   }
   // Preload only photographs ahead of this path, never the entire library.
@@ -219,6 +220,16 @@ export class Plates {
       return;
     }
     const {o,delta,alpha}=view;
+    if(this.planets?.enabled(o)){
+      if(this.telescope){this.telescope.destroy();this.telescope=null}
+      const globe=this.planets.frame(f,o,10**(-delta),alpha);
+      if(globe){
+        this.last=alpha>.49?globe:null;
+        if(this.last)f.current=o;
+        return globe;
+      }
+      this.last=null;return;
+    }
     const m=this.selected(o);
     if(this.pendingScope?.o===o){
       this.telescope=this.pendingScope;this.pendingScope=null;

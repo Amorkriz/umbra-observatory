@@ -1,3 +1,5 @@
+import {landmarksFor} from './planet-data.js';
+import {labelKm,labelLocation} from './planet-math.js';
 import {EARTH} from './passage.js';
 import {gaiaLink} from './sources.js';
 import {SkyUI} from './sky-ui.js';
@@ -222,7 +224,13 @@ export class Panels {
     const term=$('q').value.trim();
     document.querySelector('[data-kind=all]').textContent=term?'全部':'精选';
     this.list=this.atlas.search(term,this.filter);
-    this.sky.search(term,this.filter,!!this.atlas.get(term));
+    const sites=term&&(this.filter==='planet'||this.filter==='all')?landmarksFor(term,this.atlas):[];
+    if(sites.length){
+      const obj=this.atlas.get(term);
+      const keep=obj&&this.list[0]===obj&&(!sites[0].exact||obj!==sites[0].body);
+      this.list.splice(keep?1:0,0,...sites);
+    }
+    this.sky.search(term,this.filter,sites.length>0||!!this.atlas.get(term));
     const fragment=new DocumentFragment();
     if(!this.list.length)fragment.append(el('p','none',this.sky.canFind?'本地星表没有匹配。按回车或点击上方按钮，从 MAST 查询该名称。':'没有匹配的天体。试试“天狼星”、M31 或 HIP 32349。'));
     this.list.forEach((o,i)=>{
@@ -230,7 +238,7 @@ export class Panels {
       const alias=o.kind==='star'&&o.hip?'HIP '+o.hip:o.m>0?'M'+o.m:o.key;
       const line=[o.latin!==o.name?o.latin:null,alias!==o.name?alias:null].filter(Boolean);
       title.append(el('strong','',o.name),el('small','',line.join(' · ')||o.type));
-      row.title=o.name;row.dataset.id=o.id;row.append(sprite(o),title,el('em','',o.kind==='view'||o.kind==='field'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
+      row.title=o.name;row.dataset.id=o.id+(o.spot?'@'+o.spot.id:'');row.append(sprite(o.body||o),title,el('em','',o.spot?'飞往地标':o.kind==='view'||o.kind==='field'?o.type:o===MW?'棒旋星系':o.sourceId?cycle(o):o.catalog?'z '+Number(o.redshift.toFixed(4)):o.kind==='planet'?Number(o.range.toFixed(2))+' AU':o.kind==='hole'?o.distance+' 光年':o===SUN?'恒星':unit(o.dist)),icon('go'));
       row.onclick=()=>this.navigate(o);
       row.onpointermove=()=>this.highlight(i);
       fragment.append(row);
@@ -252,6 +260,11 @@ export class Panels {
     if(media&&media.date)rows.push(['影像观测日期',media.date]);
     if(media&&media.wcs)rows.push(['原始画幅视场',Number(media.wcs.fovX.toPrecision(4))+'° × '+Number(media.wcs.fovY.toPrecision(4))+'°']);
     if(media?.fov)rows.push(['天区视场',formatAngle(media.fov)]);
+    if(plate?.surface){
+      const g=plate.surface;
+      rows.push(['视野中心',labelLocation(...g.center,5)],[g.terrain?'视点斜距':'视点高度',labelKm(g.height*g.def.radius)]);
+      if(g.terrain)rows.push(['参考面以上高程',Math.round(g.elevation).toLocaleString('zh-CN')+' 米'],['距垂直方向',Math.round(g.terrain.angle*180/Math.PI)+'°']);
+    }
     if(media?.live){
       rows.push(['显示采样间距',Number(media.sampling.toPrecision(3))+'″/像素'],['HiPS 图层',media.layerName],
         ['当前取景中心',media.eye.ra.toFixed(6)+'°  '+media.eye.dec.toFixed(6)+'°']);
@@ -304,7 +317,14 @@ export class Panels {
       if(media.rights)data.append(link('使用条款',media.rights));
       record.append(data);
     }
-    if(story)record.append(el('p','',story));
+    if(plate?.surface?.terrain){
+      const {z}=plate.surface.terrain;
+      const data=el('section','mediaData');
+      data.append(el('strong','','三维地形 · '+z.source),el('p','','以拍摄区域的实测高程塑造地表。垂直比例为 1∶1。山影、拼接缝与定位差异可能来自不同测绘任务。数值基于对应产品的高程基准。'),
+        el('p','credit',z.credit),link('高程资料',z.link));record.append(data);
+    }
+    if(plate?.surface)record.append(el('p','note','观测图投影到参考椭球。光照用于辨认球面轮廓，不代表当前时刻。网纹表示影像缺失，未添加推测地貌。'));
+    else if(story)record.append(el('p','',story));
     record.append(dl);
     if(match)record.append(el('p','note','圆圈表示 Gaia DR3 造父变星的天球坐标，屏幕上只绘出一部分。星场拥挤、观测波段和分辨率都会影响辨认。方向重叠本身无法确认星系成员身份。'));
     if(note)record.append(el('p','note',note));
@@ -317,7 +337,7 @@ export class Panels {
     const p=f.plate;
     const show=p&&(p.alpha>.49||p.state==='error')&&(!f.flying||f.travelling);
     const chart=show||f.flying&&!f.travelling?null:chartKey(f);
-    const key=show?[p.o.id,p.key,p.state,p.m.key,p.scope?.revision,p.scope?.sources.status,!!p.view,p.scope?.working,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
+    const key=show?[p.o.id,p.key,p.state,p.m.key,p.scope?.revision,p.scope?.sources.status,!!p.view,p.scope?.working,p.surface?.live?.id||'',!!p.surface,this.atlas.regions[p.o.id]?.length||0].join(':'):chart?.[0]||'';
     if(this.last===key)return;
     this.last=key;
     this.sky.switchUI(p,show);
@@ -325,7 +345,9 @@ export class Panels {
     group.hidden=!show&&!chart;
     $('observatory').dataset.photo=show?p.key:'';
     $('observatory').dataset.imageState=show?p.state:'';
-    $('dragHint').textContent=show?'拖动平移':'拖动旋转';
+    const coarse=matchMedia('(pointer: coarse)').matches;
+    $('zoomHint').textContent=show?(coarse?'双指缩放':p.surface?'滚轮靠近':'滚轮缩放'):coarse?(holesOnly?'双指缩放':'对准双指放大'):(holesOnly?'滚轮缩放':'指向星点，滚动飞入');
+    $('dragHint').textContent=show?p.surface?'拖动环绕':'拖动平移':'拖动旋转';
     $('clickHint').textContent=show?'双击放大':'点击飞近';
     if(!show){
       if(chart){
@@ -340,7 +362,7 @@ export class Panels {
     sources.replaceChildren(label,el('small','byline',source.credit));
     tabs.replaceChildren();tabs.hidden=true;
     const options=variants[o.id];
-    if(options){
+    if(options&&!p.surface){
       for(const [id,name] of options){
         const b=el('button','',name);b.dataset.media=id;
         pressed(b,id===m.key);
@@ -390,12 +412,17 @@ export class Ruler {
       if(!this.special)return;
       e.stopPropagation();
       if(!i&&!holesOnly){this.onUniverse();return}
+      if(i===1&&this.world){this.onSystem();return}
       this.onScale(this.stops()[i],true);
     }));
   }
   stops(){
     const {cam}=this,end=cam.homePath?cam.fit(EARTH):cam.min,max=cam.max;
     if(holesOnly)return Array.from({length:6},(_,i)=>max+(end-max)*i/5);
+    if(this.world){
+      const global=cam.fit(this.world),span=global-cam.min;
+      return [max,cam.fit(this.atlas.get('solar-system')),global,global-span/3,global-2*span/3,cam.min];
+    }
     if(this.special){
       const plate=cam.fit(cam.target),span=max-plate;
       return [max,max-span*.29,max-span*.6,max-span*.89,plate,end];
@@ -447,11 +474,18 @@ export class Ruler {
     }
     for(const b of $('shortcuts').children)b.classList.toggle('chosen',b.dataset.go===o.id);
     if($('back').hidden!==(c.history.length===0))$('back').hidden=c.history.length===0;
-    const special=holesOnly||isSky(c.target)||c.min>c.fit(view('solar-system'))-.42;
-    if(special!==this.special||this.home!==c.homePath){
+    const g=f.plate?.surface;
+    // Keep the scale fixed for the full duration of a ruler drag.
+    const world=this.grabbed?this.world:g&&!f.flying&&g.zoom>(this.world?.54:.82)?g.o:null;
+    const special=!!world||holesOnly||isSky(c.target)||c.min>c.fit(view('solar-system'))-.42;
+    if(special!==this.special||this.home!==c.homePath||world!==this.world||world&&this.end!==c.min){
+      this.world=world;this.end=c.min;
       this.home=c.homePath;
       this.special=special;
-      const names=holesOnly?this.stops().map(l=>Number((10**(c.fit(o)-l)).toFixed(1))+'×'):special?
+      const names=world?['宇宙','太阳系','全球',...this.stops().slice(3).map(l=>{
+        const z=10**(c.fit(world)-l);
+        return Number(z.toFixed(z>=10?0:1))+'×';
+      })]:holesOnly?this.stops().map(l=>Number((10**(c.fit(o)-l)).toFixed(1))+'×'):special?
         ['宇宙','远景','周边','天区','影像','细节']:['宇宙','星系群','银河','恒星','太阳系',c.homePath?'地球':'近景'];
       this.steps.forEach((b,i)=>{b.textContent=names[i];if(special)b.removeAttribute('data-go');else b.dataset.go=['universe','local','milky-way','nearby','solar-system',c.homePath?'earth':'sun'][i]});
     }
@@ -466,16 +500,19 @@ export class Ruler {
       $('ruler').value=Math.round(percent*100);
     const p=f.plate?.alpha>.49?f.plate:null;
     const measured=p&&(!p.limb||p.zoom>=.49);
-    const heading=measured?(p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率'):'视野';
-    const label=measured?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
+    const globe=p?.surface;
+    const heading=globe?globe.terrain?'视点斜距':'视点高度':measured?(p.locating?'定位图倍率':p.sky?'全景倍率':'影像倍率'):'视野';
+    const label=globe?labelKm(globe.height*globe.def.radius):measured?p.zoom.toFixed(p.zoom>=10?1:2)+'×':unit(f.span);
     if(this.currentLabel!==heading+label){
       this.currentLabel=heading+label;
       $('ruler').setAttribute('aria-valuetext',heading+' '+label);
       if($('measure').firstElementChild.textContent!==heading)$('measure').firstElementChild.textContent=heading;
       $('distanceNow').textContent=label;
     }
-    if($('spanNow').hidden!==!p?.dynamic)$('spanNow').hidden=!p?.dynamic;
-    if(p?.dynamic)$('spanNow').textContent='视场 '+formatAngle(p.view.span);
+    const span=!!(globe||p?.dynamic);
+    if($('spanNow').hidden===span)$('spanNow').hidden=!span;
+    if(globe)$('spanNow').textContent=globe.zoom.toFixed(globe.zoom<10?2:0)+'×';
+    else if(p?.dynamic)$('spanNow').textContent='视场 '+formatAngle(p.view.span);
     const atMin=c.logSpan<=c.min+.0001,atMax=c.logSpan>=c.max-.0001;
     if($('in').disabled!==atMin)$('in').disabled=atMin;
     if($('out').disabled!==atMax)$('out').disabled=atMax;
@@ -611,7 +648,7 @@ export class Overlays {
           if(o.kind==='galaxy'&&mag(sub(o.pos,f.pos))>f.span*1.44)continue;
           if(o===SUN&&L>5.25)continue;
         }
-        if(!photo||show)this.targets.push({p,o,role:mark.role});
+        if(!photo||show)this.targets.push(mark);
         if(!show||n>=maxCount||p.x<17||p.x>w-20||p.y<upper-7||p.y>bottom+10)continue;
         const feature=!!photo||L>3.55&&L<5.23&&f.host===MW;
         const prime=mark.prime??(feature||L>8.7||o===HOLES[1]||(o.kind==='galaxy'&&(o===MW||o.m===31))||o===SUN&&L>-1.4||o.kind==='view');
@@ -664,7 +701,7 @@ export class Overlays {
         entry.detail=mark.role==='detail';entry.info=mark.role==='info'||entry.detail;
         if(entry.item!==o||caption.textContent!==name) {
           caption.textContent=name;entry.item=o;node.skyTarget=o;
-          node.setAttribute('aria-label',entry.detail?'打开'+name+'近照':entry.info?'查看'+name+'的档案':'飞向'+o.name);
+          node.setAttribute('aria-label',mark.role==='land'?'飞向'+name:entry.detail?'打开'+name+'近照':entry.info?'查看'+name+'的档案':'飞向'+o.name);
         }
         node.hidden=false;
         node.className='pin'+(prime?' prime':'')+(hot?' hot':'')+(px<0?' left':'')+(entry.info?' info':'');

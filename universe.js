@@ -1,3 +1,7 @@
+import {PlanetView,surfaceLink} from './planet-view.js';
+import {PlanetCPU} from './planet-cpu.js';
+import {PlanetTools} from './planet-controls.js';
+import {bodies,EOXcredit} from './planet-data.js';
 import {Exploration} from './exploration.js';
 import {panBy} from './focus.js';
 import {asAction,canDive,preparePanorama,openField} from './picking.js';
@@ -21,6 +25,16 @@ const request=()=>{
   if(!raf&&!document.hidden)raf=requestAnimationFrame(tick);
 };
 const plates=new Plates($('plates'),atlas,request);
+let globeCPU;
+function softwareGlobe(p){
+  globeCPU??=new PlanetCPU();
+  globeCPU.draw(p,engine.ctx||plates.ctx,!engine.ctx);
+}
+const planets=plates.planets=new PlanetView(camera,request);
+camera.surfaceLimit=o=>planets.limit(o);
+const planetTools=new PlanetTools(planets,{change:choosePlanetMode,visit:visitPlace,reset:resetView,info,message,
+  tilt:()=>{stopRide();if(playing)play(false);if(orbit)toggleOrbit();planets.tilt()},
+  closeup:o=>{choosePlanetMode(o,'photo',related[o.id])}});
 plates.onImage=(key,image,preview)=>engine?.photos?.warm(key,image,preview);
 const panels=new Panels(atlas,go,copyLink,plates),ruler=new Ruler(camera,atlas),overlay=new Overlays(atlas,go,info,detail);
 const explore=new Exploration({app,port,camera,plates,overlay,atlas,motion,request,zoom,
@@ -30,10 +44,12 @@ const explore=new Exploration({app,port,camera,plates,overlay,atlas,motion,reque
     if(url.href!==location.href)try{history.replaceState(null,'',url)}catch{}
   }});
 overlay.onEnter=hit=>{
+  if(hit?.role==='land'){visitPlace(hit.spot);return}
   if(!holesOnly&&explore.enter(hit))return;
   if(hit?.o)go(hit.o);
 };
 function takeControl(){
+  planets.cancel();
   const home=leg||startingTrip()?'#travel~'+Number(frame.scope.toFixed(6)):location.hash;
   hideCursor();panels.close();gotUpdate=true;clearTimeout(locationTimer);trailPending=false;
   if(playing)play(false);
@@ -47,7 +63,7 @@ camera.holesOnly=holesOnly;
 const route=o=>plates.variants[o.id]||o.id;
 plates.onSelect=(o,key)=>{
   if(playing)play(false);
-  camera.go(o,{snap:true,save:false});setHash(o);
+  planets.flat=o.id;camera.go(o,{snap:true,save:false});setHash(o);
 };
 plates.onBand=(scope,band)=>{
   const p=plates.last;
@@ -67,6 +83,21 @@ plates.onBand=(scope,band)=>{
   setHash(o,band,10**(camera.fit(o)-camera.goal),band==='original'?null:focusOf(p));
   request();
 };
+function choosePlanetMode(o,mode,key){
+  planets.cancel();hideCursor();stopRide();if(orbit)toggleOrbit();if(playing)play(false);
+  if(mode==='photo')planets.flat=o.id;else planets.flat=null;
+  delete plates.variants[o.id];
+  if(key&&key!==o.id)plates.variants[o.id]=key;
+  plates.reset();panels.last=null;
+  camera.go(o,{snap:true,save:false});plates.preload(o);
+  setHash(o);request();
+}
+function visitPlace(spot,terrain=false){
+  if(!spot||!planets.current)return;
+  stopRide();hideCursor();if(orbit)toggleOrbit();if(playing)play(false);
+  explore.burst=explore.rewind=null;clearTimeout(locationTimer);trailPending=false;
+  planets.travel(spot,false,terrain);
+}
 function detail(o){
   const key=related[plates.last?.key];
   if(key)plates.select(o,key);else info(o);
@@ -85,6 +116,13 @@ function targetOptions(o,options){
     const L=Number(location.hash.slice(8));
     if(Number.isFinite(L))return {L:L+Math.log10(Math.max(1,1.12/camera.ratio))};
   }
+  if(o.kind==='planet'){
+    const suffix=options.restorePath?location.hash.split('@')[1]:'';
+    const config=options.restorePath&&plates.variants[o.id]&&plates.variants[o.id]!==o.id?
+      {photo:true}:surfaceLink(bodies[o.id],suffix);
+    const L=planets.start(o,config);
+    return Number.isFinite(L)?{L}:{};
+  }
   if(!isSky(o)||!connected())return {};
   const {band,magnify}=options;
   if(band&&!plates.telescope)plates.preset={id:o.id,choice:band,focus:options.focus};
@@ -95,6 +133,7 @@ function focusOf(p){
 }
 function address(o,band,mag,focus){
   const id=encodeURIComponent(route(o));
+  if(planets.flat===o.id&&id===o.id)return id+'@photo';
   const pos=focus?','+roundRA(focus.ra)+','+roundDec(focus.dec):'';
   return id+(isSky(o)&&band?'@'+band+','+Number(Math.max(1,mag||1).toFixed(4))+pos:'');
 }
@@ -123,7 +162,7 @@ function fromHash(){
 async function copyLink(o){
   const url=new URL(location.protocol==='file:'?'https://cogniflux.me/universe/':location.href);
   const p=plates.last?.o===o?plates.last:null;
-  url.hash=!camera.plane&&!camera.skyChart&&camera.homePath&&frame?.current===o&&Math.abs(camera.fit(o)-frame.L)>.00015?
+  url.hash=p?.surface?planets.address(o,p.zoom):!camera.plane&&!camera.skyChart&&camera.homePath&&frame?.current===o&&Math.abs(camera.fit(o)-frame.L)>.00015?
     'travel~'+Number(frame.scope.toFixed(6)):address(o,p?.view?p.scope.choice:null,p?.zoom,focusOf(p));
   try{await navigator.clipboard.writeText(url.href);return true}
   catch{
@@ -219,10 +258,14 @@ if(travelButton){
 }
 
 function go(id,options={}) {
-  const o=atlas.get(id);
+  const spot=id?.spot,o=atlas.get(spot?id.body:id);
+  planets.cancel();clearTimeout(locationTimer);
+  if(spot&&o===planets.current?.o&&!camera.flight&&planets.current.zoom>=.95){
+    panels.close();visitPlace(spot);return;
+  }
   if(o&&!options.preserveVariant)delete plates.variants[o.id];
   if(!o){message('未找到这个天体，星表可能还在载入');return}
-  if(holesOnly&&o.kind!=='hole'){location.href='./index.html#'+encodeURIComponent(route(o));return}
+  if(holesOnly&&o.kind!=='hole'){location.href='./index.html#'+encodeURIComponent(route(o))+(spot?'@'+spot.id:'');return}
   explore.clear();stopRide();followUp=false;trailPending=false;
   panels.close();hideCursor();
   if(!options.slide&&playing)play(false);
@@ -232,9 +275,10 @@ function go(id,options={}) {
   gotUpdate=true;
   const carry=last&&camera.route&&!options.snap&&(last.sky||last.limb);
   if(carry)plates.recenter();else plates.reset();
-  plates.preload(o);
   plates.preset=null;
   const opts=targetOptions(o,options);
+  if(spot)planets.destination={o,spot};
+  plates.preload(o);
   camera.go(o,{snap:motion.matches||holesOnly,...opts,...options});
   explore.trim();prepareCamera();
   const entry=camera.history.at(-1);
@@ -244,11 +288,17 @@ function go(id,options={}) {
 }
 function resetView(){
   const o=frame?.current??camera.target;
+  if(frame?.plate?.surface){
+    stopRide();if(orbit)toggleOrbit();if(playing)play(false);
+    hideCursor();planets.travel(null,true);explore.rewind=null;
+    message('视角已复位',1000);return;
+  }
   if(frame?.plate?.alpha>.49){go(frame.plate.o,{save:false,snap:true,preserveVariant:true})}
   else go(o,{save:false});
   message('视角已复位',1200);
 }
 function back(){
+  planets.cancel();
   if(!holesOnly&&explore.back())return;
   explore.clear();
   stopRide();trailPending=false;panels.close();play(false);plates.reset();hideCursor();gotUpdate=true;
@@ -260,6 +310,16 @@ function back(){
   setHash(camera.target,saved?.choice,10**(camera.fit(camera.target)-camera.goal),saved?.focus);request();
 }
 let locationTimer,trailPending=false;
+planets.changed=()=>{if(!camera.flight&&!planets.arc)recordView()};
+function rememberSurface(){
+  const p=planets.current;
+  if(!p||camera.flight||held.size||leg||orbit||p.zoom<.999)return;
+  if(planets.arc||planets.rotor||Math.abs(camera.goal-camera.logSpan)>.00006){
+    locationTimer=setTimeout(rememberSurface,190);return;
+  }
+  const hash='#'+planets.address(p.o,p.zoom);
+  if(hash!==location.hash)try{history.replaceState(null,'',hash)}catch{}
+}
 function rememberScale(){
   if(!trailPending||camera.plane||!camera.homePath||!frame||camera.flight||held.size||leg||
     Math.abs(camera.logSpan-camera.goal)>.00006)return;
@@ -272,6 +332,9 @@ function rememberScale(){
   }
 }
 function recordView(){
+  if(planets.current&&camera.goal<=camera.fit(planets.current.o)+.0005){
+    clearTimeout(locationTimer);trailPending=false;locationTimer=setTimeout(rememberSurface,390);return;
+  }
   if(camera.homePath&&!camera.plane&&!camera.skyChart&&!explore.branch){
     clearTimeout(locationTimer);trailPending=true;
     locationTimer=setTimeout(rememberScale,265);
@@ -289,12 +352,16 @@ function recordView(){
 }
 let landingUntil=0;
 function zoom(delta,direct=false,x,y,precise=false) {
+  planets.destination=null;
   hideCursor();gotUpdate=true;
   if(playing)play(false);
   stopRide();camera.interrupt();
   if(orbit)toggleOrbit();
   const near=camera.logSpan-camera.fit(innerFor(camera.target));
-  if(camera.route&&!camera.plane){
+  if(planets.current&&planets.current.zoom>.42&&!camera.plane){
+    planets.anchor(x,y);
+    if(!precise)delta*=1.075;
+  }else if(camera.route&&!camera.plane){
     // Gradual changes to sensitivity at planetary and panorama scales.
     const galaxy=camera.logSpan-camera.fit(MW);
     const focused=blend(1.32,.04,near);
@@ -325,11 +392,12 @@ function zoom(delta,direct=false,x,y,precise=false) {
   if(camera.route&&!camera.plane&&!explore.branch)plates.prepareRoute(innerFor(camera.target),camera.scope(camera.logSpan),camera.scope(to)+Math.sign(delta)*1.26);
   recordView();request();
 }
-function move(dx,dy,pan=false){
+function move(dx,dy,pan=false,x,y){
   if(camera.flight?.link)return;
   explore.burst=explore.pending=null;
   stopRide();camera.interrupt();gotUpdate=true;if(playing)play(false);
-  if(plates.move(dx,dy))recordView();
+  if(planets.pan(dx,dy,x,y,Number.isFinite(x+y)))recordView();
+  else if(plates.move(dx,dy))recordView();
   else if(pan&&!holesOnly&&frame&&(!explore.branch||explore.branch.subject.kind==='view'))panBy(camera,frame,dx,dy);
   else camera.move(dx,dy);
   request();
@@ -358,29 +426,35 @@ function tick(ms) {
   if(!dirty&&!animate&&!mid){previous=0;return}
   dirty=false;previous=ms;time+=dt;
   if(animate&&plates.last?.sky)plates.move(-dt*18,0);
+  if(!document.querySelector('dialog[open]'))planets.before(dt,motion.matches,animate);
   frame=camera.update(leg?dt*travelRate:dt,time,animate&&!plates.last,motion.matches);
   frame.reduced=motion.matches;
   frame.inertia=frame.route&&!frame.flying&&frame.changing&&Math.abs(camera.logSpan-camera.goal)>.006;
   explore.update(frame);
+  planets.relief.gpu=!!engine.gl&&!engine.noGlobe;
   frame.plate=plates.frame(frame);
+  if(!frame.plate?.surface)planets.inactive();
+  else if(planets.destination&&!camera.flight&&planets.destination.o===frame.plate.o){
+    const {spot}=planets.destination;planets.destination=null;visitPlace(spot);
+  }
   finishLeg();refreshTransport();
   if(app.hasAttribute('data-inertia')!==frame.inertia)app.toggleAttribute('data-inertia',frame.inertia);
   if(app.hasAttribute('data-flying')!==frame.flying)app.toggleAttribute('data-flying',frame.flying);
-  const mode=plates.last?.sky&&plates.last.o===MW?'pan':plates.last?'info':'orbit';
+  const mode=plates.last?.surface?'globe':plates.last?.sky&&plates.last.o===MW?'pan':plates.last?'info':'orbit';
   if(toolMode!==mode){
     toolMode=mode;
     if(mode==='info'&&orbit)toggleOrbit();
-    const label=mode==='pan'?'沿银河漫游':mode==='info'?'观测档案':'自动环绕';
+    const label=mode==='globe'?'自动环绕星球':mode==='pan'?'沿银河漫游':mode==='info'?'观测档案':'自动环绕';
     setButton($('orbit'),label,mode==='info'?'info':'orbit');
     $('orbit').dataset.tip=label+' · O';
   }
-  frame.texture=!!engine.photos?.choose(frame.plate,!!frame.free);
+  frame.texture=!frame.plate?.surface&&!!engine.photos?.choose(frame.plate,!!frame.free);
   explore.draw(frame,engine.photos);
-  if(frame.texture&&!plates.canvas.hidden)plates.hide();
-  const covered=!frame.texture&&plates.draw(frame);
-  if(!covered){engine.draw(frame);if(engine.refining)request()}
+  if((frame.texture||frame.plate?.surface)&&!plates.canvas.hidden)plates.hide();
+  const covered=!frame.texture&&!frame.plate?.surface&&plates.draw(frame);
+  if(!covered){engine.surfaceFallback=softwareGlobe;engine.draw(frame);if(engine.refining)request()}
   overlay.preview=engine.previewData;
-  ruler.update(frame);panels.update(frame);overlay.update(frame,immersive);
+  ruler.update(frame);panels.update(frame);planetTools.update(frame);overlay.update(frame,immersive);
   if(trailPending&&!frame.changing)rememberScale();
   if(!app.classList.contains('live'))app.classList.add('live');
   if(document.documentElement.hasAttribute('data-far')&&(engine.hasPreview||initialReady||atlas.qsos)){
@@ -428,17 +502,22 @@ function hover(x,y,mark){
   const hit=mark?.hit||overlay.hit(frame,x,y,8)||openField(frame,x,y),o=hit?.o;
   const ui=$('cursor'),aim=$('aim');
   if(!o&&!hit?.wait)return hideCursor();
+  const land=hit?.role==='land';
   const dive=!holesOnly&&(canDive(hit,frame)||hit.wait);
   if(aim){
     aim.hidden=!dive||!!mark;
     if(!aim.hidden)aim.style.transform='translate3d('+hit.p.x+'px,'+hit.p.y+'px,0)';
   }
-  ui.textContent=hit.wait?'正在匹配星表':o.key==='ESO sky'&&dive?'滚轮查看此处巡天图':(mark&&dive?'':o.name)+(dive?(mark?'滚轮飞入':'　·　滚轮飞入'):'');
-  ui.hidden=!!mark&&!dive;port.style.cursor='pointer';
+  ui.textContent=land?'点击查看近景':hit.wait?'正在匹配星表':o.key==='ESO sky'&&dive?'滚轮查看此处巡天图':(mark&&dive?'':o.name)+(dive?(mark?'滚轮飞入':'　·　滚轮飞入'):'');
+  ui.hidden=!!mark&&!dive&&!land;port.style.cursor='pointer';
   ui.style.left=clamp(x+14,5,Math.max(5,frame.w-ui.offsetWidth-12))+'px';
   ui.style.top=Math.max(y-(mark?47:39),8)+'px';
 }
 function pointZoom(delta,x,y,opt){
+  if(planets.current&&planets.arc)planets.cancel();
+  if(planets.current&&delta<0&&opt.mark?.hit?.role==='land'){
+    const point=opt.mark.hit.p;x=point.x;y=point.y;
+  }
   if(holesOnly)zoom(delta,false,x,y,opt.precise);
   else explore.wheel(delta,x,y,opt);
 }
@@ -446,10 +525,11 @@ let downMark=null,multitouch=false,touchAim=null;
 let pinch=0,dragged=false,startX,startY,hoverToken=0,lastTouch=0;
 function gap(){const [a,b]=[...held.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0}
 port.addEventListener('pointerdown',e=>{
-  if(e.button!==0||e.target.closest('.pin')&&e.pointerType!=='touch')return;
-  hideCursor();wake();
+  if(e.button!==0||e.target.closest('.pin')&&e.pointerType!=='touch'&&!planets.current)return;
+  planets.destination=null;hideCursor();wake();
   port.setPointerCapture(e.pointerId);
   if(!held.size){
+    planets.down();
     startX=e.clientX;startY=e.clientY;dragged=multitouch=false;
     if(e.pointerType==='touch')explore.burst=null;
     downMark=e.target.closest('.pin')?.hit;
@@ -485,19 +565,21 @@ port.addEventListener('pointermove',e=>{
   if(!dragged&&Math.hypot(x-startX,y-startY)>4)dragged=true;
   if(dragged) {
     if(orbit)toggleOrbit();
-    move(x-prev.x,y-prev.y,e.shiftKey);
+    move(x-prev.x,y-prev.y,e.shiftKey,x,y);
   }
 });
 function pointerEnd(e) {
   if(!held.has(e.pointerId))return;
   held.delete(e.pointerId);
+  if(!held.size)planets.up(motion.matches);
   if(!held.size&&dragged&&!camera.flight&&!explore.burst?.landed)recordView();
   if(held.size===0&&!dragged&&e.type==='pointerup'&&frame) {
     if(leg){pauseRide(!leg.paused);return}
     if(camera.flight?.link)return;
     const h=downMark||overlay.hit(frame,e.clientX,e.clientY,e.pointerType==='touch'?16:9);
     const picked=asAction(h);
-    if(picked?.detail)detail(picked.detail);
+    if(h?.role==='land')visitPlace(h.spot);
+    else if(picked?.detail)detail(picked.detail);
     else if(picked?.info)info(picked.info);
     else if(picked||h?.wait)overlay.onEnter(h);
     else if(e.pointerType==='touch') {
@@ -513,16 +595,19 @@ port.addEventListener('pointerleave',hideCursor);
 port.addEventListener('dblclick',e=>{
   if(!e.target.closest('button')&&!camera.flight){pointZoom(-.51,e.clientX,e.clientY,{})}
 });
-window.addEventListener('blur',()=>{held.clear();hideCursor()});
+window.addEventListener('blur',()=>{held.clear();planets.up(true);hideCursor()});
 app.addEventListener('wheel',e=>{
   if(document.querySelector('dialog[open]'))return;
+  if(e.target.closest('#landMenu'))return;
   e.preventDefault();wake();
   const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
   const amount=clamp(delta*(e.ctrlKey?.0055:.00182),-.33,.33);
   pointZoom(amount,e.clientX,e.clientY,{precise:e.ctrlKey,mark:e.target.closest('.pin'),manual:e.shiftKey,chart:port.contains(e.target)});
 },{passive:false});
 ruler.onUniverse=()=>go('universe');
+ruler.onSystem=()=>go('solar-system');
 ruler.onScale=(L,step)=>{
+  planets.cancel();
   gotUpdate=true;stopRide();if(playing)play(false);if(orbit)toggleOrbit();
   explore.clear();camera.interrupt();camera.plane=null;camera.skyChart=false;camera.offset=null;
   plates.pendingZoom=null;hideCursor();camera.zoomTo(L,motion.matches,'scrub');
@@ -540,6 +625,10 @@ app.addEventListener('click',e=>{
   const item=e.target.closest('[data-go]');
   if(!item)return;
   const id=item.dataset.go;
+  if(item.dataset.place){
+    const spot=bodies[id]?.spots.find(s=>s.id===item.dataset.place);
+    if(spot){go({body:atlas.get(id),spot});return}
+  }
   if(id==='sun'&&item.parentElement.id==='levels')go(innerFor(camera.target,atlas));
   else go(id);
 });
@@ -590,7 +679,12 @@ function save(){
     ctx.beginPath();ctx.arc(pos.x,pos.y,11,0,2*Math.PI);ctx.strokeStyle='#ffe1ab';ctx.lineWidth=1.2;ctx.stroke();
   }
   const caption=p?.alpha>.49?[p.source.instrument,p.source.mode,p.source.date,p.source.fullCredit||p.source.credit].filter(Boolean).join(' · '):'HYG · OpenNGC · LVDB · Gaia DR3 · JPL Horizons · 2MRS · SDSS DR16Q';
-  const text=caption+'   /   github.com/Amorkriz/umbra-observatory';
+  const terrain=p?.surface?.terrain;
+  const attributions=[caption];
+  if(p?.surface?.hasEOX&&p.surface.live?.id!=='earth')attributions.push(EOXcredit);
+  if(p?.surface?.hasEOX)attributions.push('CC BY 4.0 · https://maps.eox.at/');
+  if(terrain)attributions.push('高程 '+terrain.z.source,terrain.z.credit);
+  const text=attributions.join(' · ')+'   /   github.com/Amorkriz/umbra-observatory';
   const lines=[''];ctx.font='12px sans-serif';
   for(const word of text.split(' ')){
     const i=lines.length-1,next=lines[i]+' '+word;
@@ -648,6 +742,10 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(e.target===$('ruler')&&k.startsWith('arrow'))return;
   if(!holesOnly&&(k==='g'||leg&&k===' '&&e.target!==pace)){e.preventDefault();toggleRide();return}
+  if(planets.current?.zone&&(k==='t'||k==='escape'&&planets.current.state.pitch)){
+    e.preventDefault();planetTools.events.tilt();return;
+  }
+  if(planets.arc&&k==='escape'){planets.cancel();recordView();request();return}
   if(camera.flight?.link&&k==='escape'){e.preventDefault();explore.back();return}
   if(leg&&k==='escape'){e.preventDefault();stopRide();recordView();request();return}
   const keys={

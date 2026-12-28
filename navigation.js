@@ -98,6 +98,8 @@ export class Camera {
   get max(){return this.holesOnly?this.fit(this.target)+.15:this.fit(view('universe'))}
   get min(){
     const obj=innerFor(this.target,this.atlas);
+    const zoom=this.surfaceLimit?.(obj);
+    if(zoom)return this.fit(obj)-Math.log10(zoom);
     if(isSky(obj)&&connected()){
       const scale=obj.fov||({m31:6,m33:2,lmc:8,smc:7,'hubble-v1':.044})[obj.id]||
         (obj.kind==='galaxy'&&obj.diam?obj.diam/obj.dist*72:obj.sourceId?.058:obj.kind==='star'?.15:.08);

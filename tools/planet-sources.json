@@ -1,0 +1,187 @@
+{
+  "inputs": {
+    "raw/earth.jpg": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography/august/world.topo.200408.3x21600x10800.jpg",
+      "sha256": "b60fc9d1d87337a3ee1ef48bad5c85b076ed4f7ed0045a7f33505784d3af6fd9"
+    },
+    "raw/clouds.jpg": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/cloud_combined_2048.jpg",
+      "sha256": "daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793"
+    },
+    "luna/sources/WAC_GLOBAL_E000N0000_032P.TIF": {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/BROWSE/WAC_GLOBAL/WAC_GLOBAL_E000N0000_032P.TIF",
+      "sha256": "d5b47509af38f534adb05170340bf479c73782d4348b6d0a959c0b9bd04142f4"
+    },
+    "luna/sources/Mars_Viking_MDIM21_ClrMosaic_global_2500m.png": {
+      "url": "https://planetary.s3.amazonaws.com/assets/images/4-mars/2014/Mars_Viking_MDIM21_ClrMosaic_global_2500m.png",
+      "sha256": "843647bfca03a3729f88508c43d712e463b73a9bc32e2cf01eab70f7fdb06917"
+    },
+    "rock/MESSENGER-4096.png": {
+      "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mercury/mercury_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MESSENGER&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-180,-90,180,90&WIDTH=4096&HEIGHT=2048",
+      "sha256": "157d030c1ca7287e4304521d4657acb5bfde76d53a2eb612b43002b5fb8a77a7"
+    },
+    "rock/Venus_C3.tif": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Venus_Magellan_C3-MDIR_Global_Mosaic_2025m.tif",
+      "sha256": "833d5368564b626a787b6d0a2b2432a0afaa89f72d4b46e5221a19b3a01ec380"
+    },
+    "rock/PIA11707.tif": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia11/pia11707/PIA11707.tif",
+      "sha256": "cdee0025859fe36067da51f0e50137f3a39023d11c5b18d5c6f59fd8f53d2a60"
+    },
+    "outer/jupiter-32.tif": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2025a_f395n-f502n-f631n_v1_globalmap.tif",
+      "sha256": "52b6cc32639f699ff5614b169c4c2727fff98e7eb432aff7c718177191716e6c"
+    },
+    "outer/neptune-22.tif": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle22/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2015a_f467m-f547m-f657n_v1_globalmap.tif",
+      "sha256": "dcd45dba0e747ed0faf0b7548603acf11ade89c3ff4fb0d8414e3d0ca77e2206"
+    },
+    "outer/saturn-30.tif": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle30/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2023a_f395n-f502n-f631n_v1_globalmap.tif",
+      "sha256": "602c7a6cd7e1f3e01903e06bd1b7207596b9e30d1644c1001bb9efc037ba2b4f"
+    },
+    "outer/saturn-33.tif": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle33/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2026a_f395n-f502n-f631n_v1_globalmap.tif",
+      "sha256": "40299aea6fcbde8a6b69286f5dac6acaab2377b58f47d0c43f9d9a9220ae0ad1"
+    },
+    "outer/uranus-22.tif": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014a_f467m-f547m-f658n_v1_globalmap.tif",
+      "sha256": "1e7944240bb74b2e84703b7c63dcb3d95cda62e6a4a8928522b3cc28d8b927a6"
+    },
+    "outer/IS2_P0001_V01_KM002.TAB": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/VG_28xx/VG_2810/DATA/IS2_P0001_V01_KM002.TAB",
+      "sha256": "6a7c0b684fd5926f442e23903509bc85d0ad2ce72ff67f88d5c720810b91cce6"
+    },
+    "outer/PS1P01.TAB": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/VG_28xx/VG_2801/EASYDATA/KM005/PS1P01.TAB",
+      "sha256": "181a6939e7a605104fd09c59a6610bc1fe8a35aea9d3ac7a39ce918ce4b86540"
+    },
+    "terrain/NAC_DTM_APOLLO11.TIF": {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11.TIF"
+    },
+    "terrain/NAC_DTM_TYCHOPK.TIF": {
+      "url": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/TYCHOPK/NAC_DTM_TYCHOPK.TIF"
+    },
+    "terrain/M20_JezeroCrater_CTXDEM_20m.tif": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/mars2020_trn/CTX/ScienceInvestigationMaps_JPL/M20_JezeroCrater_CTXDEM_20m.tif"
+    },
+    "terrain/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N35_00_E138_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E138_00_DEM/Copernicus_DSM_COG_10_N35_00_E138_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N36_00_W113_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_W113_00_DEM/Copernicus_DSM_COG_10_N36_00_W113_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N36_00_W112_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_W112_00_DEM/Copernicus_DSM_COG_10_N36_00_W112_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N27_00_E086_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E086_00_DEM/Copernicus_DSM_COG_10_N27_00_E086_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N27_00_E087_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_E087_00_DEM/Copernicus_DSM_COG_10_N27_00_E087_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N28_00_E086_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_E086_00_DEM/Copernicus_DSM_COG_10_N28_00_E086_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N28_00_E087_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_E087_00_DEM/Copernicus_DSM_COG_10_N28_00_E087_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N21_00_W012_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W012_00_DEM/Copernicus_DSM_COG_10_N21_00_W012_00_DEM.tif"
+    },
+    "terrain/Copernicus_DSM_COG_10_N20_00_W012_00_DEM.tif": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W012_00_DEM/Copernicus_DSM_COG_10_N20_00_W012_00_DEM.tif"
+    },
+    "terrain/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif": {
+      "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif"
+    },
+    "terrain/sentinel/S2A_45RVL_20241217_0_L2A_red.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/12/S2A_45RVL_20241217_0_L2A/B04.tif"
+    },
+    "terrain/sentinel/S2A_45RVL_20241217_0_L2A_green.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/12/S2A_45RVL_20241217_0_L2A/B03.tif"
+    },
+    "terrain/sentinel/S2A_45RVL_20241217_0_L2A_blue.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VL/2024/12/S2A_45RVL_20241217_0_L2A/B02.tif"
+    },
+    "terrain/sentinel/S2A_45RVM_20241217_0_L2A_red.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/12/S2A_45RVM_20241217_0_L2A/B04.tif"
+    },
+    "terrain/sentinel/S2A_45RVM_20241217_0_L2A_green.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/12/S2A_45RVM_20241217_0_L2A/B03.tif"
+    },
+    "terrain/sentinel/S2A_45RVM_20241217_0_L2A_blue.tif": {
+      "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/VM/2024/12/S2A_45RVM_20241217_0_L2A/B02.tif"
+    }
+  },
+  "outputs": {
+    "clouds.webp": "618db30d08bb4cc2deda87e23b7ee353baf5d0b61d0624ca43e54ab4928d19c5",
+    "earth.webp": "89a93cb3fc2038d8c174f2b40ec76fbf6fdc38e9e628de01463893945ff8e534",
+    "jupiter.webp": "681b375b00ee1f393e0ab5df13f33cdfc461f76df42b27643651e9c649234dbb",
+    "mars.webp": "7a43fdb6bff27fd3233005cb41ebf04bc7fb68d803d3d4c058347b0f4ff90122",
+    "mercury.webp": "ff5b7e3fdb056df040df1c67b1f040d28333f763201ec844bd6f311c5ca29764",
+    "moon.webp": "fe48bda5bffeb8c01a4f038a967b915defb721f71afd64b51bf3edbcb34320f3",
+    "neptune.webp": "11343ab3d53bc04bca68ab55811b5b1e4d0fc0368f19be58304ec009a3bb009d",
+    "pluto.webp": "edaa30ce85a30c90d0418f5e0c5079a986f8ec2299f59efbb793942b36a66ebf",
+    "regions/apollo11-10.webp": "a6c2922a6124b820bc5900c66bbb10c8e0b9a65d4155882d6b0a425ec248a7ff",
+    "regions/apollo11-13.webp": "f00eb2881bbc79bec0faa582e0f95106f4285fca1e2f912a7d21abd35dd3d07b",
+    "regions/apollo11-7.webp": "bcf2ab02ccfc69606315a333d0de976c5023278e54f8b8aa70c8e99d11f27872",
+    "regions/caloris-6.webp": "b407720b6eaabeed4dff1a05065d20fb0e9178372f639eed902169c584d76541",
+    "regions/change4-10.webp": "6286f8d05c185309035d28a70a350dd96d5f5ccef7af94a7adb90e4e16859ed2",
+    "regions/change4-12.webp": "e525d570a17061e7d4fe7b47e88f5b329f23078bbc7c339bd55b784aa0e14422",
+    "regions/change4-7.webp": "57c79f2c2361f0f8456576086502d55003cae6c55c5708c674625d69190a886c",
+    "regions/copernicus-6.webp": "b25d162d2271cb726d0e4c908075ec1122c07a2a2059d7adf7f6493c0846bfbe",
+    "regions/curiosity-11.webp": "ebdec354863c8178850df13b48b4e2dfd74f09b76059b825495f515d5208de95",
+    "regions/curiosity-13.webp": "d52bf835988d486a23103afcd27d24b40bf9e38362a0c980ac317c7f0864fc6f",
+    "regions/everest-5.webp": "53a85ae494f9c0f2f9bcdf3805a3f2032bbb13eafc5fba64fcf359957c62dac2",
+    "regions/everest-8.webp": "84931e95cabca8a8ff60c7c3adcb055ad09fcbc7e1bcf2b0ed11e84b1e755f7b",
+    "regions/everest-s2.webp": "e09fdaf39981e3a34b61b9d05641b68fab0d454692c739f071e32d3038fbca89",
+    "regions/fuji-10.webp": "f8b59e5b861bbf9c29fc0a0b09df4628c7da983d9f28a6a52247e78dd303cf62",
+    "regions/fuji-12.webp": "7400e07847aca72a85e446fd05a4bb60fa53980570ce7868882dbcc17f146c63",
+    "regions/fuji-6.webp": "1402be467f778de0035a105213a0cc132f605a7e6f8772a0a2f9fcadd32da890",
+    "regions/gale-6.webp": "504e4d988c033c614447853af639549b84652716f8b3a3748b2d913f576db9ab",
+    "regions/grand-canyon-12.webp": "8e43b59ca8f6e1b04b19fd42e41caf3232cde59bb5d2db733507971dfce76680",
+    "regions/grand-canyon-6.webp": "033d355b757458efc1d51ee501f7995673f6040d5b09b8f101a4d807809613e1",
+    "regions/grand-canyon-9.webp": "7254e32d0a3438bdcb800ed6d416bd167d318ad103614935c29be4308e423e20",
+    "regions/iceland-5.webp": "396232d76cce48e8e2ca91e7f0cc5f2d4302ef014cd2f28e3623fa6cdc0e3050",
+    "regions/jezero-11.webp": "faa9fc3a64c9167cfdf855a16109d1241e19a9d387a7565214f966e3729120cb",
+    "regions/jezero-7.webp": "8cc72ba6fa6be6c227d6d5382d13779c0dad4fcc3530fc94cc2c082805c0832b",
+    "regions/jezero-hirise-14.webp": "d54688cff7ab1ac9cf65378ddf97df32c809dbf04f37db334cdfedf5b14a6e74",
+    "regions/maat-7.webp": "1849f8cec32f975c43bec10ff9ced96db7864679c5c17bd97540aa94980b7e75",
+    "regions/marineris-4.webp": "7cc5b5ed118ca086b5c718487be91c0bf5d83f258486fe46c0485acb2104a843",
+    "regions/maxwell-6.webp": "1c7cb9927f501d29430b469f0acb3be36fff0a269a7a03e71111ddbf20ce47cb",
+    "regions/nile-6.webp": "2ecd9cc4bd473c49c24f82879a3461d5212e55277683479133a009117a556854",
+    "regions/olympus-5.webp": "520b4340163f98a3673309b9e67302c9a5004c74d0b6866713669e8ad292c58b",
+    "regions/rio-6.webp": "38b5f6d5241f456925653279b814f110b4ee1d11b6c70581e781d0cc70b8ad6b",
+    "regions/rio-9.webp": "12db831461934f604bee57b295a08b45a371a44a21247dfa5e4b52c8534353bc",
+    "regions/sahara-11.webp": "e8c15c6ad33f91eb4c71bf35ee3dfead89bac7adc96024d7be5f2a2d2d2e8488",
+    "regions/sahara-6.webp": "cf7d60e4cbd636bb2dd71e071e6ee9427b5dce37489d0953edb1b91a3f726805",
+    "regions/sahara-9.webp": "05d0eadad9172e1411b4d5adca0458dfe30e0e45028ed183cb194cdf5ebb3987",
+    "regions/shanghai-5.webp": "a8ae33a4729d919b95ebfac1027acacbc0bc220ef4eee978cfc5db3c38c42472",
+    "regions/shanghai-8.webp": "ba36534e8c4d483d2626364d5079a4ca1cdd3151db07827fbe9e12616e120800",
+    "regions/sydney-10.webp": "7cc77459ffdda328d555161d9932e8e233e4a1d9c1f5b55fe8f90342ac60fe52",
+    "regions/sydney-6.webp": "1926e55144886ee17a2586f4b297db97bc79ecd9fe843e6209366398dd5f2ce2",
+    "regions/tenzing-5.webp": "9aa665c48f78a1e9cc63f446652d806a5241c8126f479ff661b2d59e8dac7382",
+    "regions/tycho-6.webp": "10fed2059733f70c1c92667076c16cebc6281933725cf60dc6c8d37df18bab01",
+    "regions/tycho-peak-11.webp": "7eedd093826f178a7e629ec7ac910f13e83800b1e154cfa2a8cf329138512611",
+    "regions/tycho-peak-8.webp": "6353bbe0ca5e4eb35c8bec1f1b691ccbefc285059b9b118e49af499bed9601e1",
+    "regions/tycho-peak-9.webp": "e4d88ea26b12864b4b9b3394caeb20bad5e727e728c5441565193c1072225ebb",
+    "relief/apollo11.bin": "854da9e5a729d7f8fcddd22ad0622906af3947af6c2f96152142fb4ba8574128",
+    "relief/everest.bin": "d53ddd993ffa204dbeb46d22f73b724dbf6b5d09f9b6cf6d5ef484d065abdc2b",
+    "relief/fuji.bin": "748cdfc5f53460d982b1ef75d6ea2bee19eee1ec78da6d8b70dd3a9824c66cfd",
+    "relief/grand-canyon.bin": "a58f3fa9c477a8c8020dd6f3102009f1aeabbbd6eb39f097488f8ac7058caa02",
+    "relief/jezero-hirise.bin": "5d3172345ad634a7410bb6723ba64b5d9fbbdec051fe216ed2761c79384517a8",
+    "relief/jezero.bin": "f5074a1ca4a36927156221e9608af97bcc8dc27a5e5bf040de10915c4284773e",
+    "relief/sahara.bin": "bd864d3c3e5d0e071c2c0115222263f60f1004e971482f610ec092271f77667e",
+    "relief/tenzing.bin": "2a57e1e1e04950a03d9bb14b9c656da1bb2bb6825034e42ff2363f7232ba3174",
+    "relief/tycho-peak.bin": "3c30ae8d199e6cd0d1865e0c7531bc85df9cbb854ac914ea550239249ef4c1d3",
+    "saturn-rings.bin": "28891437812107179227396edb5d103907eb0e717cbe71e231264f7caf54ef13",
+    "saturn-south.webp": "2c26230b1a785b176ff30c147ce1c8619ebf016f3a4fc2b6e3d3e64f692134cf",
+    "saturn.webp": "592258090de975cf67fe33bcd1de646b766f5a03fba7975af4996524223c1d30",
+    "uranus.webp": "eb7e1fb9ebd054bc029f82e0996f038203719cde233444d9722c9436f4f8a123",
+    "venus.webp": "25559f65fb290f113bd75dca0c8dc276223befb55d6dd634fd27b7f341a1b1dc"
+  }
+}

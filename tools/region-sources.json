@@ -1,0 +1,3614 @@
+[
+ {
+  "file": "everest-8.webp",
+  "hash": "84931e95cabca8a8ff60c7c3adcb055ad09fcbc7e1bcf2b0ed11e84b1e755f7b",
+  "inputs": [
+   {
+    "id": "earth_8_378_86",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/86/378.jpg",
+    "sha256": "a5f78ce5a73f91adfeb4589228ed2c7905ea9038ce29553c2f55e6b7f156f6c3"
+   },
+   {
+    "id": "earth_8_379_86",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/86/379.jpg",
+    "sha256": "e4cc2e04273ecef872c61fb71640eb828381a83c23d9fad395e93d3699453093"
+   },
+   {
+    "id": "earth_8_380_86",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/86/380.jpg",
+    "sha256": "5f09568cd03a0af2e4159cdd61304f15d37a1b381944cd19286302d3dae39b99"
+   },
+   {
+    "id": "earth_8_381_86",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/86/381.jpg",
+    "sha256": "8464221970bfe1d9c3a45f0a72e4bece81aaa2d4f91845201ab0b83e749f2cac"
+   },
+   {
+    "id": "earth_8_378_87",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/87/378.jpg",
+    "sha256": "ac19baa1d023fc5a05e6af837ff4ba88eb6b742296fb4d01311336a183b23892"
+   },
+   {
+    "id": "earth_8_379_87",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/87/379.jpg",
+    "sha256": "2fd976b2b514fa8837e0cd9d8ba7c18d86c7387bd4d6b5b6896c807194fc4aa4"
+   },
+   {
+    "id": "earth_8_380_87",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/87/380.jpg",
+    "sha256": "ac1b739d03e85ed974c53651e908dbae8ec2602f6704fdbf41cfb396e11833f5"
+   },
+   {
+    "id": "earth_8_381_87",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/87/381.jpg",
+    "sha256": "3493978180c5c6be986fcf850bd70c4d1ed9f1e7b85ef898319aeb3cbc9eabf4"
+   },
+   {
+    "id": "earth_8_378_88",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/88/378.jpg",
+    "sha256": "0bfef0f1b367b48741e54e20f7d3373cfb94846a2e2d35d3b36b13b1dbcb8e94"
+   },
+   {
+    "id": "earth_8_379_88",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/88/379.jpg",
+    "sha256": "2cfc327e89de143e3e6693eda01ce30f6141d3e2e17211f863844a0107d22a17"
+   },
+   {
+    "id": "earth_8_380_88",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/88/380.jpg",
+    "sha256": "f99426494f968fa1f52a8e198e783e9a72a07171d7a3933fed2daa7fcc72bb47"
+   },
+   {
+    "id": "earth_8_381_88",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/88/381.jpg",
+    "sha256": "c9a42a073bd13120960e3f5cbd8e09e1b137ac631ef7a11c2ac60daa2d727c01"
+   },
+   {
+    "id": "earth_8_378_89",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/89/378.jpg",
+    "sha256": "0863fc6e0447e5fe2726a378822f3ec245dbeba72944216aa2b9b757ffe3b3de"
+   },
+   {
+    "id": "earth_8_379_89",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/89/379.jpg",
+    "sha256": "28040b60decb2db2b810dea08864b5fe73e095aa5499162e149db500ab6c7957"
+   },
+   {
+    "id": "earth_8_380_89",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/89/380.jpg",
+    "sha256": "cf718a16049c0d9ee15933175701cfffd2e3c91b5f68d9dff9d432a92fc25954"
+   },
+   {
+    "id": "earth_8_381_89",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/89/381.jpg",
+    "sha256": "b76d1361b7144f94ce6592a59c8fe61275ca5ff23a06c1125d09d75ccaad5a2a"
+   }
+  ]
+ },
+ {
+  "file": "fuji-10.webp",
+  "hash": "f8b59e5b861bbf9c29fc0a0b09df4628c7da983d9f28a6a52247e78dd303cf62",
+  "inputs": [
+   {
+    "id": "earth_10_1811_309",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/309/1811.jpg",
+    "sha256": "4691c9b1c3b9193c4e80795461a29032d373c8143b5e5e967d7e1185a10c0524"
+   },
+   {
+    "id": "earth_10_1812_309",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/309/1812.jpg",
+    "sha256": "2fccd4c6c863130cff4db440824ed87b5cfc19cc9378f2f90e6665c365305788"
+   },
+   {
+    "id": "earth_10_1813_309",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/309/1813.jpg",
+    "sha256": "7a8026751df619a6aa6e6e73e3e43b71fceb6bde234349519c0e40c96bb86ad8"
+   },
+   {
+    "id": "earth_10_1814_309",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/309/1814.jpg",
+    "sha256": "be5808393a03b6af690a01b8a6e7b075f1d94d5cb2143b1c999487a8f4c47e44"
+   },
+   {
+    "id": "earth_10_1811_310",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/310/1811.jpg",
+    "sha256": "0db31944a30cf5cafef346be34ab6771e4e998a2323661e8397598a218bd1906"
+   },
+   {
+    "id": "earth_10_1812_310",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/310/1812.jpg",
+    "sha256": "d75acd5891cc81fda8d454ce319f7241bc4144b1b66f8354310488aab7374cae"
+   },
+   {
+    "id": "earth_10_1813_310",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/310/1813.jpg",
+    "sha256": "889edda01a4fa849aa36f15c04791257e602588e4ef64b611fb8615d839e89e7"
+   },
+   {
+    "id": "earth_10_1814_310",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/310/1814.jpg",
+    "sha256": "c6f85262eafc6c1b7ada4c9cc366f0186b0f53cafe826539bd8a056a4d29ec08"
+   },
+   {
+    "id": "earth_10_1811_311",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/311/1811.jpg",
+    "sha256": "041827140b8f1490da0f4a1e454e4b229f0cb877b02f8338f9c98adfa0e62bba"
+   },
+   {
+    "id": "earth_10_1812_311",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/311/1812.jpg",
+    "sha256": "ec6c49c287ab78683b96d8a5c8d26081cf14317c1743a6841d8552d2fde01f5b"
+   },
+   {
+    "id": "earth_10_1813_311",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/311/1813.jpg",
+    "sha256": "d39f7aec9680fa2e3bd00b65065eee63aefd6b798f3210489cb71e3eac2c4685"
+   },
+   {
+    "id": "earth_10_1814_311",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/311/1814.jpg",
+    "sha256": "dd3637846ce2e7b97d080e6a403024662a4cd1ac9f5a460bf6eb576e08e0d6e0"
+   },
+   {
+    "id": "earth_10_1811_312",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/312/1811.jpg",
+    "sha256": "58342e57c9f46e99888f87f696cde69ee6418cc7003256ab9d096ad2a405d4be"
+   },
+   {
+    "id": "earth_10_1812_312",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/312/1812.jpg",
+    "sha256": "aedc6f8c3dcf17df1c2ed2adbc3d462aedacc83e40b5f5825b367c98e6e4161e"
+   },
+   {
+    "id": "earth_10_1813_312",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/312/1813.jpg",
+    "sha256": "26412adcf0316baf92dbcbb02910370f69964da63c84d1faaf618281df910ccf"
+   },
+   {
+    "id": "earth_10_1814_312",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/312/1814.jpg",
+    "sha256": "5cfa37aa54ae9ea546be822c6d24371dd93052be093e1d468be831237a706a61"
+   }
+  ]
+ },
+ {
+  "file": "shanghai-8.webp",
+  "hash": "ba36534e8c4d483d2626364d5079a4ca1cdd3151db07827fbe9e12616e120800",
+  "inputs": [
+   {
+    "id": "earth_8_427_81",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/81/427.jpg",
+    "sha256": "5fa5b561491e1e854af99b0226071223c9a9c9aa07a3470760ef32e47f32c796"
+   },
+   {
+    "id": "earth_8_428_81",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/81/428.jpg",
+    "sha256": "530934b1595353bd0817d33a4c87e4c8c1eeb79d9b13ce7300ca029c30559a4b"
+   },
+   {
+    "id": "earth_8_429_81",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/81/429.jpg",
+    "sha256": "5fd3b306cc7ae6c68b0f06cf6273289b558e90af87df738083a641067f3c664f"
+   },
+   {
+    "id": "earth_8_430_81",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/81/430.jpg",
+    "sha256": "03a3e5204d5c06c32126e3d9451d9d852936b50ad277e503e57f6772a44d4cac"
+   },
+   {
+    "id": "earth_8_427_82",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/82/427.jpg",
+    "sha256": "7b847d209e195f9f339c043a5e0218a3a559890dac1505844a81e566079b595a"
+   },
+   {
+    "id": "earth_8_428_82",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/82/428.jpg",
+    "sha256": "06f5f2d793b9b39f7db9922387245290f6a501948abd5cd45260e18fa0c2f071"
+   },
+   {
+    "id": "earth_8_429_82",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/82/429.jpg",
+    "sha256": "c2827235390eb126f1ae661392da64f83ca46532f4874978cece6c6f9b5526c2"
+   },
+   {
+    "id": "earth_8_430_82",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/82/430.jpg",
+    "sha256": "32ff3bd7cd43012df1a01a6bce578ae201c12cc45a7c32a26684d20c90e81f7a"
+   },
+   {
+    "id": "earth_8_427_83",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/83/427.jpg",
+    "sha256": "ffcf554050f78f5e119e1e5bbf97f6875c4ea8eab02239870ba68f1089e6624d"
+   },
+   {
+    "id": "earth_8_428_83",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/83/428.jpg",
+    "sha256": "38224a0533afa5602874bf14c2509946b68604e03b24825394a1c4d46459873a"
+   },
+   {
+    "id": "earth_8_429_83",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/83/429.jpg",
+    "sha256": "141999cccb4b9dff750b0048195bfdec8cbf74d076161e15bd752ae85bc0a144"
+   },
+   {
+    "id": "earth_8_430_83",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/83/430.jpg",
+    "sha256": "d28fea93432e9a9a7fbb2150f8564edaa4a61fdcb9d9202fe5d5594848b3323d"
+   },
+   {
+    "id": "earth_8_427_84",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/84/427.jpg",
+    "sha256": "1cfd50f6768e56273f5fad0f8ea7ae4c0c420ff6083246245ce4dc94ca41cf84"
+   },
+   {
+    "id": "earth_8_428_84",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/84/428.jpg",
+    "sha256": "d3e139d341c438a0c899d9dc0b0b624c2e1751ecadeb81046d0fbf5b1cc5cf2c"
+   },
+   {
+    "id": "earth_8_429_84",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/84/429.jpg",
+    "sha256": "9a33459a92a8430f0f03da4660b97c85a6590799ac767ac3c8f742d0d5e67ac6"
+   },
+   {
+    "id": "earth_8_430_84",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/8/84/430.jpg",
+    "sha256": "fc31989b6a6b28213be6d5828ead9eed0d5ef3be3cceaf9bf930bddb630e443f"
+   }
+  ]
+ },
+ {
+  "file": "grand-canyon-9.webp",
+  "hash": "7254e32d0a3438bdcb800ed6d416bd167d318ad103614935c29be4308e423e20",
+  "inputs": [
+   {
+    "id": "earth_9_191_151",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/151/191.jpg",
+    "sha256": "5807d10ecce47100dba5b17f2c4c7ff44c86888aa9e266c4c0540213bc9362c6"
+   },
+   {
+    "id": "earth_9_192_151",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/151/192.jpg",
+    "sha256": "6ecf0c908d1d8841695544ee7139fcbd876dc256d52716ce92edf0ea92897552"
+   },
+   {
+    "id": "earth_9_193_151",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/151/193.jpg",
+    "sha256": "2addb94ff49482c4149c5e877c0b9dc31f9749adbb1fed4bc74c1d3c05cae0b3"
+   },
+   {
+    "id": "earth_9_194_151",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/151/194.jpg",
+    "sha256": "c235358379cf6e86f94b8ae219e1c0073ae6ad198685b486159153bd23f3d14c"
+   },
+   {
+    "id": "earth_9_191_152",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/152/191.jpg",
+    "sha256": "e2c5aa3ea8d30a3e40523bf93792f51a8d0ebee78b8701bd39b35ede51c18d03"
+   },
+   {
+    "id": "earth_9_192_152",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/152/192.jpg",
+    "sha256": "e483bef60ef12ee72f10ef923917aada5659390dad1bb83558057992e430190a"
+   },
+   {
+    "id": "earth_9_193_152",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/152/193.jpg",
+    "sha256": "50e1c701c6c4bc824c74131a6ccbaf4716825c2f1ec4a958c7b4c31d33ea0e6e"
+   },
+   {
+    "id": "earth_9_194_152",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/152/194.jpg",
+    "sha256": "97b3dbea4dfe84a96f30cb6d1b1ecd0134e55dab43c21f2aa8dc568a604adbd6"
+   },
+   {
+    "id": "earth_9_191_153",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/153/191.jpg",
+    "sha256": "2303856b7c2af91ca8bef8592f933ba3eca1947128dab22ae269aeffbd642f31"
+   },
+   {
+    "id": "earth_9_192_153",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/153/192.jpg",
+    "sha256": "7b132defe57e28b96b7e2ac02b0e91b093edd6ae76e90e3b1998f7a44c149042"
+   },
+   {
+    "id": "earth_9_193_153",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/153/193.jpg",
+    "sha256": "02d2e403d7ec46dbaee772f868a19883de253f88f902ff73550a308d72d50289"
+   },
+   {
+    "id": "earth_9_194_153",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/153/194.jpg",
+    "sha256": "62beb20a320d5029b4a588120a4b468cd7fef6de88a67a4feb82a06d17c46532"
+   },
+   {
+    "id": "earth_9_191_154",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/154/191.jpg",
+    "sha256": "4e55debd96456006d3e68ab968091ef581a7d3f3cda0fa6da6e4ce1684fe9c05"
+   },
+   {
+    "id": "earth_9_192_154",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/154/192.jpg",
+    "sha256": "97496ffaca4e5122877ce21a186a1f2d122c51a1ee3d8fbe503f03d3e58ab7c7"
+   },
+   {
+    "id": "earth_9_193_154",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/154/193.jpg",
+    "sha256": "1a3d515d1b8532a124936ab07a58b32ab8854d82fb78099418af88f98ad032e3"
+   },
+   {
+    "id": "earth_9_194_154",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/154/194.jpg",
+    "sha256": "5cddbb86f510d56e1b8b75e80396a4bbcd06a85b40ecdc75edcf4044cf352211"
+   }
+  ]
+ },
+ {
+  "file": "sahara-9.webp",
+  "hash": "05d0eadad9172e1411b4d5adca0458dfe30e0e45028ed183cb194cdf5ebb3987",
+  "inputs": [
+   {
+    "id": "earth_9_478_194",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/194/478.jpg",
+    "sha256": "df55e9a79b73fafb8614abce527971adb296ca770f054dd02e7fa0df4a036baa"
+   },
+   {
+    "id": "earth_9_479_194",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/194/479.jpg",
+    "sha256": "4b770b5ab7645d1cf1f3605434b86c9ca59d53bade50cd8ec98e205ac8606818"
+   },
+   {
+    "id": "earth_9_480_194",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/194/480.jpg",
+    "sha256": "4219a03417256f458e00cae06368b8e880a18c4e82556dbe4071e5d3ac029f20"
+   },
+   {
+    "id": "earth_9_481_194",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/194/481.jpg",
+    "sha256": "3aaef6ecd83f2490d3271fb45e0bf343ce31a2ac21d0da33e2e9fd04786e1c88"
+   },
+   {
+    "id": "earth_9_478_195",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/195/478.jpg",
+    "sha256": "2ef667f1bcfd646cca01a3d904eb4ae77a98ab8528f592e23fd0688ea37555a2"
+   },
+   {
+    "id": "earth_9_479_195",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/195/479.jpg",
+    "sha256": "3e87edc3a29ea0a72d5e34ceb1ef26fba206074defe9fd1cde37ba9dc996de71"
+   },
+   {
+    "id": "earth_9_480_195",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/195/480.jpg",
+    "sha256": "62f001b321995e77a965ef90f51b2317ec0fc1042ee006630aebb15193626086"
+   },
+   {
+    "id": "earth_9_481_195",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/195/481.jpg",
+    "sha256": "8ef5ea961bda16511d1fc69ba3a88595d944f67ef956d541c8ec32344c11198b"
+   },
+   {
+    "id": "earth_9_478_196",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/196/478.jpg",
+    "sha256": "a4752913b4de4409e59c356ca0b844c1f65295cd6ab2a2aaba5b3b9272ae5da8"
+   },
+   {
+    "id": "earth_9_479_196",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/196/479.jpg",
+    "sha256": "3c455e55ef173b18041829cdf7247bf917b47add87a008c137aae19683982f6c"
+   },
+   {
+    "id": "earth_9_480_196",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/196/480.jpg",
+    "sha256": "e1ca5089ae28a335c07a7b693c7af73896096a9c3687a7c2eff9ebc7958f33c9"
+   },
+   {
+    "id": "earth_9_481_196",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/196/481.jpg",
+    "sha256": "7010d2459629f3550b19270aa0ee9c80baa0be92ac54d8f578e3fe0d2ab995cd"
+   },
+   {
+    "id": "earth_9_478_197",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/197/478.jpg",
+    "sha256": "81198e7faa6715ee0cee09156f65487aa38aedd7d85da8d75261d6ea0fa445fd"
+   },
+   {
+    "id": "earth_9_479_197",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/197/479.jpg",
+    "sha256": "70f6a0a656ad9383096bed525b731917e087c24c2a58ccf42b05eee765534d4d"
+   },
+   {
+    "id": "earth_9_480_197",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/197/480.jpg",
+    "sha256": "a16e576efb2a4d41d78d31743fdbf2d14654f1297ba455c3f4cca5f967d05b10"
+   },
+   {
+    "id": "earth_9_481_197",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/197/481.jpg",
+    "sha256": "55d1dcb2e49a4bae5fe6aa8be995f7441c38c82ec0006c3e94ab97e28e442c01"
+   }
+  ]
+ },
+ {
+  "file": "rio-9.webp",
+  "hash": "12db831461934f604bee57b295a08b45a371a44a21247dfa5e4b52c8534353bc",
+  "inputs": [
+   {
+    "id": "earth_9_387_319",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/319/387.jpg",
+    "sha256": "71ea31cab6a20ca4f725318f2158de12872c2fa3db987bb6f885b75e2a62c436"
+   },
+   {
+    "id": "earth_9_388_319",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/319/388.jpg",
+    "sha256": "d53113fd87ec09bc4b3f92c7618d4e5b4af4b61d04802f457ef4fff09a2fe896"
+   },
+   {
+    "id": "earth_9_389_319",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/319/389.jpg",
+    "sha256": "b013c3d63f6d0ad7d1f9d61605a97509877444190d7ec031f16d7a6955838c7f"
+   },
+   {
+    "id": "earth_9_390_319",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/319/390.jpg",
+    "sha256": "d65c7829d76f086b2aa366386472bdf088ee2358f117490a4caa3ab43200c4ac"
+   },
+   {
+    "id": "earth_9_387_320",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/320/387.jpg",
+    "sha256": "8335d385f7a27a533f7c058165942fa1d1da546ac770de405201fb12dd013246"
+   },
+   {
+    "id": "earth_9_388_320",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/320/388.jpg",
+    "sha256": "38b912fe37245cfa2a717b8d13ec6616a3a32d83a45ea8547a1805aada8bfd2a"
+   },
+   {
+    "id": "earth_9_389_320",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/320/389.jpg",
+    "sha256": "8b16b48177a877c7b33be721877286c764a4dbcebdc6bf123fc45bb53fc99fcc"
+   },
+   {
+    "id": "earth_9_390_320",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/320/390.jpg",
+    "sha256": "2e53bda9bd0d6f65de457f081b04da762d93adc48d5fa213ec06c7838f5eb5e2"
+   },
+   {
+    "id": "earth_9_387_321",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/321/387.jpg",
+    "sha256": "bb92370246bc351a9d2d712beb605fb7a7a56e1efc1a3fcfc20b631e302cb346"
+   },
+   {
+    "id": "earth_9_388_321",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/321/388.jpg",
+    "sha256": "05957ebe217db1805f33bf887e550b4049ecd9e9ab082162ccbea5cc80815f81"
+   },
+   {
+    "id": "earth_9_389_321",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/321/389.jpg",
+    "sha256": "0b672ccdff090837fb3bb77563d281f61985083d54916da24d18c83a86780345"
+   },
+   {
+    "id": "earth_9_390_321",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/321/390.jpg",
+    "sha256": "74f8c25fe86587384e1ac3c6b165b04de4acdd4f394b93ebd3be2f81487de17a"
+   },
+   {
+    "id": "earth_9_387_322",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/322/387.jpg",
+    "sha256": "8177123e96410743aff46d90f38a0d3491bd1745d0397b3932532a9f1a06439b"
+   },
+   {
+    "id": "earth_9_388_322",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/322/388.jpg",
+    "sha256": "2f6405b62b2ae8178ece9c0596eeaa68c0e7da48c92f0bbadf316253080bec11"
+   },
+   {
+    "id": "earth_9_389_322",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/322/389.jpg",
+    "sha256": "712366df97395f48590706aa57efcaefd3eebe3308872710328f8d2af1c789cb"
+   },
+   {
+    "id": "earth_9_390_322",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/9/322/390.jpg",
+    "sha256": "9ec6a8154b2e4bfd0f92293964a246f4a5159a95776a8b940b2bdd782a3e04b8"
+   }
+  ]
+ },
+ {
+  "file": "sydney-10.webp",
+  "hash": "7cc77459ffdda328d555161d9932e8e233e4a1d9c1f5b55fe8f90342ac60fe52",
+  "inputs": [
+   {
+    "id": "earth_10_1882_703",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/703/1882.jpg",
+    "sha256": "ca27a2f5d9c71157b17dd93a1dc0bb456406965e7c3d4c2da2f000ba43057ca7"
+   },
+   {
+    "id": "earth_10_1883_703",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/703/1883.jpg",
+    "sha256": "36e4e4d84733ae38ac4ceb6a7dd391e92c360ffc21ade7316ad8123832352375"
+   },
+   {
+    "id": "earth_10_1884_703",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/703/1884.jpg",
+    "sha256": "56a723ac143dd2aac76bbdc0536a87f13364f287e6fccfe20cf1cd9cecb43a48"
+   },
+   {
+    "id": "earth_10_1885_703",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/703/1885.jpg",
+    "sha256": "5c0dc63453d9abdde2322bbefd272b55919c352091ac99158f6ff77c666feae7"
+   },
+   {
+    "id": "earth_10_1882_704",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/704/1882.jpg",
+    "sha256": "3a09f7252900a86c2f5ba51c5b63fd50e556652e5f66cda56ebb8694638df754"
+   },
+   {
+    "id": "earth_10_1883_704",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/704/1883.jpg",
+    "sha256": "0e6ac18f17a83fc4d640504adcfb5cd3ee19f7e9c7a4ba458df561a7c9a5ca09"
+   },
+   {
+    "id": "earth_10_1884_704",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/704/1884.jpg",
+    "sha256": "f6eba94b9f4ffeab034c42ec926106635bfe44a9ada1b2ca316392bdc774e800"
+   },
+   {
+    "id": "earth_10_1885_704",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/704/1885.jpg",
+    "sha256": "e60d76f49374fa30308b98ab9d5a22c9172aeaa83ced64ec9e7535984f390f22"
+   },
+   {
+    "id": "earth_10_1882_705",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/705/1882.jpg",
+    "sha256": "886f0ccc4243c1c0a2537ac5507490d6fecae1dc6860ef74653931017103c85b"
+   },
+   {
+    "id": "earth_10_1883_705",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/705/1883.jpg",
+    "sha256": "61f998ce7f7d4ec1f6958952bad46874b6020ef01e8d798fde83ffc7f80c062b"
+   },
+   {
+    "id": "earth_10_1884_705",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/705/1884.jpg",
+    "sha256": "0f0033a8950b1820bef737831008e751b273002fa7bf8550434cf1ff5029af3b"
+   },
+   {
+    "id": "earth_10_1885_705",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/705/1885.jpg",
+    "sha256": "9e85f2c10ea04f54a8aeaf16b21f9d182240c280e5d305832a55ced905ed4ea8"
+   },
+   {
+    "id": "earth_10_1882_706",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/706/1882.jpg",
+    "sha256": "1d148f570bc51d43f7e25df87fbff5650793add45ef2545d466a0202729baa63"
+   },
+   {
+    "id": "earth_10_1883_706",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/706/1883.jpg",
+    "sha256": "acfde5e98b0f99326e8b0718f7ddc0d128366e8a370626d504987bb8bbd5fc84"
+   },
+   {
+    "id": "earth_10_1884_706",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/706/1884.jpg",
+    "sha256": "3602eb71c93347cc193b0b33d5a47b89708794c653241afe095a42e737a49a30"
+   },
+   {
+    "id": "earth_10_1885_706",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/10/706/1885.jpg",
+    "sha256": "8119ddf9e409018c49961b38e3989d71f831314d5456fdafb7a9850813556cb0"
+   }
+  ]
+ },
+ {
+  "file": "iceland-5.webp",
+  "hash": "396232d76cce48e8e2ca91e7f0cc5f2d4302ef014cd2f28e3623fa6cdc0e3050",
+  "inputs": [
+   {
+    "id": "earth_5_27_2",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/2/27.jpg",
+    "sha256": "923e881734ef94bf4dece49306588a6a43d239aa6416f1951ddc59968f15335a"
+   },
+   {
+    "id": "earth_5_28_2",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/2/28.jpg",
+    "sha256": "59bf94396f4db429a34a571c5891367fe7f9807c5aa4a62c50f5ac52077b344c"
+   },
+   {
+    "id": "earth_5_29_2",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/2/29.jpg",
+    "sha256": "f39b5fd855ea359e9c3a4851700ba01635064360909618c573f956de62e980c0"
+   },
+   {
+    "id": "earth_5_30_2",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/2/30.jpg",
+    "sha256": "d98bcffd761923f016136275159b1e7487e548775c0a9c5017da58fe2af89cb7"
+   },
+   {
+    "id": "earth_5_27_3",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/3/27.jpg",
+    "sha256": "a9d68c4658a08d31e2fe0bb341acd1b1a72036188079ee0c2e8f472cd725842a"
+   },
+   {
+    "id": "earth_5_28_3",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/3/28.jpg",
+    "sha256": "d32309a9de97e5293d24feea4ba2cea91d4d39ae819e63717bd2cdfa77ea7ffe"
+   },
+   {
+    "id": "earth_5_29_3",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/3/29.jpg",
+    "sha256": "5865fbf8c5cb2599b626b619027fd01360e7b96e902183717417fe11c51e6f0e"
+   },
+   {
+    "id": "earth_5_30_3",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/3/30.jpg",
+    "sha256": "78960d937deced005a21649c53311f20b1cda72e4ceaee1aaf6c356c25300b19"
+   },
+   {
+    "id": "earth_5_27_4",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/4/27.jpg",
+    "sha256": "8254cebfc1e00fad562525b45611325d5e8fa101e40f8f43666d199cf9c750fb"
+   },
+   {
+    "id": "earth_5_28_4",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/4/28.jpg",
+    "sha256": "1d174703d105e1092a3cdd5a7f7da97fb348eb1907a90acc3d2b70907bb9174e"
+   },
+   {
+    "id": "earth_5_29_4",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/4/29.jpg",
+    "sha256": "74bd8f24b6aed8e5003b330f9b01969f9eb8f27f12f5ffcce2a2838c8fe3aa75"
+   },
+   {
+    "id": "earth_5_30_4",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/4/30.jpg",
+    "sha256": "4b896018e69ea2bc1553e280832d6889cf3b37bd364ce6ed02086aa321019217"
+   },
+   {
+    "id": "earth_5_27_5",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/5/27.jpg",
+    "sha256": "e5daf8e2893c50c858f0b5e4ae11663a33a29ae6a56ecbd9161bb99e03a9e285"
+   },
+   {
+    "id": "earth_5_28_5",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/5/28.jpg",
+    "sha256": "7c45d9c0342b65e307a71a9f4a4a03eadcdc561dcf58d560080dbf34ca14a4fe"
+   },
+   {
+    "id": "earth_5_29_5",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/5/29.jpg",
+    "sha256": "ac98da43e0a6f2ccfe9139cfc7417442b9926d14765b8314a3e2420bc4f3a1ea"
+   },
+   {
+    "id": "earth_5_30_5",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/5/30.jpg",
+    "sha256": "c9fcf707ccc6b6a23dc50cbcb86759fb1499cfb49fcd3c5c66f17607f0f279bc"
+   }
+  ]
+ },
+ {
+  "file": "nile-6.webp",
+  "hash": "2ecd9cc4bd473c49c24f82879a3461d5212e55277683479133a009117a556854",
+  "inputs": [
+   {
+    "id": "earth_6_73_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/73.jpg",
+    "sha256": "a1f2a756dd0ded004bc6a59952f24e599f5fcba877a101905d25dfe4770a1bf1"
+   },
+   {
+    "id": "earth_6_74_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/74.jpg",
+    "sha256": "6146408ac4292bf5a7fdacbd2c2a7919cf4d4257e839b6ba3df9f64112da4afa"
+   },
+   {
+    "id": "earth_6_75_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/75.jpg",
+    "sha256": "cfb90777e1c9ff77bb0186dd064aab637c4afff0c99791680e10a89d5c68e959"
+   },
+   {
+    "id": "earth_6_76_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/76.jpg",
+    "sha256": "50856b27e053093d2d7d891c220b2d56640c127e550e27ad82854731f7691a6e"
+   },
+   {
+    "id": "earth_6_73_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/73.jpg",
+    "sha256": "67e7a34b27980242e5db9f61a6fef6217e595e2900d08f88ad0f7ed30876005f"
+   },
+   {
+    "id": "earth_6_74_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/74.jpg",
+    "sha256": "388485a92e10fb50f71078a7f92f43eeed894539f65b54964346cfc56826f4d9"
+   },
+   {
+    "id": "earth_6_75_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/75.jpg",
+    "sha256": "013c775940d4915333600e1145a7b40aa9afb1e73ac26b652b4d60ceb61a342c"
+   },
+   {
+    "id": "earth_6_76_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/76.jpg",
+    "sha256": "7534e97bebec540f96b7e6c87aa1bbc5af787a32271a5610c6e139290251454d"
+   },
+   {
+    "id": "earth_6_73_21",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/21/73.jpg",
+    "sha256": "a13722734e37e5db7cff538747f01f940b09b3fe0f4a74c8a0572692540f0704"
+   },
+   {
+    "id": "earth_6_74_21",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/21/74.jpg",
+    "sha256": "4fc25ce61f524bb6446b9606c5e9dc15bcf0042b7812462ff97641c431a969a7"
+   },
+   {
+    "id": "earth_6_75_21",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/21/75.jpg",
+    "sha256": "d575d70a2113a62e7446887bc615854f21a80878441b7d1eabd0825236f621a8"
+   },
+   {
+    "id": "earth_6_76_21",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/21/76.jpg",
+    "sha256": "3ffe7e4f7296b3ed22b9a47e1a77fdfbf937787a14b8c13bf4deebc73ab540b7"
+   },
+   {
+    "id": "earth_6_73_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/73.jpg",
+    "sha256": "25556e7e625524883cfe731f02b66eac28b71301b30e0bf8b57e7f84522b5804"
+   },
+   {
+    "id": "earth_6_74_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/74.jpg",
+    "sha256": "1b9c5751be1ab1249693211691cd4187d96c0394349de8ec75bbba4519054fcc"
+   },
+   {
+    "id": "earth_6_75_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/75.jpg",
+    "sha256": "a5ee49fac0a5da1db587470fa2d7502cac1c709c804d48512d377658c8cbf1d1"
+   },
+   {
+    "id": "earth_6_76_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/76.jpg",
+    "sha256": "2c21068738e2e720b0256594e3d6c8c8827ba06642202788fd0b4e757eef39aa"
+   }
+  ]
+ },
+ {
+  "file": "tycho-6.webp",
+  "hash": "10fed2059733f70c1c92667076c16cebc6281933725cf60dc6c8d37df18bab01",
+  "inputs": [
+   {
+    "id": "moon_6_58_45",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/45/58.jpg",
+    "sha256": "2e551c0a4a3ed0eca7809281d0eef2afd7db00815d76e18d4a833604aa7795d0"
+   },
+   {
+    "id": "moon_6_59_45",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/45/59.jpg",
+    "sha256": "99c42d16ab5882828159a28e87e52873f345570503f409ed0691418bec5016ec"
+   },
+   {
+    "id": "moon_6_60_45",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/45/60.jpg",
+    "sha256": "53c52d6367263ade08065ebec51eb20d0cf282b763c476e872418dfd1b9a1b9b"
+   },
+   {
+    "id": "moon_6_61_45",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/45/61.jpg",
+    "sha256": "3b5700161cb5c45b41c0fbd35150a2f17a240814603474a12b892ccdfcc7e039"
+   },
+   {
+    "id": "moon_6_58_46",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/46/58.jpg",
+    "sha256": "294b2015b8a80bae90638b8246e969759fde308431cc467b6924bfc6a54dfe73"
+   },
+   {
+    "id": "moon_6_59_46",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/46/59.jpg",
+    "sha256": "a9abb4952748391cfdcc3e4995dbd8d82f9f585f22a3d970e901f86cdb1311d1"
+   },
+   {
+    "id": "moon_6_60_46",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/46/60.jpg",
+    "sha256": "e2cbbf2ef7a5e92d5aeeef99bcb2cb59764d90a3760333ea4a28d22a5d9ed583"
+   },
+   {
+    "id": "moon_6_61_46",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/46/61.jpg",
+    "sha256": "1a5219fa263b020ffa772b70086cf1c3767e9680815069daf8bc591ae55baea6"
+   },
+   {
+    "id": "moon_6_58_47",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/47/58.jpg",
+    "sha256": "9c54a8d2723c967b41f30f961dc641d0277a7a095e5e4757bb37030bb75dc031"
+   },
+   {
+    "id": "moon_6_59_47",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/47/59.jpg",
+    "sha256": "2f300d2d74f7b66340845b5f635b83511f55fcc2ee8d9d5b20e6c110656f85ad"
+   },
+   {
+    "id": "moon_6_60_47",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/47/60.jpg",
+    "sha256": "3e1bfbac1f7a83b8c9c82a5f5c6a931d18b8f87fffc43f4d72a8829ccccff7ab"
+   },
+   {
+    "id": "moon_6_61_47",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/47/61.jpg",
+    "sha256": "6090de89e5e677decc1a9a94a9189c120eae0762a9dc8cdcc52e4484a0e13b6b"
+   },
+   {
+    "id": "moon_6_58_48",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/48/58.jpg",
+    "sha256": "f8bbb1f1fea58d54d254c364be9d180b21d81b353774d90eb9c20a8107510716"
+   },
+   {
+    "id": "moon_6_59_48",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/48/59.jpg",
+    "sha256": "937d909ba2206916f4e00f04c9b08ab1a5346f39b9657cce4cce943ccd71ab8f"
+   },
+   {
+    "id": "moon_6_60_48",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/48/60.jpg",
+    "sha256": "dd8b2cc81a91baa60417c23c70ca568b78878c529870563f67de16fee0a99e8f"
+   },
+   {
+    "id": "moon_6_61_48",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/48/61.jpg",
+    "sha256": "f6bcbfb55fbded1a8d589a4c8e786607b6395beac5111cbd9091691a876031a5"
+   }
+  ]
+ },
+ {
+  "file": "copernicus-6.webp",
+  "hash": "b25d162d2271cb726d0e4c908075ec1122c07a2a2059d7adf7f6493c0846bfbe",
+  "inputs": [
+   {
+    "id": "moon_6_55_27",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/27/55.jpg",
+    "sha256": "47f98f1bcd4780fa962de91332bf9868fd77817c26c4d4f6c4fb5e121fd0d756"
+   },
+   {
+    "id": "moon_6_56_27",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/27/56.jpg",
+    "sha256": "0a7a46bf464c2f6d053ad0c69f863e91b39814a2abadcbd5792210e9a1340fe5"
+   },
+   {
+    "id": "moon_6_57_27",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/27/57.jpg",
+    "sha256": "7b90dc5da17e617b7cd8ac54be103e7020d6e6593aa3d28216f5037dcd746dca"
+   },
+   {
+    "id": "moon_6_58_27",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/27/58.jpg",
+    "sha256": "a96b406606241e03cb35f50f680ae9a8baaf85fc91a15921f8fae8cfd42fd72f"
+   },
+   {
+    "id": "moon_6_55_28",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/28/55.jpg",
+    "sha256": "0b2a2f2a934b6bf3fb196b30c70f34703a02d5535a0748ad8896315cbc082827"
+   },
+   {
+    "id": "moon_6_56_28",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/28/56.jpg",
+    "sha256": "ab27522badb87f2fab36433ad0e3589dbec9d2b6d53c161cc7df0f90c03d4bb0"
+   },
+   {
+    "id": "moon_6_57_28",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/28/57.jpg",
+    "sha256": "f782e4bd165e61fa69d0df26cee7c7dde5fa452e4eb99760f50f2cd4621c4810"
+   },
+   {
+    "id": "moon_6_58_28",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/28/58.jpg",
+    "sha256": "097c25e539d43b94ddf0646f417fcc06e9cc552d562e800e12ba92819ac0acd4"
+   },
+   {
+    "id": "moon_6_55_29",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/29/55.jpg",
+    "sha256": "b91d46af7f42e3a9e249114542eeac4c97dcf3c085ba789c0630d17c20bdfdc8"
+   },
+   {
+    "id": "moon_6_56_29",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/29/56.jpg",
+    "sha256": "1982b3dab46f52899fabf1c9aa1f64c5954fd4f6329afd81e411a99981ba532a"
+   },
+   {
+    "id": "moon_6_57_29",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/29/57.jpg",
+    "sha256": "e83f78e02d0891b231ba4899d3bd910c4dbc4ba2e3acbdd8c3b686d8e61b9389"
+   },
+   {
+    "id": "moon_6_58_29",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/29/58.jpg",
+    "sha256": "028b21d9791ce4230ab5cdebcd49a9e3ea110c739aa1190cd7f3fd10531fa4ae"
+   },
+   {
+    "id": "moon_6_55_30",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/30/55.jpg",
+    "sha256": "791d4d82e44e9aefea9230832e90e7f24c0fd304a28117eeaa7b8fa57c03746a"
+   },
+   {
+    "id": "moon_6_56_30",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/30/56.jpg",
+    "sha256": "364c7fe53003fe5cd5c45e9165aa73d7e960f192e86750f873ea3b2d6dfa200a"
+   },
+   {
+    "id": "moon_6_57_30",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/30/57.jpg",
+    "sha256": "2feabc0340b2cb713b1e71c70950e969fa5eca65f88fe064232800fdaec1bb3f"
+   },
+   {
+    "id": "moon_6_58_30",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/6/30/58.jpg",
+    "sha256": "a38f86f2b960f41b11d42b4b5e50a2d8aaf9673df7a6a7652c6765d994dade96"
+   }
+  ]
+ },
+ {
+  "file": "apollo11-7.webp",
+  "hash": "bcf2ab02ccfc69606315a333d0de976c5023278e54f8b8aa70c8e99d11f27872",
+  "inputs": [
+   {
+    "id": "moon_7_143_62",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/62/143.jpg",
+    "sha256": "8e761fa0c928aa978d7ea34992ae5469be99d7b9ef11f8c42a4649b77df4fd33"
+   },
+   {
+    "id": "moon_7_144_62",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/62/144.jpg",
+    "sha256": "a6878cd28c7c64fc87444013cd3d6b532f36edb64ae3c87c05d466e1f6e19c4a"
+   },
+   {
+    "id": "moon_7_145_62",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/62/145.jpg",
+    "sha256": "3940fce7a9391d376a95117fafccbd333cb56dca7800fe9857c7d16214c38221"
+   },
+   {
+    "id": "moon_7_146_62",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/62/146.jpg",
+    "sha256": "5b1b1203517445287ff65ac2afb00c9eff4eb6e42f6873e6f8cc7fed560f7fe7"
+   },
+   {
+    "id": "moon_7_143_63",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/63/143.jpg",
+    "sha256": "96c9cda4f8633b994962ae2e44d30e8d7fb71ed8698147732e38460b4dbcadf8"
+   },
+   {
+    "id": "moon_7_144_63",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/63/144.jpg",
+    "sha256": "2ae1ac88cf6ea31ac96987f62186213ccc2df0a42896de2d5269d11f757dd3a9"
+   },
+   {
+    "id": "moon_7_145_63",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/63/145.jpg",
+    "sha256": "31beb3a1d3811042ae6b9e2a4fe325b857b31f75cd61adbd2e09ab6e10bf415c"
+   },
+   {
+    "id": "moon_7_146_63",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/63/146.jpg",
+    "sha256": "8fe802f1b0db7c1f4acaa6173741f1a368f827ea3e76f218a27c40d7779c1249"
+   },
+   {
+    "id": "moon_7_143_64",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/64/143.jpg",
+    "sha256": "d5d419e4a31705c1d7c78878faa6e7ae55ead8fb329dfdd266d07a8979beb792"
+   },
+   {
+    "id": "moon_7_144_64",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/64/144.jpg",
+    "sha256": "713cfb5ce72b3bd2faa86857f75b45a43e4d8cb992595ccdf77b0f75c121438f"
+   },
+   {
+    "id": "moon_7_145_64",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/64/145.jpg",
+    "sha256": "9782e91e6287bd71a002371047c5052756abf5f19d069a2e81a91d2289381672"
+   },
+   {
+    "id": "moon_7_146_64",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/64/146.jpg",
+    "sha256": "d5b8d46281c1305b8ab6d6adc0790c9dbff9a4f491cb4a29098f25e0b4c09fc8"
+   },
+   {
+    "id": "moon_7_143_65",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/65/143.jpg",
+    "sha256": "bd144b39ed8013696301b9e67f8f082c97ea3aab345a2004d9a70df7a14418cb"
+   },
+   {
+    "id": "moon_7_144_65",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/65/144.jpg",
+    "sha256": "dcae5798c40c29c609ad22a37924a692b88bdb06711279e8dfe4aecedfc26688"
+   },
+   {
+    "id": "moon_7_145_65",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/65/145.jpg",
+    "sha256": "662c1735ee93ddbabccb62b5170fe31bcd8d75bc586d3d5f4337d6de34b4adaa"
+   },
+   {
+    "id": "moon_7_146_65",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/65/146.jpg",
+    "sha256": "e73623915bf31fafa72f269fff8d92a1672af0e5b19d6458bd7e04979a4192c0"
+   }
+  ]
+ },
+ {
+  "file": "apollo11-13.webp",
+  "hash": "f00eb2881bbc79bec0faa582e0f95106f4285fca1e2f912a7d21abd35dd3d07b",
+  "inputs": [
+   {
+    "id": "apollo_13_9258_4063",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4063/9258.png",
+    "sha256": "c7131cb61a6e594fa4ce476b1747a4baf4daa32de233d9951c8e10d922c0e820"
+   },
+   {
+    "id": "apollo_13_9259_4063",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4063/9259.png",
+    "sha256": "9b20f0061d604e72efa12b6cfa04261f43aaf777e29b60a01ccafa2df24f05e2"
+   },
+   {
+    "id": "apollo_13_9260_4063",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4063/9260.png",
+    "sha256": "eafeb9ed737d656c50490dc5f0ffcaff7685b6aedef4c75ea17384ca8f6cea69"
+   },
+   {
+    "id": "apollo_13_9261_4063",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4063/9261.png",
+    "sha256": "d322c66c207fe1d44b31241d05151276267b379b4c0c439276fd969bdb12a688"
+   },
+   {
+    "id": "apollo_13_9258_4064",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4064/9258.png",
+    "sha256": "44ce4bdabe1b8e7efd4594faf38a2e491e712a795d52a687544abb60287b2d9d"
+   },
+   {
+    "id": "apollo_13_9259_4064",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4064/9259.png",
+    "sha256": "3c14dbccff19651f06f5c6399ca325c1da68642e7702fcb72935e15756d87bcc"
+   },
+   {
+    "id": "apollo_13_9260_4064",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4064/9260.png",
+    "sha256": "2ec2fd3113311efd8ef33344a09b0bdf7080d05aa9e2bd403d4b48b8e6e4e029"
+   },
+   {
+    "id": "apollo_13_9261_4064",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4064/9261.png",
+    "sha256": "be9314007fbadb1bceb8b6149c1ef846a713ca3633d3f2a22a6fb5d96f4e2f26"
+   },
+   {
+    "id": "apollo_13_9258_4065",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4065/9258.png",
+    "sha256": "972f126a98fce4a9fd8d24f699840d70c4c0c500a08e8bfb97332ab18d04f3d7"
+   },
+   {
+    "id": "apollo_13_9259_4065",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4065/9259.png",
+    "sha256": "9a6298bf0d6c7f07327a71fd915f6b6366d2e0ee0d616218031b33096c3d40c8"
+   },
+   {
+    "id": "apollo_13_9260_4065",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4065/9260.png",
+    "sha256": "ea12a95b2ddee585f38b6a61cb01871f552dca8d1d5ffdf6dacdfb5403748b67"
+   },
+   {
+    "id": "apollo_13_9261_4065",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4065/9261.png",
+    "sha256": "4d9a1176c06593442e28dc1cdf786cbc459c0bd0df032a832ca31b06ca97dfc7"
+   },
+   {
+    "id": "apollo_13_9258_4066",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4066/9258.png",
+    "sha256": "823a03873682393eea253123b299e4322bcfd70c9491dcb45f2a9b306b831bac"
+   },
+   {
+    "id": "apollo_13_9259_4066",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4066/9259.png",
+    "sha256": "2057cebcd7c0fe198f97f881ac1f0d0a846816d90d36a2f29e4d186268cf98f5"
+   },
+   {
+    "id": "apollo_13_9260_4066",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4066/9260.png",
+    "sha256": "a5603e6433f52c5566031794bfb84575e5779b84c18cd8a2d1a3c6da6aac34da"
+   },
+   {
+    "id": "apollo_13_9261_4066",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/13/4066/9261.png",
+    "sha256": "0d666f9fa668dbe28acee97548b11dd806e89478a8692f72cc5a7137791223c5"
+   }
+  ]
+ },
+ {
+  "file": "change4-7.webp",
+  "hash": "57c79f2c2361f0f8456576086502d55003cae6c55c5708c674625d69190a886c",
+  "inputs": [
+   {
+    "id": "moon_7_252_94",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/94/252.jpg",
+    "sha256": "4f97af5a014935d7b58c1cd41c3252b5c30101ebdce823f6d72e7491fadd4c1e"
+   },
+   {
+    "id": "moon_7_253_94",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/94/253.jpg",
+    "sha256": "ddceb5b5d1bd48d1e05511ff0b27da7a00fbfd486266f22f28646fd391cc9883"
+   },
+   {
+    "id": "moon_7_254_94",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/94/254.jpg",
+    "sha256": "69c798588c533bbbfbfa4b09f26871faa9d925587a5fc4ff4546255857864202"
+   },
+   {
+    "id": "moon_7_255_94",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/94/255.jpg",
+    "sha256": "28cd64a898391cfc47b53b0c19aa693cdab3ee8a2e69c998b19a96351af77ce8"
+   },
+   {
+    "id": "moon_7_252_95",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/95/252.jpg",
+    "sha256": "d32959eddb669d540159944e964072467334b088e601d9e392b6aa2a1e56e217"
+   },
+   {
+    "id": "moon_7_253_95",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/95/253.jpg",
+    "sha256": "f43c335f79e22dc811e522c47e76ea80a65bc9423d43c2859a0fcdcb26c17cd7"
+   },
+   {
+    "id": "moon_7_254_95",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/95/254.jpg",
+    "sha256": "49a52441364d69896169049c31521e14c5e1a9179529a97a0866c4a9e48caebd"
+   },
+   {
+    "id": "moon_7_255_95",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/95/255.jpg",
+    "sha256": "1f86e770126f820cc5ba51bbba3e6608dbdcc57bb62a2a225ba8b51c1dbc049d"
+   },
+   {
+    "id": "moon_7_252_96",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/96/252.jpg",
+    "sha256": "ffcd954c44c83667f06ff9fa43ef38a3bf7d6ef37b93e2350c6a718e30c20ba7"
+   },
+   {
+    "id": "moon_7_253_96",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/96/253.jpg",
+    "sha256": "08265ceccee3c55eb7bb8d474a84731673dcbce0e52925eed99087f23662ae87"
+   },
+   {
+    "id": "moon_7_254_96",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/96/254.jpg",
+    "sha256": "f5d4714be45358b1ab016f7f015170c80a5506b9cf4ece306552d4bea5fa5c21"
+   },
+   {
+    "id": "moon_7_255_96",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/96/255.jpg",
+    "sha256": "5fabf39d2e350a2218b587952d30440e3dd367039146f2a4a910a76774008b71"
+   },
+   {
+    "id": "moon_7_252_97",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/97/252.jpg",
+    "sha256": "26f3bcf4a02a2d6600c3ec4d859c1969f5bdd4b647a7f935a5544d6ae11872ef"
+   },
+   {
+    "id": "moon_7_253_97",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/97/253.jpg",
+    "sha256": "131c6b8d68411b527592302bd241e3550a9ae3e9a4d6266dfe5b0434189b2301"
+   },
+   {
+    "id": "moon_7_254_97",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/97/254.jpg",
+    "sha256": "d609c0307db93404f326571f516f6340c9761855358bb38e034922a1a06a7130"
+   },
+   {
+    "id": "moon_7_255_97",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/7/97/255.jpg",
+    "sha256": "39d4b0f89c17c2f3d085d763fa39b43e959b4e511305905342cefac1b0c312ca"
+   }
+  ]
+ },
+ {
+  "file": "change4-12.webp",
+  "hash": "e525d570a17061e7d4fe7b47e88f5b329f23078bbc7c339bd55b784aa0e14422",
+  "inputs": [
+   {
+    "id": "change4_12_8135_3080",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3080/8135.png",
+    "sha256": "ce7ec22ece366aebbc10d71e3ec6e4bb04c423c8c5f4cc6bb066bbc8ba1da499"
+   },
+   {
+    "id": "change4_12_8136_3080",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3080/8136.png",
+    "sha256": "8fb1459adc01b4a3c9894ec95c9008f664131af5247065092b9e7e79bceb8353"
+   },
+   {
+    "id": "change4_12_8137_3080",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3080/8137.png",
+    "sha256": "e7bff02fbd5ff9f9617304544ce4d1c409338c7f24f5f7e83da4294a6025aace"
+   },
+   {
+    "id": "change4_12_8138_3080",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3080/8138.png",
+    "sha256": "7d5c7f39371567ff37899ead880c196ff1f807e4f0b85c78dfdb7887d49262ef"
+   },
+   {
+    "id": "change4_12_8135_3081",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3081/8135.png",
+    "sha256": "06e095c366f12dda7208fe82c73e7b7a402b03a47f7d7f776e125671febe238a"
+   },
+   {
+    "id": "change4_12_8136_3081",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3081/8136.png",
+    "sha256": "513b6f13d1b2e2d25c7dd127222c20223c26389c6d2f3ca53a754eecbaa73a17"
+   },
+   {
+    "id": "change4_12_8137_3081",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3081/8137.png",
+    "sha256": "b7f74bf2c29f68522b3ba0c204dceceacf9e2183994fff1427758d4c7c60aaf8"
+   },
+   {
+    "id": "change4_12_8138_3081",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3081/8138.png",
+    "sha256": "3d9979858799650dfe78ac8bc5237be690d5f4212113a50a0b3736000bfe7fad"
+   },
+   {
+    "id": "change4_12_8135_3082",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3082/8135.png",
+    "sha256": "4afd9b7df827a85cb03cbe3dea7d6943e761dd1d7f0e2199f2b07609fc3d12cc"
+   },
+   {
+    "id": "change4_12_8136_3082",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3082/8136.png",
+    "sha256": "cbaba88667590100afc4f1de1c49f4549ed9f0a50f51cf4dfdbca6b2a7874163"
+   },
+   {
+    "id": "change4_12_8137_3082",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3082/8137.png",
+    "sha256": "b33205e779321d87ab577d4ec8e350ff0832b166326faa33bedf6e4ade7e6b64"
+   },
+   {
+    "id": "change4_12_8138_3082",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3082/8138.png",
+    "sha256": "808f15a5104ffbae1b3c2a4e8eab87084f83d482ae7ce39848840d0df824a471"
+   },
+   {
+    "id": "change4_12_8135_3083",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3083/8135.png",
+    "sha256": "6a4b5c6175ca41dd64b45c549ce8c28233f1cbf6f5885d0778d37b0a7f2aaad6"
+   },
+   {
+    "id": "change4_12_8136_3083",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3083/8136.png",
+    "sha256": "389f5c7db1d23b020950f24aa7a6690ae0512623750ac09ef0ef73428312ef5e"
+   },
+   {
+    "id": "change4_12_8137_3083",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3083/8137.png",
+    "sha256": "6a5bcc9b6487d055d77c0729b69d3f0a9e9187ee258a8dcc280246504932e7ed"
+   },
+   {
+    "id": "change4_12_8138_3083",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/12/3083/8138.png",
+    "sha256": "857da273e212794fe6804dfa18b460c3ed2e353d976a87ee522f9e431251e1c1"
+   }
+  ]
+ },
+ {
+  "file": "olympus-5.webp",
+  "hash": "520b4340163f98a3673309b9e67302c9a5004c74d0b6866713669e8ad292c58b",
+  "inputs": [
+   {
+    "id": "mars_5_6_11",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/11/6.jpg",
+    "sha256": "19f56a3eb64115c89497a85baa7f8cc94b297569e7511f3e4c040741fabf8da8"
+   },
+   {
+    "id": "mars_5_7_11",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/11/7.jpg",
+    "sha256": "15aca531655feb71998ad0e019d99b9a786b6ee87848c66d5e96b3c941938e11"
+   },
+   {
+    "id": "mars_5_8_11",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/11/8.jpg",
+    "sha256": "b59f432c9178b1f4dffca9d98f256d8b1e5e107cfb5b58d86872424825aeef70"
+   },
+   {
+    "id": "mars_5_9_11",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/11/9.jpg",
+    "sha256": "9ee4d725e10b982f8fa944df8d63c4a81879d277bf68b8e06e2d695174e7cf45"
+   },
+   {
+    "id": "mars_5_6_12",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/12/6.jpg",
+    "sha256": "98fb40f2edc83d0906031f4f645be859c1b491d48a1b8255e689387a99e6a9af"
+   },
+   {
+    "id": "mars_5_7_12",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/12/7.jpg",
+    "sha256": "f04152c897cc057f067c5df737502188521e4e7cbc4fdc25016f4ca643a50643"
+   },
+   {
+    "id": "mars_5_8_12",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/12/8.jpg",
+    "sha256": "772cc01af4f150b59fd3735bb7e4688bb6d01f2961306647be11e2d975152102"
+   },
+   {
+    "id": "mars_5_9_12",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/12/9.jpg",
+    "sha256": "8611e62866d016af64c21b4a31111898d7181d7f5ee3c67ddfab3d6e3a86bfc9"
+   },
+   {
+    "id": "mars_5_6_13",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/13/6.jpg",
+    "sha256": "aac1f17d833cafaf2d98789d987638530e7584e1aa1c06a064a346eca9819ee0"
+   },
+   {
+    "id": "mars_5_7_13",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/13/7.jpg",
+    "sha256": "f41c4902d3a30a9cfefd76f2198e7406ea3370ed8090b3a5f5f2cf0328cb9d91"
+   },
+   {
+    "id": "mars_5_8_13",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/13/8.jpg",
+    "sha256": "8d5ee582558174f6210b86b461a164c9333bbbdde199ad9d4b72acbfa9714f31"
+   },
+   {
+    "id": "mars_5_9_13",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/13/9.jpg",
+    "sha256": "c4b6be028c83cda5c0ea56f96bcc5082341b0c0e858bc941b957a0565b248b0d"
+   },
+   {
+    "id": "mars_5_6_14",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/14/6.jpg",
+    "sha256": "5374610097ee8c0280b924d94610599c4d00f2a5f8e3d255857aef11a558be11"
+   },
+   {
+    "id": "mars_5_7_14",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/14/7.jpg",
+    "sha256": "39fcb8afe2d8db94041863e689a3b476b55b9c68cf1dbc35342a5e0534e38d13"
+   },
+   {
+    "id": "mars_5_8_14",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/14/8.jpg",
+    "sha256": "dd27a626bd3e915477cb238b87bcf1f171925f5c63b021141bf1eab75a3c4e7e"
+   },
+   {
+    "id": "mars_5_9_14",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/5/14/9.jpg",
+    "sha256": "e055b768e53984a46ec5ed67463f52fe4e523363b1f5a44f931f6761e9606154"
+   }
+  ]
+ },
+ {
+  "file": "marineris-4.webp",
+  "hash": "7cc5b5ed118ca086b5c718487be91c0bf5d83f258486fe46c0485acb2104a843",
+  "inputs": [
+   {
+    "id": "mars_4_9_7",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/7/9.jpg",
+    "sha256": "e7f60a889f48b932bba20e37708632ffe623377e94245a609c18f42d6c5efd60"
+   },
+   {
+    "id": "mars_4_10_7",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/7/10.jpg",
+    "sha256": "2676440bf1f10532eb93dd1a222dfbe8a62fa8c27ceffd1a3fd3c56953c12d6e"
+   },
+   {
+    "id": "mars_4_11_7",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/7/11.jpg",
+    "sha256": "4b7ad29cd35243a138de9cdfaac4af821248c18da25ab0bd4c9c5c5388ca8db6"
+   },
+   {
+    "id": "mars_4_12_7",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/7/12.jpg",
+    "sha256": "164d08610bcdbcad3002a0f80e72c5e4c51e0f350d66a4854b9583d193e3d2f3"
+   },
+   {
+    "id": "mars_4_9_8",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/8/9.jpg",
+    "sha256": "1f4ad23b0287d1334cc2cbf340aa466db6f5a970476dd2b8aa48ddfecdd244a8"
+   },
+   {
+    "id": "mars_4_10_8",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/8/10.jpg",
+    "sha256": "629fdda1c4857bdd92812fa6760518a79b1ab8ee517606b93f214b13aeea6cea"
+   },
+   {
+    "id": "mars_4_11_8",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/8/11.jpg",
+    "sha256": "0a73697d15ae75de4738c9a359a987cd96cdd9037c842a959a7d434c91c65d11"
+   },
+   {
+    "id": "mars_4_12_8",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/8/12.jpg",
+    "sha256": "93aaea33dd1218f388165bcd85373183c7bce65812b608572adaa6524669692b"
+   },
+   {
+    "id": "mars_4_9_9",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/9/9.jpg",
+    "sha256": "33601e20d60279b8a8e93b697ac9694093895ac0b87bc53eb59eb33979709a01"
+   },
+   {
+    "id": "mars_4_10_9",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/9/10.jpg",
+    "sha256": "e8f67ccdd8f4274b065ec8be2a12dccb2c84c1c0b307d04caab450506f1d1b40"
+   },
+   {
+    "id": "mars_4_11_9",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/9/11.jpg",
+    "sha256": "f5a51552c65e8b4470a2beaf21e4711b33e49c38a266936de0680e80b2cfd107"
+   },
+   {
+    "id": "mars_4_12_9",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/9/12.jpg",
+    "sha256": "a040168a0fb94b39baadd0486a7b754f44b655730861a1ad39d6f61a4726f286"
+   },
+   {
+    "id": "mars_4_9_10",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/10/9.jpg",
+    "sha256": "3160a985267d13e6788c7922964b889614298cbe41f48f34346d39a49ea9f051"
+   },
+   {
+    "id": "mars_4_10_10",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/10/10.jpg",
+    "sha256": "7f90056e64ddbcc95552c7b4524fcf4ca425c4423f743d36ff824e1669f631bf"
+   },
+   {
+    "id": "mars_4_11_10",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/10/11.jpg",
+    "sha256": "4737a011396fe5fcf8b3a692ebed3ef23dd6bfecf98453c83a8b78e12c4cd047"
+   },
+   {
+    "id": "mars_4_12_10",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/4/10/12.jpg",
+    "sha256": "f771c6ce6880c0d3f083344c51374bedbab557e18b2b3455436d286fef54e957"
+   }
+  ]
+ },
+ {
+  "file": "jezero-7.webp",
+  "hash": "8cc72ba6fa6be6c227d6d5382d13779c0dad4fcc3530fc94cc2c082805c0832b",
+  "inputs": [
+   {
+    "id": "mars_7_181_49",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/49/181.jpg",
+    "sha256": "af9c8f133d03c71ed403972569af653a0eb82818831be3975a0dbaadef9060a1"
+   },
+   {
+    "id": "mars_7_182_49",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/49/182.jpg",
+    "sha256": "bc2f40643a77c841a87055304dbc08230b6e8aff81920b7c46f445bb8a42b820"
+   },
+   {
+    "id": "mars_7_183_49",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/49/183.jpg",
+    "sha256": "124982b840b4190da7a2c84d1a98c23f3d0704b1716d14d06066cb945f284cba"
+   },
+   {
+    "id": "mars_7_184_49",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/49/184.jpg",
+    "sha256": "f1b9748d72ce4dbc7f3a12d2d62511ad19075a6871b76a24cd37b13f35eb9ba3"
+   },
+   {
+    "id": "mars_7_181_50",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/50/181.jpg",
+    "sha256": "67343cf0c4346de8371dd5e9e06896afe21872f2250b83c3789b7928f83f25d7"
+   },
+   {
+    "id": "mars_7_182_50",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/50/182.jpg",
+    "sha256": "092bfd2a925a173ce9497862f818c381d9bf11b42ab956c37e4e588adbb5f095"
+   },
+   {
+    "id": "mars_7_183_50",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/50/183.jpg",
+    "sha256": "f4b509c69a8a9fec9f81f8773237d59a920ac6c0816f0e050f671bd7ee23441f"
+   },
+   {
+    "id": "mars_7_184_50",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/50/184.jpg",
+    "sha256": "bc24bc2f113c6c9df73c379866070ab80bf8f169a3261bc7e3993be0edbafda7"
+   },
+   {
+    "id": "mars_7_181_51",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/51/181.jpg",
+    "sha256": "e0a2fb36468c5f2448f9c4700ef2b964eb44ebf17feefe64d27fc9ee936be6b6"
+   },
+   {
+    "id": "mars_7_182_51",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/51/182.jpg",
+    "sha256": "b9b0108dfc6cbc8426713a21d358e09a55cd7d4f7995b2faeaa5a6b1724992a1"
+   },
+   {
+    "id": "mars_7_183_51",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/51/183.jpg",
+    "sha256": "ef188739787a26030126ed7191d9b21cc5562bd47d751c90beb543bcce6ca812"
+   },
+   {
+    "id": "mars_7_184_51",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/51/184.jpg",
+    "sha256": "0ce1c8b4eda5be79bbfab59e2543d97754d6ce554e59d433f890c2f8da922dbf"
+   },
+   {
+    "id": "mars_7_181_52",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/52/181.jpg",
+    "sha256": "465cdfbdf93c72808dcf45836a7572efdb00a2b1947d8cdddca73ff63fe1b8d0"
+   },
+   {
+    "id": "mars_7_182_52",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/52/182.jpg",
+    "sha256": "c5da91d7a92bec20bc76a89bf972c1134601909d9aa5427406d0f2afe2e15036"
+   },
+   {
+    "id": "mars_7_183_52",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/52/183.jpg",
+    "sha256": "66bf474699f36b5459f79d47d8ff104cf8c45f0e2dbc469803926c2226bf43d7"
+   },
+   {
+    "id": "mars_7_184_52",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/7/52/184.jpg",
+    "sha256": "01697c855940be2ae08564f4f8253a25a4eda43fbb4db203319c6285dc2c6fe7"
+   }
+  ]
+ },
+ {
+  "file": "gale-6.webp",
+  "hash": "504e4d988c033c614447853af639549b84652716f8b3a3748b2d913f576db9ab",
+  "inputs": [
+   {
+    "id": "mars_6_111_32",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/32/111.jpg",
+    "sha256": "813785e9bb710790de0c4ec3f69f08c1b7ee1547599f7243c7c1d111c44eb280"
+   },
+   {
+    "id": "mars_6_112_32",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/32/112.jpg",
+    "sha256": "d7ccd43dc063aadfada72e6799cfa941be65a22452698c4782e201761b133842"
+   },
+   {
+    "id": "mars_6_113_32",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/32/113.jpg",
+    "sha256": "f5847ba23f3591327520e655438a6ac14f4c0cf8de70edb50b8edaa02d8bc67e"
+   },
+   {
+    "id": "mars_6_114_32",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/32/114.jpg",
+    "sha256": "bbcd66b45e32e79a83c574ae01b4b04063f72d8757af46a6b339e51d08d38d4e"
+   },
+   {
+    "id": "mars_6_111_33",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/33/111.jpg",
+    "sha256": "aebf5259fde57f7c055620603bfe61d248ca1267815b40b0a5841ce19a926c3d"
+   },
+   {
+    "id": "mars_6_112_33",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/33/112.jpg",
+    "sha256": "fa9448c65f8d398cefb3ccce103bda06fe5014aa5d9021e2758f9a4295505438"
+   },
+   {
+    "id": "mars_6_113_33",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/33/113.jpg",
+    "sha256": "9bcb1102633cb1d7df99ce7dbbc065efe2db27908013f3db867e4557b6606cd1"
+   },
+   {
+    "id": "mars_6_114_33",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/33/114.jpg",
+    "sha256": "bd0fde414e74a14a3f7f43942b58db6e6446d4223341b43b49be1256cece072e"
+   },
+   {
+    "id": "mars_6_111_34",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/34/111.jpg",
+    "sha256": "dcc1c20ec81aba319c1eee805401ae65e6df2db8d9fda6ddf416eb2753937ca6"
+   },
+   {
+    "id": "mars_6_112_34",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/34/112.jpg",
+    "sha256": "38783de827614267b7da1a60b14fb27630fe15d9fc06b1a60afd289218fbbd23"
+   },
+   {
+    "id": "mars_6_113_34",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/34/113.jpg",
+    "sha256": "84a772063a6620bc423da070b692753818399c80aa66bf8a1023198afc7a3ca8"
+   },
+   {
+    "id": "mars_6_114_34",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/34/114.jpg",
+    "sha256": "73f459bffbfe322f2034afa368ac67ab134fa5d615fc650c74cd45bddabe9260"
+   },
+   {
+    "id": "mars_6_111_35",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/35/111.jpg",
+    "sha256": "11af138c854152954be2a33a48d5c1291bed2de492aa5deba4a880d94de7b921"
+   },
+   {
+    "id": "mars_6_112_35",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/35/112.jpg",
+    "sha256": "516b8d9bd84648dca80f401cdcbcf0f14304baa87e867c0b508474bd158f58c5"
+   },
+   {
+    "id": "mars_6_113_35",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/35/113.jpg",
+    "sha256": "a031295d646e637bb7caf9cb5505d651b8ea3dab33ac026b970dd4c6f3ae8624"
+   },
+   {
+    "id": "mars_6_114_35",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/default/default028mm/6/35/114.jpg",
+    "sha256": "a3f9c7fb2f67884d09735ee7657923df5b91203fe68183e18da1c27a44834b62"
+   }
+  ]
+ },
+ {
+  "file": "jezero-hirise-14.webp",
+  "hash": "d54688cff7ab1ac9cf65378ddf97df32c809dbf04f37db334cdfedf5b14a6e74",
+  "inputs": [
+   {
+    "id": "hirise_14_23432_6511",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6511/23432.png",
+    "sha256": "5cf75769d65921a11b1805d0eedd5b1b36171a15c70fb3cb72f23a1b7142a8e8"
+   },
+   {
+    "id": "hirise_14_23433_6511",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6511/23433.png",
+    "sha256": "ec9469b303041a3529c3f1c70a8706224d8d7223ca7def0ed018235221661fc2"
+   },
+   {
+    "id": "hirise_14_23434_6511",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6511/23434.png",
+    "sha256": "3b20038b6217179fa1df8ef410db2c1f8ca3d06fc3a182156519a5fc17921cfc"
+   },
+   {
+    "id": "hirise_14_23435_6511",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6511/23435.png",
+    "sha256": "f3a86aa24a86e6cd3aebdd7216c3dbdf68825c45ba43e2d8b8b284ffbbf0207e"
+   },
+   {
+    "id": "hirise_14_23432_6512",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6512/23432.png",
+    "sha256": "07e923fc09f00abdf8dfdb431db9a5979e4e8c980ba0cd270573dea916925ec3"
+   },
+   {
+    "id": "hirise_14_23433_6512",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6512/23433.png",
+    "sha256": "1c88e83c2ba1ef440a7040ffa2e25b2beea8171a52720bb3fbc114c3af5060c3"
+   },
+   {
+    "id": "hirise_14_23434_6512",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6512/23434.png",
+    "sha256": "ddde4093d78055d4d4ecf737c546cc50a3c9e1c03a98e9f7d615a6d618f0ad49"
+   },
+   {
+    "id": "hirise_14_23435_6512",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6512/23435.png",
+    "sha256": "0bd6188d99443ec7f352ced3a91e09fc647462dd566e9019f30f700c09a361ce"
+   },
+   {
+    "id": "hirise_14_23432_6513",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6513/23432.png",
+    "sha256": "8102682636ab38e03c3b15e1beaa3eb8c9dd7fb365c35eabccf15cc1a32932dd"
+   },
+   {
+    "id": "hirise_14_23433_6513",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6513/23433.png",
+    "sha256": "56900051e486a35bb9f9c36f5986a64f6768df2b6151e1d9830ff004537c45b0"
+   },
+   {
+    "id": "hirise_14_23434_6513",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6513/23434.png",
+    "sha256": "32d376286d83b66c7766cd72e67b1eb94ba2b55785ea6cf27825dac81168bb78"
+   },
+   {
+    "id": "hirise_14_23435_6513",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6513/23435.png",
+    "sha256": "4f1d03beb8953bd28be0cf8249a3559fc31a616a9c385c7121f410599c9c6789"
+   },
+   {
+    "id": "hirise_14_23432_6514",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6514/23432.png",
+    "sha256": "e6d2950a3ae7727f2bd0eb21f978024c3c320d97febbeaa990804837ffaaba85"
+   },
+   {
+    "id": "hirise_14_23433_6514",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6514/23433.png",
+    "sha256": "c1babab97b906587efaa946f3ca63273c919c94c99872dfd6d0bb28d146a786f"
+   },
+   {
+    "id": "hirise_14_23434_6514",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6514/23434.png",
+    "sha256": "735e027de0e94cbfc70dbd71b8eb15f7b3846fef7ce86b32874ec84661fefbe3"
+   },
+   {
+    "id": "hirise_14_23435_6514",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/14/6514/23435.png",
+    "sha256": "dc37fe3120c4c493c86d352bf8f4e599b0ad164163849e41e479203b9410e9f1"
+   }
+  ]
+ },
+ {
+  "file": "curiosity-13.webp",
+  "hash": "d52bf835988d486a23103afcd27d24b40bf9e38362a0c980ac317c7f0864fc6f",
+  "inputs": [
+   {
+    "id": "curiosity_13_14445_4303",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4303/14445.png",
+    "sha256": "224534c57ae9ebbd97395fa20d3866cfe70196354d1b48b4d634e2ff1897e424"
+   },
+   {
+    "id": "curiosity_13_14446_4303",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4303/14446.png",
+    "sha256": "ed63b06079cbda6653ba3c3d6b206cc0128e0bd4f3ee332a74b7434aa332df91"
+   },
+   {
+    "id": "curiosity_13_14447_4303",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4303/14447.png",
+    "sha256": "49e5af34a4a7cacd90b3ba3d65ab7ea8c6c7af08ae842ce4ee7d21c5c85fe00c"
+   },
+   {
+    "id": "curiosity_13_14448_4303",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4303/14448.png",
+    "sha256": "49c003966db48c7b2354779f64264f968d15b3c11f4e85de3f4e580d598f34c2"
+   },
+   {
+    "id": "curiosity_13_14445_4304",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4304/14445.png",
+    "sha256": "e0413f11d9b2ddc2f0a94750411455f266a5a2a562ed8a3096e29ff0f9957d1a"
+   },
+   {
+    "id": "curiosity_13_14446_4304",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4304/14446.png",
+    "sha256": "81ee8ddeff43a2ceb42d84f9382f71910489be2186fd41cfae706aab7b9f1547"
+   },
+   {
+    "id": "curiosity_13_14447_4304",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4304/14447.png",
+    "sha256": "b5bfb8444818c2066c75eaf8f85bfda3d20f07b87b2bcb6135579d24192f042b"
+   },
+   {
+    "id": "curiosity_13_14448_4304",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4304/14448.png",
+    "sha256": "d16d173b6939eb6607454145f5258a3178a881c195e9ec7cd01ddb4450cb89bf"
+   },
+   {
+    "id": "curiosity_13_14445_4305",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4305/14445.png",
+    "sha256": "7f6c2896b66daecb503c016507aad4ebf13bd0aa22eb38e6f9fba30fac9f6855"
+   },
+   {
+    "id": "curiosity_13_14446_4305",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4305/14446.png",
+    "sha256": "613e90fddf53db245eecaf5abb5104297f0d3cb43d1f57092cacf27c2e2f514b"
+   },
+   {
+    "id": "curiosity_13_14447_4305",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4305/14447.png",
+    "sha256": "6c1d30c67c4fa3f81e68686267f02d1c0322713e0b24e23fe047a6ce596c39a8"
+   },
+   {
+    "id": "curiosity_13_14448_4305",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4305/14448.png",
+    "sha256": "eb52fdc485c192be67a541599601b1505ead6bbde1b8265cee649512dcb69d67"
+   },
+   {
+    "id": "curiosity_13_14445_4306",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4306/14445.png",
+    "sha256": "0d4099acbc46dea8a442fbc044cda94a689eb52ed275c5a42702bd4e2bac754d"
+   },
+   {
+    "id": "curiosity_13_14446_4306",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4306/14446.png",
+    "sha256": "ebdd4b37e893656fa89c657273bf871609a107bb6ece7285661d2b99f1d7f698"
+   },
+   {
+    "id": "curiosity_13_14447_4306",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4306/14447.png",
+    "sha256": "84bddbc8330a490cd9e481bd19fe05bbc44f185766338beed3e7b9a22be64e3d"
+   },
+   {
+    "id": "curiosity_13_14448_4306",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/13/4306/14448.png",
+    "sha256": "741754c7f3e695288aa6732fa201eb8acba8cbeab3c5544c148d3551a61b33b8"
+   }
+  ]
+ },
+ {
+  "file": "fuji-12.webp",
+  "hash": "7400e07847aca72a85e446fd05a4bb60fa53980570ce7868882dbcc17f146c63",
+  "inputs": [
+   {
+    "id": "earth_12_7251_1241",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1241/7251.jpg",
+    "sha256": "f3481a0ccaccd726e59596dde95cef4cf5ae123901d391dd2e87409e9e506058"
+   },
+   {
+    "id": "earth_12_7252_1241",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1241/7252.jpg",
+    "sha256": "56e124304f6402eb0e299c9a98c1f99232625abcb3776375a80be132c2e03bd7"
+   },
+   {
+    "id": "earth_12_7253_1241",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1241/7253.jpg",
+    "sha256": "b40d9470626b67c0faa5e111665697395358d9e8404dd3f8972a8f4f8980af2b"
+   },
+   {
+    "id": "earth_12_7254_1241",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1241/7254.jpg",
+    "sha256": "c939f52cc401bf0d8349bdd9e431d3e44c5f4caa7edf2583a434129b923aada6"
+   },
+   {
+    "id": "earth_12_7251_1242",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1242/7251.jpg",
+    "sha256": "7b0cb3379b73b225565fe8af19977bf5dac1188c816ce50df874e1044fcd1bc9"
+   },
+   {
+    "id": "earth_12_7252_1242",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1242/7252.jpg",
+    "sha256": "7e449c641d228563bad7cad7d96fac15b36026e5a491f7ba3f79f81c492d7d8d"
+   },
+   {
+    "id": "earth_12_7253_1242",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1242/7253.jpg",
+    "sha256": "f8644ecf61624730437d80a2069ee0dca60d58fc9b2cafa8fc6fa87559eb670e"
+   },
+   {
+    "id": "earth_12_7254_1242",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1242/7254.jpg",
+    "sha256": "96552d2309d5690ca92ee6cf7e21555b132a01cc96c78195048b0b44475d737b"
+   },
+   {
+    "id": "earth_12_7251_1243",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1243/7251.jpg",
+    "sha256": "8229d54d65815a513536ff3621fa5c533903ea5c72db0508f383a781c8ca27dc"
+   },
+   {
+    "id": "earth_12_7252_1243",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1243/7252.jpg",
+    "sha256": "c13722ea5eb8eafb95cbac231bc7d4ed346cc69871cc8c6dd7eac6a06b0bb2e3"
+   },
+   {
+    "id": "earth_12_7253_1243",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1243/7253.jpg",
+    "sha256": "7a4dd91635b491a0c23c87233e59e0dea2d0b5288dd895f325189858dcbf537b"
+   },
+   {
+    "id": "earth_12_7254_1243",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1243/7254.jpg",
+    "sha256": "37f661cdb9a3a49533066157d643bf45ccdb3c91ae03562edabfe62b9266df06"
+   },
+   {
+    "id": "earth_12_7251_1244",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1244/7251.jpg",
+    "sha256": "e00e1118c261cc2bbe0526442b3a3f4e8ed07efabb8db889672f64d8d72cdeb4"
+   },
+   {
+    "id": "earth_12_7252_1244",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1244/7252.jpg",
+    "sha256": "535765b1a0e0635c933accb8dca958255b309f33c88e90301bd86d03f8f38a0f"
+   },
+   {
+    "id": "earth_12_7253_1244",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1244/7253.jpg",
+    "sha256": "259c320313cc8831e967a96aca4650353f017df1631c163b56c87c5ccaf38f62"
+   },
+   {
+    "id": "earth_12_7254_1244",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1244/7254.jpg",
+    "sha256": "f997dbd8c0a2fc59d34d4760416509c77b6a530a2dfa6bd73a7067ff13f4dcde"
+   }
+  ]
+ },
+ {
+  "file": "grand-canyon-12.webp",
+  "hash": "8e43b59ca8f6e1b04b19fd42e41caf3232cde59bb5d2db733507971dfce76680",
+  "inputs": [
+   {
+    "id": "earth_12_1543_1224",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1224/1543.jpg",
+    "sha256": "57492af3b17e116102a03cba9c85a8b372b625b4467801d01623a9e810b20c7a"
+   },
+   {
+    "id": "earth_12_1544_1224",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1224/1544.jpg",
+    "sha256": "702bd63fa96bfc4792c1f55a5fccdead3d1dd2b78d2e3160afc00810bdd96a28"
+   },
+   {
+    "id": "earth_12_1545_1224",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1224/1545.jpg",
+    "sha256": "befc4acf9efe59ee3f0fa96a07b113f9bba4b78e5f9d4cfce607ce2b34d6a3e3"
+   },
+   {
+    "id": "earth_12_1546_1224",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1224/1546.jpg",
+    "sha256": "0e0ec9298e565dbd196115f0b5f3643ffcc3ab68082b1c10f1b7e9c3c5550e31"
+   },
+   {
+    "id": "earth_12_1543_1225",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1225/1543.jpg",
+    "sha256": "8b0a5307590594543b6c88789d6c30bf3a2ada62d19874d533f2168dc9d1acb6"
+   },
+   {
+    "id": "earth_12_1544_1225",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1225/1544.jpg",
+    "sha256": "d09892c94c1fa114d047e4652b2923ea4c1d203c683230ac2c4817fec2ee439c"
+   },
+   {
+    "id": "earth_12_1545_1225",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1225/1545.jpg",
+    "sha256": "d86c2ab0c3036184d13c27b9a0c5c9e2f3ee3cd4411098b20f445ab665acabe2"
+   },
+   {
+    "id": "earth_12_1546_1225",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1225/1546.jpg",
+    "sha256": "727f14380f11b8ad4bf2029b622d4ceb6ed54ba33b21448908291c8ecd566854"
+   },
+   {
+    "id": "earth_12_1543_1226",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1226/1543.jpg",
+    "sha256": "80322d5cd861dbd28d5cd73b853175e2f9abf0ffb272faaa5ea93430e92ae3a1"
+   },
+   {
+    "id": "earth_12_1544_1226",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1226/1544.jpg",
+    "sha256": "ea9c274295cb5a22eed7c379736b87f338c5cba4699ff15e5e9b35be751f3496"
+   },
+   {
+    "id": "earth_12_1545_1226",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1226/1545.jpg",
+    "sha256": "b94a3af0cc3dada56a7335a333a9b3c391ea6e01799cdc760a8cfbb8b16381bb"
+   },
+   {
+    "id": "earth_12_1546_1226",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1226/1546.jpg",
+    "sha256": "3549aed8cb1880ff350ac459f8c6acb4b3aac2a101d518e1a92b9c61ff2e28bb"
+   },
+   {
+    "id": "earth_12_1543_1227",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1227/1543.jpg",
+    "sha256": "a59d6fa7bc1b66a5fc56d861688d14cda3bf39a05e69dac9a7c3887f0280a321"
+   },
+   {
+    "id": "earth_12_1544_1227",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1227/1544.jpg",
+    "sha256": "a87f54c880797f6d51c6553b8c203f6d8de823c99f753092c8247dba95791ddc"
+   },
+   {
+    "id": "earth_12_1545_1227",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1227/1545.jpg",
+    "sha256": "ded96603a17ebf083fca61d6e4622282ffa66c73daa7203db5020b2707357922"
+   },
+   {
+    "id": "earth_12_1546_1227",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/12/1227/1546.jpg",
+    "sha256": "e3fbfe014461668672b9988859cea690cf48b6f5a54b2d29f6dd610ccb608754"
+   }
+  ]
+ },
+ {
+  "file": "sahara-11.webp",
+  "hash": "e8c15c6ad33f91eb4c71bf35ee3dfead89bac7adc96024d7be5f2a2d2d2e8488",
+  "inputs": [
+   {
+    "id": "earth_11_1916_782",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/782/1916.jpg",
+    "sha256": "2a30b8fadbe2d746e422c40e8ffceb17eb3ebd8045f718211447e14ed6fb9847"
+   },
+   {
+    "id": "earth_11_1917_782",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/782/1917.jpg",
+    "sha256": "681a359c43868bb43508429f083d28e1fe5b5fe605b60d68a567f7178f1a5242"
+   },
+   {
+    "id": "earth_11_1918_782",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/782/1918.jpg",
+    "sha256": "f4d9faa483939be328931da8d042ed404ea48259406a16cd3736853305018a76"
+   },
+   {
+    "id": "earth_11_1919_782",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/782/1919.jpg",
+    "sha256": "df29983fda4108ff8c45dbeed2074b74361577e91b3afb5ee3302b257883c3a8"
+   },
+   {
+    "id": "earth_11_1916_783",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/783/1916.jpg",
+    "sha256": "8314245a9a1ea156b9079b1231c6ac29f009d50fe061e437c05d03e56a1cc8b8"
+   },
+   {
+    "id": "earth_11_1917_783",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/783/1917.jpg",
+    "sha256": "3c37c824ee5f45a7813712871f297d6c0c7793e347818a77cb19a8e8d49c31fe"
+   },
+   {
+    "id": "earth_11_1918_783",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/783/1918.jpg",
+    "sha256": "e3ec1d75afc12893dc8da85082dc44a0d37eee5db2a17eec87dbb3c6a9a7e738"
+   },
+   {
+    "id": "earth_11_1919_783",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/783/1919.jpg",
+    "sha256": "d2820150bc7129ac26c3d97bc2a3f29cdfc310dca0070783c0e2397451399de5"
+   },
+   {
+    "id": "earth_11_1916_784",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/784/1916.jpg",
+    "sha256": "18664a1d63790a4470c3b366e8144630e2783adcb6420c9c8bf33e54af1a35c0"
+   },
+   {
+    "id": "earth_11_1917_784",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/784/1917.jpg",
+    "sha256": "0f3cd75fa2fcc9cee485ac704b0acf1f04691430bcfb0ba590ae1c2407c37216"
+   },
+   {
+    "id": "earth_11_1918_784",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/784/1918.jpg",
+    "sha256": "59b7387dd91ad17554e854df6329e60d33482a90f6111d5d45b892d1a711abbb"
+   },
+   {
+    "id": "earth_11_1919_784",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/784/1919.jpg",
+    "sha256": "c6b28b3b152c4a12d81988309322fe9e8dbab6aa4c658322d906ba3535da72d7"
+   },
+   {
+    "id": "earth_11_1916_785",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/785/1916.jpg",
+    "sha256": "3a662bcf4b0eaf548518c52ac676c080594afdf963b4ff2ecbea597fd1c3667a"
+   },
+   {
+    "id": "earth_11_1917_785",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/785/1917.jpg",
+    "sha256": "e46687d289b80238b20141ad29cbb5e5b68095c7d0bf7ae1da724c00743d627c"
+   },
+   {
+    "id": "earth_11_1918_785",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/785/1918.jpg",
+    "sha256": "42a2aaeca44582766337113c1e89b6b12a7cdd3621ef9bfecbb77d9af6d0223c"
+   },
+   {
+    "id": "earth_11_1919_785",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/11/785/1919.jpg",
+    "sha256": "81fb6c14e2dc618571277e08d145232b83330f5cef0139220ddd55e8d17976ab"
+   }
+  ]
+ },
+ {
+  "file": "tycho-peak-11.webp",
+  "hash": "7eedd093826f178a7e629ec7ac910f13e83800b1e154cfa2a8cf329138512611",
+  "inputs": [
+   {
+    "id": "tycho_11_1917_1515",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1515/1917.png",
+    "sha256": "9a3795383810dea22e305d6c4b007d69aa9b2e024258c09598d4fd3845276f62"
+   },
+   {
+    "id": "tycho_11_1918_1515",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1515/1918.png",
+    "sha256": "d5be8e7b5ec8ce65130700472268e98e4b0a077fb76069064218254d778adc8f"
+   },
+   {
+    "id": "tycho_11_1919_1515",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1515/1919.png",
+    "sha256": "178362c20c955048038f117bdcab781948eac41d34be9d5ed0cd57cf48879791"
+   },
+   {
+    "id": "tycho_11_1920_1515",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1515/1920.png",
+    "sha256": "e6696bc78aa3441d5625105e606618c37fc18a9bd6751bd7ef7d05040a25af4a"
+   },
+   {
+    "id": "tycho_11_1917_1516",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1516/1917.png",
+    "sha256": "5ec000bd09160f9a290b4ad28a3779f3dc103b070aa25b1604060ad09eab3fcb"
+   },
+   {
+    "id": "tycho_11_1918_1516",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1516/1918.png",
+    "sha256": "0e2afc90edd21dd9b2587a083fa950cb8008190bd9cff7d3e257f019fcd0c71a"
+   },
+   {
+    "id": "tycho_11_1919_1516",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1516/1919.png",
+    "sha256": "e7d62e661d6539bed2e0f0d548806dc8ae03aea41149bc8324b977b3c47ee0ca"
+   },
+   {
+    "id": "tycho_11_1920_1516",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1516/1920.png",
+    "sha256": "80dac19cdc76f34343a807296aad030532ec6d0d047624e5a2b55e536a599fd7"
+   },
+   {
+    "id": "tycho_11_1917_1517",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1517/1917.png",
+    "sha256": "c591e78970ca71e156eeadd984b4a544300ef332a2b10aeaaa881eb998de82e3"
+   },
+   {
+    "id": "tycho_11_1918_1517",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1517/1918.png",
+    "sha256": "5da03c828b97e87de9c5e4c6bc62f249c56f120c94bdc0f81dc7b19586699f28"
+   },
+   {
+    "id": "tycho_11_1919_1517",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1517/1919.png",
+    "sha256": "1bbb92891268ee94f603484df0e56cdfe34893e306881197a56a686ff6b3b1e5"
+   },
+   {
+    "id": "tycho_11_1920_1517",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1517/1920.png",
+    "sha256": "61a234dacb1116c76a52dcc87027c26b225d6a3e1161fdecdfc10845993e8ea0"
+   },
+   {
+    "id": "tycho_11_1917_1518",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1518/1917.png",
+    "sha256": "6d1147d2f50576906b3d92e7f9286eab21f69f9e46480e59ea51dc8d17fc3677"
+   },
+   {
+    "id": "tycho_11_1918_1518",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1518/1918.png",
+    "sha256": "9cd510f00b44b05629c7cf6905d7962aff41fc7358aeda45aa2e1cbd8a10f088"
+   },
+   {
+    "id": "tycho_11_1919_1518",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1518/1919.png",
+    "sha256": "0f8645cda0c42dbb6850c05142c34e958507fcc63599171e39830483c3efd584"
+   },
+   {
+    "id": "tycho_11_1920_1518",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/11/1518/1920.png",
+    "sha256": "1bbd5ec24a3eb1a363da590ca2dc7a2fffd9451b60768ef24286044be8dc404a"
+   }
+  ]
+ },
+ {
+  "file": "jezero-11.webp",
+  "hash": "faa9fc3a64c9167cfdf855a16109d1241e19a9d387a7565214f966e3729120cb",
+  "inputs": [
+   {
+    "id": "hirise_11_2927_812",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/812/2927.png",
+    "sha256": "a83c043f4e2212f9aeff57bbb3bb4b548895bd741814340b679cd5b80bb972b6"
+   },
+   {
+    "id": "hirise_11_2928_812",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/812/2928.png",
+    "sha256": "c9aa4bb67351c367376a3615ddd6e1d2b1eda37c533d7438ceaa690e0b32dccf"
+   },
+   {
+    "id": "hirise_11_2929_812",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/812/2929.png",
+    "sha256": "8f93c799cbbea857adbe2885a833f8ec0b2b542aec6f74032c2ef0735034c326"
+   },
+   {
+    "id": "hirise_11_2930_812",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/812/2930.png",
+    "sha256": "2aecb50ab369e410e0e0973d2ee6fa9f08cbc940510d9dbc7f541fcfa73812c1"
+   },
+   {
+    "id": "hirise_11_2927_813",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/813/2927.png",
+    "sha256": "d2b822261578dbe29650e0c5389373927de379bd7cd8289d4b07b6cec71167a8"
+   },
+   {
+    "id": "hirise_11_2928_813",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/813/2928.png",
+    "sha256": "d32f9c70fd3e2a50a9a6d05e9cff7c6a6a7349cbf154e52dcd49fa43825e6ac5"
+   },
+   {
+    "id": "hirise_11_2929_813",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/813/2929.png",
+    "sha256": "9ff9f1a9395933b9b4d7c5002c8b93022d3370565110c10a59bca40f47346f03"
+   },
+   {
+    "id": "hirise_11_2930_813",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/813/2930.png",
+    "sha256": "0a4325cd204b57fcc14363e3b163146d574d2ff2a12bdf2e95eb1ab42c2b7c5a"
+   },
+   {
+    "id": "hirise_11_2927_814",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/814/2927.png",
+    "sha256": "0228aa0299f1103442984d1b90e7c13b0021987270e4ea44f4dd0920d7674362"
+   },
+   {
+    "id": "hirise_11_2928_814",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/814/2928.png",
+    "sha256": "9e07fc91129f7e179a0499bc0246855420ec00d0ab4ac0df264b8c5c9341d2f3"
+   },
+   {
+    "id": "hirise_11_2929_814",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/814/2929.png",
+    "sha256": "582abecc23582018afd259166323252ed597f78867ddbad14c5610ff9cc6e2f2"
+   },
+   {
+    "id": "hirise_11_2930_814",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/814/2930.png",
+    "sha256": "d5e90f77efd91f4466272047c12709c8c0a870a2997742877527426c62abe177"
+   },
+   {
+    "id": "hirise_11_2927_815",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/815/2927.png",
+    "sha256": "9e4ca44ff13ff7fc6bd7c8fa524e8165974364889876e15a1824d80aa9ee6b0d"
+   },
+   {
+    "id": "hirise_11_2928_815",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/815/2928.png",
+    "sha256": "75c3537bd023f61c053877ab76926cb6539358f267b6a50a6653e5dde91e3ac1"
+   },
+   {
+    "id": "hirise_11_2929_815",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/815/2929.png",
+    "sha256": "cc19f3bfebd10239aa2cddc01f2c080590361f2a22ee376eec37409c714468f5"
+   },
+   {
+    "id": "hirise_11_2930_815",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first_dd/1.0.0/default/default028mm/11/815/2930.png",
+    "sha256": "f2fe8cc3ad3fc5d83066397430e3e6fc9d2ec0d896207e45effd7fabd0bea997"
+   }
+  ]
+ },
+ {
+  "file": "tenzing-5.webp",
+  "hash": "9aa665c48f78a1e9cc63f446652d806a5241c8126f479ff661b2d59e8dac7382",
+  "inputs": [
+   {
+    "id": "pluto_5_62_17",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=168.75,-11.25,174.375,-5.625&WIDTH=512&HEIGHT=512",
+    "sha256": "02e150c7cb77ca953d4247a8445666be82959d2aef2c91a2557ce31858f4a8dc"
+   },
+   {
+    "id": "pluto_5_63_17",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=174.375,-11.25,180,-5.625&WIDTH=512&HEIGHT=512",
+    "sha256": "6ccd8122866ae627f82c5953460f3401bbc1973fec712846b0fbaf6fc7369ea5"
+   },
+   {
+    "id": "pluto_5_64_17",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=180,-11.25,185.625,-5.625&WIDTH=512&HEIGHT=512",
+    "sha256": "a01c0e23a06eec14b83b88448b031b180bff50eca42291a792d8bc046cd3e386"
+   },
+   {
+    "id": "pluto_5_65_17",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=185.625,-11.25,191.25,-5.625&WIDTH=512&HEIGHT=512",
+    "sha256": "f1f62ddf28894758c7365b0b853ea6c14405962eb83502a90b8c451c1c2284dc"
+   },
+   {
+    "id": "pluto_5_62_18",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=168.75,-16.875,174.375,-11.25&WIDTH=512&HEIGHT=512",
+    "sha256": "011094923d0034fdb2de550549d2ba18c9d3d6399445ad66719f7764a358c544"
+   },
+   {
+    "id": "pluto_5_63_18",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=174.375,-16.875,180,-11.25&WIDTH=512&HEIGHT=512",
+    "sha256": "22c86c5f3cd8ccca5744b3bfbed72ac69caf258844f0509fd59201712108860b"
+   },
+   {
+    "id": "pluto_5_64_18",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=180,-16.875,185.625,-11.25&WIDTH=512&HEIGHT=512",
+    "sha256": "ac0f3244b00f0774d1066148ceef48fb9fadbfff22c066f0d3b68828b261b76d"
+   },
+   {
+    "id": "pluto_5_65_18",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=185.625,-16.875,191.25,-11.25&WIDTH=512&HEIGHT=512",
+    "sha256": "b8304504596a0bb3df90be819bebbf57f04b3e31be95371c3970c3cd1aa9d913"
+   },
+   {
+    "id": "pluto_5_62_19",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=168.75,-22.5,174.375,-16.875&WIDTH=512&HEIGHT=512",
+    "sha256": "44f2a871a6517dcc74b4912fd7d24ea88fc45dc4548f1d31f87099fdfcc6251a"
+   },
+   {
+    "id": "pluto_5_63_19",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=174.375,-22.5,180,-16.875&WIDTH=512&HEIGHT=512",
+    "sha256": "778cdf33b0e8b7d55dc8bcda00bee8a5ea16acc82ac9d80853cfb72e07616f37"
+   },
+   {
+    "id": "pluto_5_64_19",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=180,-22.5,185.625,-16.875&WIDTH=512&HEIGHT=512",
+    "sha256": "7f2c5107b09d7c231fc5f82dd14834cca1861fdc7a8d1b4f9ae574346c190944"
+   },
+   {
+    "id": "pluto_5_65_19",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=185.625,-22.5,191.25,-16.875&WIDTH=512&HEIGHT=512",
+    "sha256": "b7f8edd0a298a71925603f9009c4d1f80ce1500d22652d1f4d584db5b6d30283"
+   },
+   {
+    "id": "pluto_5_62_20",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=168.75,-28.125,174.375,-22.5&WIDTH=512&HEIGHT=512",
+    "sha256": "a7284bf50acaa8d731c3e3cd2771205d06f1976e7a8b965ab6f74722a6a8c181"
+   },
+   {
+    "id": "pluto_5_63_20",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=174.375,-28.125,180,-22.5&WIDTH=512&HEIGHT=512",
+    "sha256": "33685e5b384e1f89e7eb7a2055b0812a7ae6b77459da6d7bb8f9c22c98c4fd8d"
+   },
+   {
+    "id": "pluto_5_64_20",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=180,-28.125,185.625,-22.5&WIDTH=512&HEIGHT=512",
+    "sha256": "4df8b5b3621942e78c624602bd5e71fd7b39d79a46b16adddad83053bf8ec204"
+   },
+   {
+    "id": "pluto_5_65_20",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=185.625,-28.125,191.25,-22.5&WIDTH=512&HEIGHT=512",
+    "sha256": "f62191db4c29515721d019091ece1759cd76fbcc7cec988c023137fb597787ce"
+   }
+  ]
+ },
+ {
+  "file": "everest-5.webp",
+  "hash": "53a85ae494f9c0f2f9bcdf3805a3f2032bbb13eafc5fba64fcf359957c62dac2",
+  "inputs": [
+   {
+    "id": "earth_5_45_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/45.jpg",
+    "sha256": "688e3d76919e0305ff8df1dcf6beb1cd9a0afb3b2468b7b7df3a675505dce276"
+   },
+   {
+    "id": "earth_5_46_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/46.jpg",
+    "sha256": "c0a3c6e2f9b4b9bc3ceba85fd6b3b9323154fb2601ffa3a91ba6c495ab3df99d"
+   },
+   {
+    "id": "earth_5_47_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/47.jpg",
+    "sha256": "3b2eebdd7f714d3578c09059298d7ae70de1ca0ca0af1b0aa1415ce3aa99cb29"
+   },
+   {
+    "id": "earth_5_48_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/48.jpg",
+    "sha256": "4d8a076a8b8cc566f34edfdce26c24df8a5dd3ff0fdd0b15416278f1a1760eb3"
+   },
+   {
+    "id": "earth_5_45_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/45.jpg",
+    "sha256": "9148e093c784292d85fcf899d91dc977101b86701be8b7019cbc28d59782f23f"
+   },
+   {
+    "id": "earth_5_46_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/46.jpg",
+    "sha256": "02d81a7f765c56004b2e3fcba8be8275a9f1bf33b7273972ac3b246717b515f9"
+   },
+   {
+    "id": "earth_5_47_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/47.jpg",
+    "sha256": "4218462f72874230ae0befdaeaffc9243729232f0b2d6749814435959e2b2d81"
+   },
+   {
+    "id": "earth_5_48_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/48.jpg",
+    "sha256": "32424278cd371cf311cb56dc18bcc33bf349efdbf03740079d9b1a233d9984c7"
+   },
+   {
+    "id": "earth_5_45_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/45.jpg",
+    "sha256": "9067ae42627c25b537e64c9c656b3a5413e46bb3e19f5448e4f125fa094daa13"
+   },
+   {
+    "id": "earth_5_46_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/46.jpg",
+    "sha256": "f3b72e35956afad3d5b71952e5b2f75d24248c475b9824ecb7629ac8a7f337c2"
+   },
+   {
+    "id": "earth_5_47_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/47.jpg",
+    "sha256": "26f3dc8d38dd88ca7ba17b9905909629477257bb2df32171156cc9a9551706a1"
+   },
+   {
+    "id": "earth_5_48_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/48.jpg",
+    "sha256": "bffc99ea267fa5bea2e3b63dcc33c83d1acf0640b921a9ea87cff4bcd5b8ea6d"
+   },
+   {
+    "id": "earth_5_45_12",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/12/45.jpg",
+    "sha256": "a21dfe126b12b29d08c603ea62a3a2f97a6ed01bcca9d725aa4f1fdbea7dbec8"
+   },
+   {
+    "id": "earth_5_46_12",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/12/46.jpg",
+    "sha256": "bac7f53926b9654ff8e8ac33018277e417d46baebbd4430dec3a3f3919bc7102"
+   },
+   {
+    "id": "earth_5_47_12",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/12/47.jpg",
+    "sha256": "dfb09ed51f76104c436e966b5f1465f957fce9951c6095cd3ac28d0d89f52fbf"
+   },
+   {
+    "id": "earth_5_48_12",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/12/48.jpg",
+    "sha256": "22064c341d472965530fff7b5b3bccd420f555ee1c1a8adf170ecd2f972bc8e6"
+   }
+  ]
+ },
+ {
+  "file": "fuji-6.webp",
+  "hash": "1402be467f778de0035a105213a0cc132f605a7e6f8772a0a2f9fcadd32da890",
+  "inputs": [
+   {
+    "id": "earth_6_111_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/111.jpg",
+    "sha256": "8f9bfbb234615e82aa750700705343045fba6a2686cbba76df405cabb92af98c"
+   },
+   {
+    "id": "earth_6_112_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/112.jpg",
+    "sha256": "f28c2415205dd48c49dda43040bcb05a222cbfa056144f5ccafd78d61979a27e"
+   },
+   {
+    "id": "earth_6_113_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/113.jpg",
+    "sha256": "fb802e18ff5593db47ed8b9ebe21219afa6f3f9ca72721325ea44ffcd34442e3"
+   },
+   {
+    "id": "earth_6_114_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/114.jpg",
+    "sha256": "399c17f2a0c64f69c5be67d7f6f99394e7d29b0c5a111976c6b1dafc3907d37b"
+   },
+   {
+    "id": "earth_6_111_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/111.jpg",
+    "sha256": "376418a8cae45e62b8c48adca7e6eaf2919ca347891a16616d1efffdae6aa54b"
+   },
+   {
+    "id": "earth_6_112_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/112.jpg",
+    "sha256": "f0fa092c87b8efdc5d64d2bb3ef222c074cb621e322bdc669ad2712ba9d62376"
+   },
+   {
+    "id": "earth_6_113_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/113.jpg",
+    "sha256": "6ad48bbb02cbb516b6e30170fed4d054d1b13f1514f9ed8e64232ebf2eb8614a"
+   },
+   {
+    "id": "earth_6_114_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/114.jpg",
+    "sha256": "19b96528601fa0d38aaa825ee69fdf3f0707318fa90930004e838c00eaf69b01"
+   },
+   {
+    "id": "earth_6_111_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/111.jpg",
+    "sha256": "900118c6abab5b8ae67257b3b1b5029a5cc29ca43126af20bdcdd3720c5423dd"
+   },
+   {
+    "id": "earth_6_112_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/112.jpg",
+    "sha256": "55a6a007edf2e7f035e22ebefba39b76d58de300497749382dc6d92bad055287"
+   },
+   {
+    "id": "earth_6_113_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/113.jpg",
+    "sha256": "988bdc445f5af232bf6bb745c169c1b4348d2607cc35d3201760e781cf021ca4"
+   },
+   {
+    "id": "earth_6_114_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/114.jpg",
+    "sha256": "b24d5eac4997fb3f07d9039a57df0bc7cb6cac9f2abbc8ffb9b96e84a90e2744"
+   },
+   {
+    "id": "earth_6_111_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/111.jpg",
+    "sha256": "84a802744f95c71b9e8e3ebf9710a2fc2fb24f0693f3c34214bcfc7a3483ec6a"
+   },
+   {
+    "id": "earth_6_112_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/112.jpg",
+    "sha256": "42d5e6c8afd7c5dc7b4321724fc5e4f66fc6c1e210ae02693f442cec639517c8"
+   },
+   {
+    "id": "earth_6_113_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/113.jpg",
+    "sha256": "cf76141b3cc132014c532155e3ece1ded66eaacbfd23781b0f2f5033c68edd01"
+   },
+   {
+    "id": "earth_6_114_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/114.jpg",
+    "sha256": "bd718531a701c1541f707afc72bd0a1e6ac48532750b013060d30bbaa718a894"
+   }
+  ]
+ },
+ {
+  "file": "shanghai-5.webp",
+  "hash": "a8ae33a4729d919b95ebfac1027acacbc0bc220ef4eee978cfc5db3c38c42472",
+  "inputs": [
+   {
+    "id": "earth_5_52_8",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/8/52.jpg",
+    "sha256": "8e99004c2506e77ab66889b06a0f9ac9b76fa0ef98ac3f4f8d15b673d20b9e1e"
+   },
+   {
+    "id": "earth_5_53_8",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/8/53.jpg",
+    "sha256": "65fb8f7a98b278c835742fc5bd64744f71cac84ebb7540a1f2866bd57cbdcb25"
+   },
+   {
+    "id": "earth_5_54_8",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/8/54.jpg",
+    "sha256": "39eb03900fc7ab278b6a5176cbc316594ce687b18e19a5234388598fe048d1bf"
+   },
+   {
+    "id": "earth_5_55_8",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/8/55.jpg",
+    "sha256": "ad1f69e72bcf826aae274ae550e0f4aed28f36c3f508011799949452f594cde5"
+   },
+   {
+    "id": "earth_5_52_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/52.jpg",
+    "sha256": "51f433f3422ab5103fc408811d166f956324368b2bd19458529f9879e0e36530"
+   },
+   {
+    "id": "earth_5_53_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/53.jpg",
+    "sha256": "1c367296c7e009c3c269b11dc7fbfbe7b7ba109ad1a135169dcf89c7e131878c"
+   },
+   {
+    "id": "earth_5_54_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/54.jpg",
+    "sha256": "63602cc7f49871337f8d26307294b2fb867d6c70ab086a5b7334b9ebb844f8f3"
+   },
+   {
+    "id": "earth_5_55_9",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/9/55.jpg",
+    "sha256": "5168f37b299b7677c3d9a2701dfc32223f2325ea09913f0d67de5be693d9031e"
+   },
+   {
+    "id": "earth_5_52_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/52.jpg",
+    "sha256": "593c10d826fde2a4a0594c2c5388cffe4565d3ec5975267284cbd95801665ff2"
+   },
+   {
+    "id": "earth_5_53_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/53.jpg",
+    "sha256": "bf5864c2d12b7ba10b4f5dca23f01109b8b9ad32f7422d424a2f65b7ab27a278"
+   },
+   {
+    "id": "earth_5_54_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/54.jpg",
+    "sha256": "e6fa572759bf8600368d1913e6c01238722c4ba4f05b1d77524c29b440c2b93b"
+   },
+   {
+    "id": "earth_5_55_10",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/10/55.jpg",
+    "sha256": "d57427761e8dc0c25445ff09f230a6e4f12f014409ab25aa96fb4ba371e98eb9"
+   },
+   {
+    "id": "earth_5_52_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/52.jpg",
+    "sha256": "5aec118e0c54c64046d0422071caac3a84cc87f626602a18b15e82fe14810e70"
+   },
+   {
+    "id": "earth_5_53_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/53.jpg",
+    "sha256": "74ec9481059e16de84c8155594bb37f4803c3b88488baf20e7a133cfc248af71"
+   },
+   {
+    "id": "earth_5_54_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/54.jpg",
+    "sha256": "a6087240ce7d9f519e352c2179dcf43664178d3ef06dbd525db4d5f3bf6882d9"
+   },
+   {
+    "id": "earth_5_55_11",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/5/11/55.jpg",
+    "sha256": "28ca69a18df3b5cc3d13242dfe9e2b21e968408e151cb4a79c9b9bc15049139a"
+   }
+  ]
+ },
+ {
+  "file": "rio-6.webp",
+  "hash": "38b5f6d5241f456925653279b814f110b4ee1d11b6c70581e781d0cc70b8ad6b",
+  "inputs": [
+   {
+    "id": "earth_6_47_38",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/38/47.jpg",
+    "sha256": "040a8e65917eef0b0d7c8fa82e5df786fe8dcb17317466ee3c740536ba656a23"
+   },
+   {
+    "id": "earth_6_48_38",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/38/48.jpg",
+    "sha256": "ea25e442e275088e0b85614a432b19983e7bb20124a3c29cfc077c8f5ddff5cb"
+   },
+   {
+    "id": "earth_6_49_38",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/38/49.jpg",
+    "sha256": "aa3d9030269a7d588f8d8cbdb56e002634bcbc3e2e07ac6b49808b8ba9846766"
+   },
+   {
+    "id": "earth_6_50_38",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/38/50.jpg",
+    "sha256": "453d25899217ac40fb143d2ffad76fb426f4238908daa980a9095a40836dec97"
+   },
+   {
+    "id": "earth_6_47_39",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/39/47.jpg",
+    "sha256": "1506fadbfe70c13aad02d7887508c0a5ff43cce55db9c4e0f0a4a74b14ddf525"
+   },
+   {
+    "id": "earth_6_48_39",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/39/48.jpg",
+    "sha256": "f43c6d48cde949a67acce14bcdd6d2dcf3b2fc0f70492dadb537af43eb106aa6"
+   },
+   {
+    "id": "earth_6_49_39",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/39/49.jpg",
+    "sha256": "e23265fb19df14fca568e142467111606176edd6dc1e5ec6110104f017337bb0"
+   },
+   {
+    "id": "earth_6_50_39",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/39/50.jpg",
+    "sha256": "d405673feebc632ce8bdcbeb25f6437ddbd8fe54724ae0d3cb8572def0776ccd"
+   },
+   {
+    "id": "earth_6_47_40",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/40/47.jpg",
+    "sha256": "19c71f040073549b77299c60331a34572d7faf1759e847e1632a8274df7b1f80"
+   },
+   {
+    "id": "earth_6_48_40",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/40/48.jpg",
+    "sha256": "2b14df976bd9c1550a207b240b5f9c15144cda75a6cda2ffb3a837ffeae0f829"
+   },
+   {
+    "id": "earth_6_49_40",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/40/49.jpg",
+    "sha256": "fef3aa57d972028af958c9b3a104770c3229f79237e45db7b491413cd3707360"
+   },
+   {
+    "id": "earth_6_50_40",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/40/50.jpg",
+    "sha256": "8b77a15b0a1c28b16faf42681ae97074e033167225a24cb91b82dd18cfba413d"
+   },
+   {
+    "id": "earth_6_47_41",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/41/47.jpg",
+    "sha256": "f7a873ff3d73bf7a4515a5dee1a3613e58ce38abca79385234d0b70667492d50"
+   },
+   {
+    "id": "earth_6_48_41",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/41/48.jpg",
+    "sha256": "878a3d7564f791bc5c2721d93664f14c87d0828fa4bac811d4000a74378f07a7"
+   },
+   {
+    "id": "earth_6_49_41",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/41/49.jpg",
+    "sha256": "32a6bab260721bfef76c02fb3b4b1efbc77df798493c71e177a637ba4374fe80"
+   },
+   {
+    "id": "earth_6_50_41",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/41/50.jpg",
+    "sha256": "0ff99569b7d0bb0e2294cf7c076cfdf75f70314cd0b9b16a036cd194f413c2fa"
+   }
+  ]
+ },
+ {
+  "file": "sydney-6.webp",
+  "hash": "1926e55144886ee17a2586f4b297db97bc79ecd9fe843e6209366398dd5f2ce2",
+  "inputs": [
+   {
+    "id": "earth_6_116_42",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/42/116.jpg",
+    "sha256": "a8914876c0f9f6d7c814fe9c64600420b3f462d84df4f787c15ba1012b65685c"
+   },
+   {
+    "id": "earth_6_117_42",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/42/117.jpg",
+    "sha256": "554e2107a886df779a8ba901d20cbde1628aae44e29366cf52c92830c0a33b44"
+   },
+   {
+    "id": "earth_6_118_42",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/42/118.jpg",
+    "sha256": "d7db34e681f8a6e9594d38477fa2fd07fecb98ac9d776312e268799ba1c4ac41"
+   },
+   {
+    "id": "earth_6_119_42",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/42/119.jpg",
+    "sha256": "4c65d2416ea8c498c2bf5ba63af6c4080d8dfd415ea12cdb50dd5f8f174954a1"
+   },
+   {
+    "id": "earth_6_116_43",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/43/116.jpg",
+    "sha256": "e93dde2f692b98ca564673337bb0c591d2f368ee54f89f24424c4a072ebaf339"
+   },
+   {
+    "id": "earth_6_117_43",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/43/117.jpg",
+    "sha256": "5a40e19b39f0681304db2d7402a22b9881f4f3d14dc698f712b1f1bd1daf01df"
+   },
+   {
+    "id": "earth_6_118_43",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/43/118.jpg",
+    "sha256": "54b19ba4911a46c174780f8f4f768af9d768373dc6b9db17f717aa48cb0436ac"
+   },
+   {
+    "id": "earth_6_119_43",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/43/119.jpg",
+    "sha256": "ad64b412095db4350ce2410b773d7193f226c99e93fc975f6711c5c511c2baee"
+   },
+   {
+    "id": "earth_6_116_44",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/44/116.jpg",
+    "sha256": "f5a0e9d14be7480bd051285aa26e72f95ea173834be1090387a63a041831c263"
+   },
+   {
+    "id": "earth_6_117_44",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/44/117.jpg",
+    "sha256": "081baf474dfed5422a0e3944631b8bf57f5f9a6d80844262fdf5850de59d7da0"
+   },
+   {
+    "id": "earth_6_118_44",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/44/118.jpg",
+    "sha256": "6173364126ebe2e64aeffd729f397ce58c79e2b876a08619d73cb455aa158232"
+   },
+   {
+    "id": "earth_6_119_44",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/44/119.jpg",
+    "sha256": "22b26ff4605c788e62f66ab792d67679e2ae5fc055d764a74f8de2ce392749f3"
+   },
+   {
+    "id": "earth_6_116_45",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/45/116.jpg",
+    "sha256": "3d73b7b894aaef0a66baf7e17497828e57efe6b6f36dce65b2bdd0e2878364cc"
+   },
+   {
+    "id": "earth_6_117_45",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/45/117.jpg",
+    "sha256": "21a100ecfd576748f1f94342e36a8a6e9aae77737e8266c487e6103e919b7c0c"
+   },
+   {
+    "id": "earth_6_118_45",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/45/118.jpg",
+    "sha256": "0597b85a7ab43c23bf9be16199c221e92b5f827f5fbae11c90f695df717bccf7"
+   },
+   {
+    "id": "earth_6_119_45",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/45/119.jpg",
+    "sha256": "f4c8c33639eeb38ecb682d0e5d289db8d496af402dbe6663cdec18458d41e32c"
+   }
+  ]
+ },
+ {
+  "file": "grand-canyon-6.webp",
+  "hash": "033d355b757458efc1d51ee501f7995673f6040d5b09b8f101a4d807809613e1",
+  "inputs": [
+   {
+    "id": "earth_6_22_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/22.jpg",
+    "sha256": "37db70b38ede749d03a53581f7ced2e717ac4a20334034c23c350f3be66db3f5"
+   },
+   {
+    "id": "earth_6_23_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/23.jpg",
+    "sha256": "da90dff2bda9b8f36381efe377467c39b168b45fdf748bfbefa9b5d6641c497f"
+   },
+   {
+    "id": "earth_6_24_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/24.jpg",
+    "sha256": "bb3b39e51069a7ca560d3d68cb6aeb008efe8989a4819f5c5244474e3a780bfc"
+   },
+   {
+    "id": "earth_6_25_17",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/17/25.jpg",
+    "sha256": "b2cce180e4b6a925c04a5c53002ed72cf83dfe1cf17472de8953ec8ab33bd396"
+   },
+   {
+    "id": "earth_6_22_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/22.jpg",
+    "sha256": "9c279e9aac2d09c7261e7a0595e9835786ee26f01071a8439556c0a055a7c502"
+   },
+   {
+    "id": "earth_6_23_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/23.jpg",
+    "sha256": "c110c161d5ada61154e3f4cfc00246d37e331f84753ccb928a597e2fb5e4c4c0"
+   },
+   {
+    "id": "earth_6_24_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/24.jpg",
+    "sha256": "c14694f635075378c1d7c57a7d190421e6d5444171757e388c375664a8766dee"
+   },
+   {
+    "id": "earth_6_25_18",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/18/25.jpg",
+    "sha256": "958ba0886e21383687ff6680f82fa73b63610f93ff3b7db271105e069723d5e3"
+   },
+   {
+    "id": "earth_6_22_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/22.jpg",
+    "sha256": "4c2ffb7c8bb33cc1f360ec4fd446484b2edb1b9794454e7e40b36a5fcf025795"
+   },
+   {
+    "id": "earth_6_23_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/23.jpg",
+    "sha256": "340820b05bce4fe8f4191b0cf41cf37d4c761c1f707d07bab3f7a13ed9b03a24"
+   },
+   {
+    "id": "earth_6_24_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/24.jpg",
+    "sha256": "34ae0a53431ce3372f2660bae3fb4f623a55113271ddc30fd2f048eb7817d698"
+   },
+   {
+    "id": "earth_6_25_19",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/19/25.jpg",
+    "sha256": "26b2f9b1e722333ba0af5b81dc7159db460b828f8c6519d04d661a8e447e75cf"
+   },
+   {
+    "id": "earth_6_22_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/22.jpg",
+    "sha256": "54c01f8f5bcf9cd2516697513a5184317961b413c818e531c030881d930b17f4"
+   },
+   {
+    "id": "earth_6_23_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/23.jpg",
+    "sha256": "e17d655ab46ea236644cfb11b5a0492748d6ef474e0990914355193c24245e44"
+   },
+   {
+    "id": "earth_6_24_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/24.jpg",
+    "sha256": "2eb31699498794568b0e89096f860c85ad5bc718da1642341d4f0b5d9b3dfc10"
+   },
+   {
+    "id": "earth_6_25_20",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/20/25.jpg",
+    "sha256": "a795df12d848c16d60c88035df7a2daffb76aa23668aef1ffd291e2a17b4498f"
+   }
+  ]
+ },
+ {
+  "file": "sahara-6.webp",
+  "hash": "cf7d60e4cbd636bb2dd71e071e6ee9427b5dce37489d0953edb1b91a3f726805",
+  "inputs": [
+   {
+    "id": "earth_6_58_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/58.jpg",
+    "sha256": "6f97c49bea3dbc867455c30c8a8889f638e118d92be96d4edcc1fa6ab79c63ac"
+   },
+   {
+    "id": "earth_6_59_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/59.jpg",
+    "sha256": "485ffd7c98814932a702dfceb4d8e086f8356f12501946b9a65c6281dd0c3879"
+   },
+   {
+    "id": "earth_6_60_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/60.jpg",
+    "sha256": "374346c97a1d6eb423caba5e356512972f1ebfbe78bdb3ccd29d5ae2df8c3f82"
+   },
+   {
+    "id": "earth_6_61_22",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/22/61.jpg",
+    "sha256": "bd9e30ee27e8537af3f20c6a90df1c60ed2b41ba2a01f1937385e2f533f9fcef"
+   },
+   {
+    "id": "earth_6_58_23",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/23/58.jpg",
+    "sha256": "fe9e9ac725d93ca384f5b837295af71c31f897e355e2c51cd7c800dec8d02445"
+   },
+   {
+    "id": "earth_6_59_23",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/23/59.jpg",
+    "sha256": "8cdcd5ee754ca247b3d1965f815f68a28b61855c519d2b671c64d678332b0e17"
+   },
+   {
+    "id": "earth_6_60_23",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/23/60.jpg",
+    "sha256": "2099bd2f512371df63264f334f855b75d452e6c52acc4a2f9d56bd4908ad0453"
+   },
+   {
+    "id": "earth_6_61_23",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/23/61.jpg",
+    "sha256": "73b49379c34214ccd12adb6af2d2f94b3b4db6aac6a8e407923991c0878820b1"
+   },
+   {
+    "id": "earth_6_58_24",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/24/58.jpg",
+    "sha256": "f01814b8a4160308302eab025765e9ad533da49de26434fe6ac3bb6bfc22916d"
+   },
+   {
+    "id": "earth_6_59_24",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/24/59.jpg",
+    "sha256": "6a8f541b9a9914a9eb19a841dc5daa3adb88c8ad91d3415be61dfc91c0d62458"
+   },
+   {
+    "id": "earth_6_60_24",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/24/60.jpg",
+    "sha256": "d8dcc250e76c26630dbb230a5510c9863df2d5e19b2dd792f1fff3a556bd8133"
+   },
+   {
+    "id": "earth_6_61_24",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/24/61.jpg",
+    "sha256": "1169965c45b0f30c359b80c421a072c433bd35ed81e3862485d37e7e8a247f7d"
+   },
+   {
+    "id": "earth_6_58_25",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/25/58.jpg",
+    "sha256": "6fa010cec6d3c72d00b395e2c06fdb1d1a209dda4a8969918e66f7f6a532071a"
+   },
+   {
+    "id": "earth_6_59_25",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/25/59.jpg",
+    "sha256": "bdc6d8f83b75ae261eee8ffaef2198082132ed2c59f8ef01936dc83738e8b8e9"
+   },
+   {
+    "id": "earth_6_60_25",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/25/60.jpg",
+    "sha256": "213ffa00d8c1ea47f900ee70bf4c88fb346f84c963be09e110890f9f30af30c0"
+   },
+   {
+    "id": "earth_6_61_25",
+    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless/default/WGS84/6/25/61.jpg",
+    "sha256": "4d488ceb3a09a4b1ebda60f6867454fe518267b12b828f3f9f56107b30e0f56b"
+   }
+  ]
+ },
+ {
+  "file": "tycho-peak-8.webp",
+  "hash": "6353bbe0ca5e4eb35c8bec1f1b691ccbefc285059b9b118e49af499bed9601e1",
+  "inputs": [
+   {
+    "id": "moon_8_238_188",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/188/238.jpg",
+    "sha256": "ac1e5d42ecfe3be675d05efa61ee47b70db25cf479b3b291845d49b5dfcbbccf"
+   },
+   {
+    "id": "moon_8_239_188",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/188/239.jpg",
+    "sha256": "03cf17c5b44cfe6654b680a0402439d8ed6de36c5e596f7f0eca4d4c024a9cc8"
+   },
+   {
+    "id": "moon_8_240_188",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/188/240.jpg",
+    "sha256": "3f9908b425210ef27fa1357713cb175b6e7cab0bbca7ec2058ca739f30b40fb6"
+   },
+   {
+    "id": "moon_8_241_188",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/188/241.jpg",
+    "sha256": "46d5930e0259556cc6817d050b7e6e7adce64fcc553cce8bc0030dfab7262b76"
+   },
+   {
+    "id": "moon_8_238_189",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/189/238.jpg",
+    "sha256": "ee1a2ec0c7e20d17ecf773a9a87801488882d56090e7065d39dae1dfa9ee4cf5"
+   },
+   {
+    "id": "moon_8_239_189",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/189/239.jpg",
+    "sha256": "e7cc429fb03ea56eed3853af27108e8ded57d7fa378ab865686e15553c311f23"
+   },
+   {
+    "id": "moon_8_240_189",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/189/240.jpg",
+    "sha256": "12971529f6b99c299a1da835c61384c741519d3bd5aca986ee2d0d4519e6c467"
+   },
+   {
+    "id": "moon_8_241_189",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/189/241.jpg",
+    "sha256": "e686e90b96ae7665d7d096533693cd175f18eb82ffe3b994ab52154241e973f7"
+   },
+   {
+    "id": "moon_8_238_190",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/190/238.jpg",
+    "sha256": "f3ccd65ef471212c051b7a7a909f1b639fbd37308d1258431be77ae9bc942e1f"
+   },
+   {
+    "id": "moon_8_239_190",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/190/239.jpg",
+    "sha256": "9251ff899fedc876f2af75d2794e34421bcc1f14d398aa6263c0a5a156f520a2"
+   },
+   {
+    "id": "moon_8_240_190",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/190/240.jpg",
+    "sha256": "f7b4611804fc2350d63799ed56532d57ce5dd2b33a08fc772425d0747c339122"
+   },
+   {
+    "id": "moon_8_241_190",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/190/241.jpg",
+    "sha256": "853139141fb9e8bf0e6a20f83a5df6862ebc8fc787b26d290248c88d2de4fa6d"
+   },
+   {
+    "id": "moon_8_238_191",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/191/238.jpg",
+    "sha256": "d31cd4fcce33f4144932dc2d184477bb3a140a15aab574afa2c5446c268445ce"
+   },
+   {
+    "id": "moon_8_239_191",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/191/239.jpg",
+    "sha256": "eea8b834b461fbd5e011df60cd49e42e38c98af350abe7b5d6926050bd8d7aba"
+   },
+   {
+    "id": "moon_8_240_191",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/191/240.jpg",
+    "sha256": "b8aab62cbbee26790e336ea0ca8c487057ef7465849cb7c91aeb24f99d0d43a1"
+   },
+   {
+    "id": "moon_8_241_191",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/default/default028mm/8/191/241.jpg",
+    "sha256": "6fab48da6465c044e30eff9a869e198ccf30bc026b75489e8e9bc5c1c9e18f51"
+   }
+  ]
+ },
+ {
+  "file": "tycho-peak-9.webp",
+  "hash": "e4d88ea26b12864b4b9b3394caeb20bad5e727e728c5441565193c1072225ebb",
+  "inputs": [
+   {
+    "id": "tycho_9_478_377",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/377/478.png",
+    "sha256": "1661eb9058466bd44827066a994d459012043f5a4d810ef3c8fc6ea6af9d2bbf"
+   },
+   {
+    "id": "tycho_9_479_377",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/377/479.png",
+    "sha256": "f334ff5e0979feee70468ebb27080efc6875a3cfa563811c040c17c3aa84753a"
+   },
+   {
+    "id": "tycho_9_480_377",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/377/480.png",
+    "sha256": "905278f2fe1fd82f72a40a4640c2447f2d0ad690034528ed31f4c716bd9a053a"
+   },
+   {
+    "id": "tycho_9_481_377",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/377/481.png",
+    "sha256": "ea8c8e24fdba7aaaafc9d4417a90147266e42d965e1344fb4a689ce53bced007"
+   },
+   {
+    "id": "tycho_9_478_378",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/378/478.png",
+    "sha256": "95f1450123e54f42bba7b526126b884251136a3f5b8e92e6d770f47ff9fba7d2"
+   },
+   {
+    "id": "tycho_9_479_378",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/378/479.png",
+    "sha256": "5f24a6102bf44964ac586fc8480f0d9bb71d17dde04ccd1fa033b856d7663b28"
+   },
+   {
+    "id": "tycho_9_480_378",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/378/480.png",
+    "sha256": "a57fe7ad93bedfd4e8dd28cec0478904178b40b1c1b30fee5afc37aeed90ff3b"
+   },
+   {
+    "id": "tycho_9_481_378",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/378/481.png",
+    "sha256": "e57cb121d6ef626b75d07f5286cba6ac9d63118b3b6d09e57acc25f91832d2b1"
+   },
+   {
+    "id": "tycho_9_478_379",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/379/478.png",
+    "sha256": "d5628ccbf3afdcb8af9fbd0c90727a70b442f5f68cc1688d637d634c3eb25bb6"
+   },
+   {
+    "id": "tycho_9_479_379",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/379/479.png",
+    "sha256": "a53218b0638dbc6aa75cb6aae758badeda9d58367893aa492d6dddb97e8d6e67"
+   },
+   {
+    "id": "tycho_9_480_379",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/379/480.png",
+    "sha256": "e6f348f4ac359980ae46949717c12ea9970eba3e0bbb09fcd21ff886f7514019"
+   },
+   {
+    "id": "tycho_9_481_379",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/379/481.png",
+    "sha256": "ab37b7237317468cbeb67aab273caece7fbd10466c4b0a670fbb0ff97d8df2dc"
+   },
+   {
+    "id": "tycho_9_478_380",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/380/478.png",
+    "sha256": "42919a9e482ccba6fc238ae7d01989b79c240ae581774f86e3f5dab423b73af1"
+   },
+   {
+    "id": "tycho_9_479_380",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/380/479.png",
+    "sha256": "3d2f44c76001fee2885898204c0fea5af22d27724c6bdfa5c90d975fe4fc4cfb"
+   },
+   {
+    "id": "tycho_9_480_380",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/380/480.png",
+    "sha256": "570ccff8e421a9ca1e10f26d22def528832f0a8365c65b09a4e65c382ed33e10"
+   },
+   {
+    "id": "tycho_9_481_380",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_43S349E_50cmp/1.0.0/default/default028mm/9/380/481.png",
+    "sha256": "a66a1f11cab9c70d4321b40ff5cbe49dba2b31d99fa0555452e76c67c344db97"
+   }
+  ]
+ },
+ {
+  "file": "apollo11-10.webp",
+  "hash": "a6c2922a6124b820bc5900c66bbb10c8e0b9a65d4155882d6b0a425ec248a7ff",
+  "inputs": [
+   {
+    "id": "apollo_10_1156_506",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/506/1156.png",
+    "sha256": "80da1c6ae5df3eb774335bf1996cbd93cf1c8bbe14de273f808cbe836b70ed1f"
+   },
+   {
+    "id": "apollo_10_1157_506",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/506/1157.png",
+    "sha256": "d5883fe74f44aae3fced36b7d2fed02c7cdf0147567cc5b4117df301c7dbd5ca"
+   },
+   {
+    "id": "apollo_10_1158_506",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/506/1158.png",
+    "sha256": "e9769b11e17e86d6f9561f3488116ce48063886cc0dfab70f1c1773b881a2868"
+   },
+   {
+    "id": "apollo_10_1159_506",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/506/1159.png",
+    "sha256": "ba7caab6fd7caeaeb468e22a662e3aa9e64ff23a5db315413c6c24fe50512c12"
+   },
+   {
+    "id": "apollo_10_1156_507",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/507/1156.png",
+    "sha256": "a73ad451d3e95c83eb83b0c23b920dcd9f6ea5a1d2cf92776152511d8a133416"
+   },
+   {
+    "id": "apollo_10_1157_507",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/507/1157.png",
+    "sha256": "7cb867035b36f929e3d3928e5703d8b1f832ae9b0b15bbf39c5afb1fc74e5bbd"
+   },
+   {
+    "id": "apollo_10_1158_507",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/507/1158.png",
+    "sha256": "9fccf01bc8d184173e0bab9bdcf35c4e1b1624ae5377826a14ad3a2ce0b05b19"
+   },
+   {
+    "id": "apollo_10_1159_507",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/507/1159.png",
+    "sha256": "cc5b4fcefc4d3bd5e819750dad98310dd94e0d588812c9cee35e58337f289e8a"
+   },
+   {
+    "id": "apollo_10_1156_508",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/508/1156.png",
+    "sha256": "2b0355dc6c9344124f61387b4bfd8cc30c863affb5bc06722e6842d0acb715d3"
+   },
+   {
+    "id": "apollo_10_1157_508",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/508/1157.png",
+    "sha256": "cf9b8b480a166d0a1d1552c1e4322ab3a6e362a285df62610da0f2f67d6cd642"
+   },
+   {
+    "id": "apollo_10_1158_508",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/508/1158.png",
+    "sha256": "2c993a9bf0b4fa15b7a78a920cbfce6f36afa6a75b794a6359535f46ce893a81"
+   },
+   {
+    "id": "apollo_10_1159_508",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/508/1159.png",
+    "sha256": "abec52e0daa06d47282d1f0de29175c9b74cdc1a48fcea572efc0acc26b36822"
+   },
+   {
+    "id": "apollo_10_1156_509",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/509/1156.png",
+    "sha256": "b3bd57dedca3324995cb81083b141dd978aaf52150339b4fc901f87f661ceb40"
+   },
+   {
+    "id": "apollo_10_1157_509",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/509/1157.png",
+    "sha256": "0ea96c232d0079575b7d70c802a1cdb2f59e6938beee2bd90c80274daadc67b2"
+   },
+   {
+    "id": "apollo_10_1158_509",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/509/1158.png",
+    "sha256": "bcf5082c325decd7493c086a37f683c11dd9891af9e9f3ee8bd45beb5e8da757"
+   },
+   {
+    "id": "apollo_10_1159_509",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/A11_60x60km.eq/1.0.0/default/default028mm/10/509/1159.png",
+    "sha256": "964893726fb8d7b45a53268e2ba5aee5f2e4212d66d5526f0bcd0e8886181890"
+   }
+  ]
+ },
+ {
+  "file": "change4-10.webp",
+  "hash": "6286f8d05c185309035d28a70a350dd96d5f5ccef7af94a7adb90e4e16859ed2",
+  "inputs": [
+   {
+    "id": "change4_10_2032_769",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/769/2032.png",
+    "sha256": "65d3faf2e8e76d7a098ca2f12b2be3bf466826e43ab9e388ee6f5c49bc53e94d"
+   },
+   {
+    "id": "change4_10_2033_769",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/769/2033.png",
+    "sha256": "cf4497af7b3db3699efb6bb010e5f85faf8d96d46e45e0f0dcd3ecc9f064ead7"
+   },
+   {
+    "id": "change4_10_2034_769",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/769/2034.png",
+    "sha256": "0d505d71fd9d25597f0d172875131e70116586db434bbb9be9f110434f450011"
+   },
+   {
+    "id": "change4_10_2035_769",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/769/2035.png",
+    "sha256": "f1563c71f6ec3c862eadadfd602a0e9515ba2acb77e3931fe7d12639642f09ad"
+   },
+   {
+    "id": "change4_10_2032_770",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/770/2032.png",
+    "sha256": "5ef2facacad1f6f59a794d894f488bfe1085a081701af39beef58037cf97dd41"
+   },
+   {
+    "id": "change4_10_2033_770",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/770/2033.png",
+    "sha256": "59e4112d0d78018056abd51e4add44d060705dc727f446b75305c90fe1304a4b"
+   },
+   {
+    "id": "change4_10_2034_770",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/770/2034.png",
+    "sha256": "3739038a7bfb5e6cdcdf2ef13408f07ec841591049ed6533abdc10ca75d78bf5"
+   },
+   {
+    "id": "change4_10_2035_770",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/770/2035.png",
+    "sha256": "9e0c1ff1549fd09ce6a2ffa29e6654fe6a0a2a61a28a8ab4d022e3c473eebcf7"
+   },
+   {
+    "id": "change4_10_2032_771",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/771/2032.png",
+    "sha256": "54915760ee9ba57b3760a12963f3b37ef126a311f14de14baa33fbfde51f5703"
+   },
+   {
+    "id": "change4_10_2033_771",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/771/2033.png",
+    "sha256": "739deca1e2337d4cf7f0c3bf5614c68e2c62455e9ab25523452465a0405584b9"
+   },
+   {
+    "id": "change4_10_2034_771",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/771/2034.png",
+    "sha256": "2519ffcc52b4c8cd677ddfb24bec0e7674dd3f3a8da5151ca7cc4fbaa6037784"
+   },
+   {
+    "id": "change4_10_2035_771",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/771/2035.png",
+    "sha256": "0a5e1b9ff53e1be12ac59c6e300c127edda69608f1ab7fb3b2d421e87d2519bd"
+   },
+   {
+    "id": "change4_10_2032_772",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/772/2032.png",
+    "sha256": "71a2f13713e213c94987a857185ce06b9499a32ff4834c8640600bd8a8ec7c93"
+   },
+   {
+    "id": "change4_10_2033_772",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/772/2033.png",
+    "sha256": "25ef453942e229b70e1cb802c201ab3375962d337e7eba7dcd89828298865c60"
+   },
+   {
+    "id": "change4_10_2034_772",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/772/2034.png",
+    "sha256": "668bf12d6e28492f5de9af101cbcc5722ca1b7e8bc89387b02984749a3b67b48"
+   },
+   {
+    "id": "change4_10_2035_772",
+    "url": "https://trek.nasa.gov/tiles/Moon/EQ/LRO_NAC_Mosaic_50cmpp_VonKarman_v2/1.0.0/default/default028mm/10/772/2035.png",
+    "sha256": "64b3f3c5a364a3aad314e0171524e6e1490db7197b9b1e4c4638da432a7b37eb"
+   }
+  ]
+ },
+ {
+  "file": "curiosity-11.webp",
+  "hash": "ebdec354863c8178850df13b48b4e2dfd74f09b76059b825495f515d5208de95",
+  "inputs": [
+   {
+    "id": "curiosity_11_3610_1074",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1074/3610.png",
+    "sha256": "b448fe3195eed152651a684eb49b6e2c40edaf834274a2b5c6470bd7ecfbc875"
+   },
+   {
+    "id": "curiosity_11_3611_1074",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1074/3611.png",
+    "sha256": "dc2d40b066fe3391274323dd24c2b6ba40d4766c1d4de302a112f1370450d3a2"
+   },
+   {
+    "id": "curiosity_11_3612_1074",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1074/3612.png",
+    "sha256": "68908ff557b151de7aa55f58afa251b10dd0a9c8a322cb07e4496851aebd46e6"
+   },
+   {
+    "id": "curiosity_11_3613_1074",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1074/3613.png",
+    "sha256": "fd1d677ca5fb43525beae32235b40298552e7e028a42a236704a1683f5150176"
+   },
+   {
+    "id": "curiosity_11_3610_1075",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1075/3610.png",
+    "sha256": "fbd4e1dbcd4e073fb51e53ab88d3e57d968310d51124b5bdd22ee5c530ef86ab"
+   },
+   {
+    "id": "curiosity_11_3611_1075",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1075/3611.png",
+    "sha256": "2219637ad73456e109e587d3220256ace6528f0965203f9a318df99ea48bf7ac"
+   },
+   {
+    "id": "curiosity_11_3612_1075",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1075/3612.png",
+    "sha256": "1a83ebcdb263a5309ff849042ddc7731fe7bd20e9d3c44f28ee788b583588b31"
+   },
+   {
+    "id": "curiosity_11_3613_1075",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1075/3613.png",
+    "sha256": "a9ed2b7688cf5ad0f8eb3d5c7c71a22fe74cd87a85dbebce477f467246daa982"
+   },
+   {
+    "id": "curiosity_11_3610_1076",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1076/3610.png",
+    "sha256": "e28cce8c72a8329c9005eea717d93aa2b778aaa2be0c31d4f64ce1ab6feac79b"
+   },
+   {
+    "id": "curiosity_11_3611_1076",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1076/3611.png",
+    "sha256": "b031cbe3ca5d63a9baf5dacefcaafd2de64e0116217f2cda77a1baa37157d249"
+   },
+   {
+    "id": "curiosity_11_3612_1076",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1076/3612.png",
+    "sha256": "380f3b6b9d6e58337ab4018380fb42daaab16bfaa12756c9ab350e6165004bc7"
+   },
+   {
+    "id": "curiosity_11_3613_1076",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1076/3613.png",
+    "sha256": "a36945523655ad50d345bb4dc809b9d6d0174e29620464c3c25d60e4a14688fd"
+   },
+   {
+    "id": "curiosity_11_3610_1077",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1077/3610.png",
+    "sha256": "f9e17f156325a14317a6fbeb26cbe5d7d677cb17db9d3e36d9575e1d38b2c01e"
+   },
+   {
+    "id": "curiosity_11_3611_1077",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1077/3611.png",
+    "sha256": "227d1f65c828699a2eac89d71573958a37475bd2d8d6ed87971746296cb9dd58"
+   },
+   {
+    "id": "curiosity_11_3612_1077",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1077/3612.png",
+    "sha256": "809c6e191f582e61ec4cf6f90029653acbc97770ce0192cbae43f08ab45743b4"
+   },
+   {
+    "id": "curiosity_11_3613_1077",
+    "url": "https://trek.nasa.gov/tiles/Mars/EQ/curiosity_hirise_mosaic/1.0.0/default/default028mm/11/1077/3613.png",
+    "sha256": "ac96a21a56e4371cedecf0b9bcc88c8d3764c8a79c008899edba70a9d52dc4d5"
+   }
+  ]
+ },
+ {
+  "file": "caloris-6.webp",
+  "hash": "b407720b6eaabeed4dff1a05065d20fb0e9178372f639eed902169c584d76541",
+  "inputs": [
+   {
+    "id": "mercury_6_120_19",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/19/120.jpg",
+    "sha256": "172606ce2fce98fc776ce1bc8774d71a71c6a676961ffa74b1893fea05fc27de"
+   },
+   {
+    "id": "mercury_6_121_19",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/19/121.jpg",
+    "sha256": "bc51c9e0af64defc5f620e48a2b0cf91438a33b34f9e3848c2e1ead057167330"
+   },
+   {
+    "id": "mercury_6_122_19",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/19/122.jpg",
+    "sha256": "2cd3bf16fba9b297f3764f796f28f5ef8a4e52ceac387e5a28a21796cc75a05f"
+   },
+   {
+    "id": "mercury_6_123_19",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/19/123.jpg",
+    "sha256": "282c63827092d15846138a2d824698dde972af474f767b85b7d71ffa3684a539"
+   },
+   {
+    "id": "mercury_6_120_20",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/20/120.jpg",
+    "sha256": "5cf74bc76f3299f4d2e4ceaf2e456e0177c5dff306724d70f5c039e34686ca7e"
+   },
+   {
+    "id": "mercury_6_121_20",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/20/121.jpg",
+    "sha256": "05cdae711c7856416f44d84ddfd83b7c9a932c97aea6787ad93c607d761e37cf"
+   },
+   {
+    "id": "mercury_6_122_20",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/20/122.jpg",
+    "sha256": "01263eb258254a26623305e52bf0e26117aff1658600420aea2c34dffeeefe66"
+   },
+   {
+    "id": "mercury_6_123_20",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/20/123.jpg",
+    "sha256": "6ad096797c0ba26838993bac296e5ac8f2979a8dbc6ca56e69a476469089888c"
+   },
+   {
+    "id": "mercury_6_120_21",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/21/120.jpg",
+    "sha256": "0c769c20e5adad334168e40c4dca0decdb03ec93372508ce234500e2ce0c556a"
+   },
+   {
+    "id": "mercury_6_121_21",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/21/121.jpg",
+    "sha256": "c4248ca698427b37b32d8f9b076d5294e4e6e91c2b6951d201bf1200e9f3e1e5"
+   },
+   {
+    "id": "mercury_6_122_21",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/21/122.jpg",
+    "sha256": "de53a512a6dc68c74ad9a0157f2f7d98d6b2a2363f85aeb93edd9253f7b8d2eb"
+   },
+   {
+    "id": "mercury_6_123_21",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/21/123.jpg",
+    "sha256": "5af6993663ecdfeecfe579fe7fe40108bebee658081e50998f48ff6f98032c37"
+   },
+   {
+    "id": "mercury_6_120_22",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/22/120.jpg",
+    "sha256": "e613982d57257830d4069492a0d6aeca350148e7c46a31f382b89d644081ec66"
+   },
+   {
+    "id": "mercury_6_121_22",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/22/121.jpg",
+    "sha256": "e9e2fe628675ff262099df5d4fe9345d61968da134d2743ac48322aa09238859"
+   },
+   {
+    "id": "mercury_6_122_22",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/22/122.jpg",
+    "sha256": "52a0003e8a3bc7e93ffde276e709f405049ea57763bdd47824f43499f994611d"
+   },
+   {
+    "id": "mercury_6_123_22",
+    "url": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/6/22/123.jpg",
+    "sha256": "c98c408c22a172da62d76f8a443bf2b23a2ae09cc6cd3f99ec2cbc833e6a1c44"
+   }
+  ]
+ },
+ {
+  "file": "maat-7.webp",
+  "hash": "1849f8cec32f975c43bec10ff9ced96db7864679c5c17bd97540aa94980b7e75",
+  "inputs": [
+   {
+    "id": "venus_7_8_62",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-168.75,1.40625,-167.34375,2.8125&WIDTH=512&HEIGHT=512",
+    "sha256": "7fd928899d7ff1238c83b2815aa6f37656a95f9fe8e427b20e345de6c9ce7386"
+   },
+   {
+    "id": "venus_7_9_62",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-167.34375,1.40625,-165.9375,2.8125&WIDTH=512&HEIGHT=512",
+    "sha256": "d9c86b3a1a4716976f6a75700f9b2e1207fe2a0f8ecb0d7171afb503451292c6"
+   },
+   {
+    "id": "venus_7_10_62",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-165.9375,1.40625,-164.53125,2.8125&WIDTH=512&HEIGHT=512",
+    "sha256": "a0d9ab8617ed29670409e2ffb33e2474fd382d4d5f5d1a05ba4ebc2a3b7c92a8"
+   },
+   {
+    "id": "venus_7_11_62",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-164.53125,1.40625,-163.125,2.8125&WIDTH=512&HEIGHT=512",
+    "sha256": "a6a9970a0906c2f59b0196242eb0240883312cbe5b6b32c0925ed0b471db9da9"
+   },
+   {
+    "id": "venus_7_8_63",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-168.75,0,-167.34375,1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "4090b99a36005e5e9797b974ea19d4f1daba0e852f99195375def669847b6eee"
+   },
+   {
+    "id": "venus_7_9_63",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-167.34375,0,-165.9375,1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "50fdcfc0662b1f230f467267d4ce1c72345c7df93f9be09b87e1d8a4fd1d6a97"
+   },
+   {
+    "id": "venus_7_10_63",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-165.9375,0,-164.53125,1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "e6f0f8835bf841ee3246e053873e90b8fbda845060dced0983b45eddd6e4bda2"
+   },
+   {
+    "id": "venus_7_11_63",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-164.53125,0,-163.125,1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "a6709010cb59bbf91bd4a82ea72a6f02c38c6fe89d64df2cbb38ed4b49012dce"
+   },
+   {
+    "id": "venus_7_8_64",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-168.75,-1.40625,-167.34375,0&WIDTH=512&HEIGHT=512",
+    "sha256": "f4c0394ad30b37e1bac8017008f8e85e23f35aef72c4564a753a85c202b26f96"
+   },
+   {
+    "id": "venus_7_9_64",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-167.34375,-1.40625,-165.9375,0&WIDTH=512&HEIGHT=512",
+    "sha256": "1e498a1b47a43aed13db9484a32e5154ebee73d2bb5ef19d2d21fd8cefb5fd3a"
+   },
+   {
+    "id": "venus_7_10_64",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-165.9375,-1.40625,-164.53125,0&WIDTH=512&HEIGHT=512",
+    "sha256": "368709303f2570e2d22d4f2319cc2c5f932383e3e38563df88be40e15035fadb"
+   },
+   {
+    "id": "venus_7_11_64",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-164.53125,-1.40625,-163.125,0&WIDTH=512&HEIGHT=512",
+    "sha256": "65973fd13a96ef0d255a4527463dd1b4752fb1fe4856cf5e5a80ddc84575cef3"
+   },
+   {
+    "id": "venus_7_8_65",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-168.75,-2.8125,-167.34375,-1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "365072fc8e0686c3897c4f7986372839cfca9c1aec70b9cdce24f57d38170ab8"
+   },
+   {
+    "id": "venus_7_9_65",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-167.34375,-2.8125,-165.9375,-1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "3fa42eafcf4c102502efd0f4aa5738fc1b4ed18308921f7b76c51165f907d7c0"
+   },
+   {
+    "id": "venus_7_10_65",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-165.9375,-2.8125,-164.53125,-1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "3fd8ac65133368d3a8222d9bb444bc012134dc9cb8151a280cfd60f8ab5012a8"
+   },
+   {
+    "id": "venus_7_11_65",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-164.53125,-2.8125,-163.125,-1.40625&WIDTH=512&HEIGHT=512",
+    "sha256": "f51a31dac73f7251e6011e92f43d95a3efea5a709908f09a142c92f9559ccdf0"
+   }
+  ]
+ },
+ {
+  "file": "maxwell-6.webp",
+  "hash": "1c7cb9927f501d29430b469f0acb3be36fff0a269a7a03e71111ddbf20ce47cb",
+  "inputs": [
+   {
+    "id": "venus_6_63_7",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-2.8125,67.5,0,70.3125&WIDTH=512&HEIGHT=512",
+    "sha256": "669885bdc5bcbbef68f79ddf9537bda6ac600873fd1933cfe3cc96310f02ad38"
+   },
+   {
+    "id": "venus_6_64_7",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=0,67.5,2.8125,70.3125&WIDTH=512&HEIGHT=512",
+    "sha256": "b3c4ff31af81f2896ccd124fd5423bcd6faf9399ac44b1c172e2918f954a6561"
+   },
+   {
+    "id": "venus_6_65_7",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=2.8125,67.5,5.625,70.3125&WIDTH=512&HEIGHT=512",
+    "sha256": "cbb580b4a3ab9431d6dc95c335b2ff2380d0614c0a43badd50912264e112ad5d"
+   },
+   {
+    "id": "venus_6_66_7",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=5.625,67.5,8.4375,70.3125&WIDTH=512&HEIGHT=512",
+    "sha256": "659015cf449c34658d716fe0f1236445d598ab45cbad0f51fb460f501394e1da"
+   },
+   {
+    "id": "venus_6_63_8",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-2.8125,64.6875,0,67.5&WIDTH=512&HEIGHT=512",
+    "sha256": "51a2f2860d9e0e2e70ed6b84bea0bf8c80f615ec0495520316efb1d865ca6726"
+   },
+   {
+    "id": "venus_6_64_8",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=0,64.6875,2.8125,67.5&WIDTH=512&HEIGHT=512",
+    "sha256": "041d26b7bfd474582f7f1f2474e2d959ebd0ce7cd0662deda5054751e902541b"
+   },
+   {
+    "id": "venus_6_65_8",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=2.8125,64.6875,5.625,67.5&WIDTH=512&HEIGHT=512",
+    "sha256": "57f3e8de3b3a4380dd005494ea0994f4d91d35bed43671047da5298543db7baa"
+   },
+   {
+    "id": "venus_6_66_8",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=5.625,64.6875,8.4375,67.5&WIDTH=512&HEIGHT=512",
+    "sha256": "7b958b1e82958410abd4a00550f6b825ce6ded2bf394918943aad56ba4cfc8cc"
+   },
+   {
+    "id": "venus_6_63_9",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-2.8125,61.875,0,64.6875&WIDTH=512&HEIGHT=512",
+    "sha256": "3d6de9b80449a524df5c8320893b7bf1c9b696f7a59d83cc20e5365263e79e25"
+   },
+   {
+    "id": "venus_6_64_9",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=0,61.875,2.8125,64.6875&WIDTH=512&HEIGHT=512",
+    "sha256": "ab9bdbf4caa6db0644ba27ade6d2c78fbdad471cd5a05cfaf139bb73e3fbc702"
+   },
+   {
+    "id": "venus_6_65_9",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=2.8125,61.875,5.625,64.6875&WIDTH=512&HEIGHT=512",
+    "sha256": "b689f6818d85a92cb507bc742b997a6d57aa25bf577a267fee12064978e64cce"
+   },
+   {
+    "id": "venus_6_66_9",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=5.625,61.875,8.4375,64.6875&WIDTH=512&HEIGHT=512",
+    "sha256": "584b25d30bc73c30cd9268cc468d238f03db5e04482ab7df107b8f5f7ece125a"
+   },
+   {
+    "id": "venus_6_63_10",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=-2.8125,59.0625,0,61.875&WIDTH=512&HEIGHT=512",
+    "sha256": "75d8e14a9b3c7ccf89bddce7f5fc154841c9204c81ea684ed687cd988da00066"
+   },
+   {
+    "id": "venus_6_64_10",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=0,59.0625,2.8125,61.875&WIDTH=512&HEIGHT=512",
+    "sha256": "46579119627a3d9d99134903e834a383695bb9f4144a7f3a384d510bed302cc6"
+   },
+   {
+    "id": "venus_6_65_10",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=2.8125,59.0625,5.625,61.875&WIDTH=512&HEIGHT=512",
+    "sha256": "6ed27b231144dc985c73c443e8166ab6a549da5d9843b09ad557801713321874"
+   },
+   {
+    "id": "venus_6_66_10",
+    "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&LAYERS=MAGELLAN_RightLook,MAGELLAN&STYLES=&FORMAT=image/png&TRANSPARENT=TRUE&BBOX=5.625,59.0625,8.4375,61.875&WIDTH=512&HEIGHT=512",
+    "sha256": "7788423e418af3cb39859103cf28876a7813c17c67902efc3921261053abb42b"
+   }
+  ]
+ }
+]

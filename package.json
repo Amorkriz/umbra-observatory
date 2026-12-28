@@ -1,12 +1,12 @@
 {
   "name": "umbra-observatory",
   "private": true,
-  "version": "4.2.0",
+  "version": "4.3.0",
   "type": "module",
   "license": "MIT",
-  "description": "Point at a galaxy, star or planet and scroll to fly in or back out. Explore astronomical catalogues, Webb and Hubble imagery, Gaia sources and MAST observations.",
+  "description": "Explore stars and galaxies, orbit planets and zoom from spacecraft maps to measured terrain. Includes Webb, Hubble, Gaia and MAST observations.",
   "scripts": {
-    "test": "node tools/check.mjs && node tools/flight-fields.mjs --check",
+    "test": "node tools/check.mjs && node tools/check-planets.mjs && node tools/flight-fields.mjs --check",
     "offline": "node tools/offline.mjs"
   },
   "devDependencies": {

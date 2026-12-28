@@ -12,7 +12,7 @@ export function asAction(hit){
   return role==='detail'?{detail:o,name:o.name}:role==='info'?{info:o,name:o.name}:o;
 }
 export function canDive(h,f){
-  if(!h||h.role==='detail'||h.role==='info'||h.wait)return false;
+  if(!h||h.role==='land'||h.role==='detail'||h.role==='info'||h.wait)return false;
   const o=h.o;
   if(!o||!o.pos||f.plate?.o.id===o.id&&f.plate.alpha>.35)return false;
   if(o.kind==='view'&&f.current.id===o.id)return false;

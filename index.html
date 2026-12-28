@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#03050a">
   <meta name="color-scheme" content="dark">
   <title>UMBRA · 宇宙观测站</title>
-  <meta name="description" content="指向星系、恒星或行星，滚动飞入，反向滚动返回原来的星空。沿星表和 JPL 星历缩放，按坐标查看韦布、哈勃与 NASA/IPAC 观测影像。">
+  <meta name="description" content="指向星系、恒星或行星，滚动飞入，反向滚动返回原来的星空。拖动环绕星球，放大查看卫星影像和实测地形。按坐标查看韦布、哈勃与 NASA/IPAC 观测影像。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UMBRA · 宇宙观测站">
-  <meta property="og:description" content="自由穿行于星系、恒星与行星之间。查看真实星表与望远镜影像。">
+  <meta property="og:description" content="自由穿行于星系、恒星与行星之间。拖动环绕星球，从卫星拼图放大到珠峰与月面。">
   <meta property="og:image" content="https://cogniflux.me/universe/assets/galaxy-cover.jpg">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" href="./assets/umbra.svg" type="image/svg+xml">
@@ -29,6 +29,18 @@
   <link rel="modulepreload" href="./exploration.js">
   <link rel="modulepreload" href="./passage.js">
   <link rel="modulepreload" href="./navigation.js">
+  <link rel="modulepreload" href="./planet-data.js">
+  <link rel="modulepreload" href="./planet-view.js">
+  <link rel="modulepreload" href="./planet-controls.js">
+  <link rel="modulepreload" href="./planet-math.js">
+  <link rel="modulepreload" href="./planet-tiles.js">
+  <link rel="modulepreload" href="./planet-regions.js">
+  <link rel="modulepreload" href="./region-index.js">
+  <link rel="modulepreload" href="./planet-gl.js">
+  <link rel="modulepreload" href="./planet-cpu.js">
+  <link rel="modulepreload" href="./terrain.js">
+  <link rel="modulepreload" href="./terrain-index.js">
+  <link rel="modulepreload" href="./planet-previews.js">
   <link rel="modulepreload" href="./engine.js">
   <link rel="modulepreload" href="./atlas.js">
   <link rel="modulepreload" href="./plates.js">
@@ -192,7 +204,7 @@
     <dialog id="search" class="panel" aria-label="星图搜索">
       <form id="queryForm" role="search">
         <svg><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="试试 M51、M42、TRAPPIST-1 或赤经, 赤纬" aria-label="输入天体名称或编号" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+        <input id="q" type="search" placeholder="试试 珠峰、M51、土星 或赤经, 赤纬" aria-label="输入天体、地标、编号或坐标" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
         <button type="button" class="close" data-close aria-label="关闭搜索"><svg><use href="#i-close"/></svg></button>
       </form>
       <nav id="filters" aria-label="类别">
@@ -242,6 +254,8 @@
       <h2 id="guideTitle">观测指南</h2>
       <p>把鼠标指向星点或名称，向上滚动飞入，向下滚动退回原视角。途中反向滚动即可掉头。进入影像后，还能对准里面有星表记录的目标继续飞近。手机上用双指对准目标张开或捏合。</p>
       <p>试试在“星系群”里找到仙女座星系，再飞向哈勃变星 V1。也可以进入“太阳系”，飞向土星，退回来再选海王星。按退格键或点击返回按钮可逐层退回。</p>
+      <p>靠近星球后，按住鼠标或用单指拖动，绕到背面或越过两极。把指针放在想看的位置继续放大。点「地标」或搜索「珠峰」「月背」「大红斑」。按 R 回到全球视角。</p>
+      <p>在有实测高程的位置，点「斜看地形」或按 T。左右拖动环绕山峰，上下拖动调整俯角。再按 T 回到俯视。点「实拍」可对照探测器或望远镜原图。</p>
       <p>在空白处滚动可围绕指针缩放。在密集星场按住 Shift 再滚动，可以只调视野。拖动星图可转动视角，按住 Shift 拖动可平移。拖动照片可查看局部，点左下角名称打开档案。</p>
       <p>在银河全景放大到约 2.2 倍后，对空白处再次放大，可按拼图上的大致方向查询在线巡天图。</p>
       <p>按 G 开始、暂停或继续飞往地球的导览。点击倍速可放慢或加快。滚动或双指缩放可随时接管镜头。</p>
@@ -252,12 +266,14 @@
       <div class="paths">
         <button id="wholeTrip">宇宙 → 地球</button><button data-go="universe">可观测宇宙</button><button data-go="milky-way">银河系</button>
         <button data-go="nearby">近邻恒星</button><button data-go="solar-system">太阳系</button>
-        <button data-go="saturn">卡西尼号的土星</button><button data-go="pluto">冥王星的心形地貌</button>
+        <button data-go="saturn">环绕土星</button><button data-go="pluto" data-place="heart">冥王星的心形地貌</button>
+        <button data-go="earth" data-place="everest">珠穆朗玛峰</button><button data-go="moon" data-place="tycho-peak">第谷中央峰</button>
         <button data-go="m31">仙女座星系</button><button data-go="sgr">银河系黑洞</button>
       </div>
       <div class="keygrid">
         <div>搜索<kbd>/</kbd></div><div>缩放<kbd>− / +</kbd></div>
         <div>转动或平移<kbd>方向键</kbd></div><div>精选影像轮播<kbd>空格</kbd></div>
+        <div>斜看地形<kbd>T</kbd></div><div>退出斜视<kbd>Esc</kbd></div>
         <div>复位<kbd>R</kbd></div><div>环绕或档案<kbd>O</kbd></div>
         <div>天体标注<kbd>L</kbd></div><div>天体档案<kbd>I</kbd></div>
         <div>连续飞行<kbd>G</kbd></div><div>停止飞行<kbd>Esc</kbd></div>
@@ -268,7 +284,8 @@
         <p>光点取自 HYG 4.1、OpenNGC、LVDB、2MRS 和 SDSS DR16Q。太阳系采用 JPL Horizons 在 2026 年 12 月 27 日 00:00 TDB 的星历位置。飞行将不同尺度的星图和实拍照片依次对齐，视角运动用于导航。星图的光点大小仅为便于点选，视野表示焦点平面的垂直跨度。AU 是天文单位。</p>
         <p>倍率以每张照片的初始取景为 1 倍。照片拍摄于不同时间，保留观测机构发布的颜色和朝向。银河是从地球拍摄的全景。其他星系的造父变星按 Gaia DR3 坐标叠加，圆圈只表示方向。可点选圆圈和附近已编目的变星。</p>
         <p>在线版按天球坐标和视野调取哈勃、韦布或 NASA/IPAC 巡天图块。望远镜只观测过部分天区，亮星可能过曝，暗星未必能分辨。档案记录来自以往观测。网络不通时使用内置照片或标注天球方向。</p>
-        <p><a href="https://github.com/Amorkriz/umbra-observatory/blob/main/OBSERVATIONS.md" target="_blank" rel="noopener">内置影像与缩略图署名</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/DATA.md" target="_blank" rel="noopener">星表与坐标说明</a></p>
+        <p>球面按经纬度贴合观测拼图，光照用于辨认形状。金星展示雷达影像，四颗巨行星展示云层。网纹表示缺测，放大极限随观测覆盖变化。地形倾斜需要支持 WebGL 2 与 gzip 解压的浏览器。</p>
+        <p><a href="https://github.com/Amorkriz/umbra-observatory/blob/main/SURFACES.md" target="_blank" rel="noopener">球面影像、星环与高程来源</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/OBSERVATIONS.md" target="_blank" rel="noopener">内置影像与缩略图署名</a>　<a href="https://github.com/Amorkriz/umbra-observatory/blob/main/DATA.md" target="_blank" rel="noopener">星表与坐标说明</a></p>
       </details>
       <a class="source" target="_blank" rel="noopener" href="https://github.com/Amorkriz/umbra-observatory">在 GitHub 查看源码与数据说明 <svg><use href="#i-open"/></svg></a>
     </dialog>
