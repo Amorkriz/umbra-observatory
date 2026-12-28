@@ -4,7 +4,7 @@ import {blend,clamp,mix} from './atlas.js';
 import {D,wrap} from './planet-math.js';
 import {SurveyDetail} from './survey-detail.js';
 import {elevation} from './terrain.js';
-import {overview,liveGrid,pixel,spacing,loadDEM,VOID,supported} from './ground-sources.js';
+import {overview,liveGrid,etopoGrid,pixel,spacing,loadDEM,VOID,supported} from './ground-sources.js';
 const mod=(x,n)=>((x%n)+n)%n;
 export const GRID=7;
 const half=3;
@@ -12,6 +12,14 @@ const tag=(g,x,y)=>g.key+'/'+x+'/'+y;
 export function windowAt(g,lon,lat){
  const [px,py]=pixel(g,lon,lat),tx=Math.floor(px/g.edge),ty=Math.floor(py/g.edge);
  return {g,tx,ty,px,py,ox:tx-half,oy:ty-half,cells:new Array(GRID*GRID),key:tag(g,tx,ty)};
+}
+export function earthCoverage(win,tile,failed){
+ if(win?.g.id!=='terrain')return 'normal';
+ if(failed)return 'etopo';
+ if(!tile)return 'probe';
+ const n=win.g.edge;
+ const i=Math.floor(win.py)%n*n+Math.floor(win.px)%n;
+ return tile.data[i]===VOID?'etopo':'normal';
 }
 export function jobsFor(win,def,lat,range,roll,moving,low=false){
  const {g,px,py,ox,oy}=win,seen=new Map();
@@ -165,7 +173,8 @@ export class GroundStream{
        if(!job.retried&&this.keep.has(k)&&(ctrl.expired||e?.name==='TypeError'||/50[0234]/.test(e?.message))){
          this.queue.push({...job,retried:true});return;
        }
-       this.failed.set(k,performance.now()+54000);
+       const gap=job.g.id==='terrain'&&e?.message==='DEM 404';
+       this.failed.set(k,performance.now()+(gap?900000:54000));
        if(this.failed.size>120)this.failed.delete(this.failed.keys().next().value);
      }).finally(()=>{
        clearTimeout(timer);
@@ -192,8 +201,15 @@ export class GroundStream{
    // While disconnected retain decoded rasters, including orthophotos.
    // Never reuse them at unrelated coordinates or start remote requests.
    const cached=!online&&active&&this.active;
-   const top=detail?liveGrid(id,lat,extent):cached||null;
-   const win=top&&windowAt(top,lon,lat);
+   let top=detail?liveGrid(id,lat,extent):cached||null;
+   let win=top&&windowAt(top,lon,lat);
+   // Missing offshore tiles are an expected gap in a land archive. Probe
+   // the centre before requesting the surrounding ring or its finer levels.
+   const coverage=detail&&win?earthCoverage(win,this.saved.get(win.key),this.failed.get(win.key)>now):'normal';
+   const probe=coverage==='probe';
+   if(coverage==='etopo'){
+     top=etopoGrid();win=windowAt(top,lon,lat);
+   }
    if(win&&online){
      if(this.active?.key!==top.key){
        if(this.active&&this.saved.has(windowAt(this.active,lon,lat).key))this.prior=this.active;
@@ -201,19 +217,20 @@ export class GroundStream{
      }
      const need=jobsFor(win,p.def,lat,extent,p.roll,active);
      // Fetch the centre on close approach even before the gesture ends.
-     jobs.push(...need.slice(0,active?need.length:4));
+     jobs.push(...need.slice(0,probe?1:active?need.length:4));
    }
    // A second real DEM spans the distant peaks: fading the last detailed
    // tile directly into a 14 km world preview can flatten a mountain range.
    let wide;
-   if(active&&top?.id==='terrain'&&top.z>=7){
+   if(active&&!probe&&top?.id==='terrain'&&top.z>=7){
      const far=liveGrid(id,lat,Math.max(23000,extent*10));
      if(far.z<top.z){
        wide=windowAt(far,lon,lat);
        if(online)jobs.push(...jobsFor(wide,p.def,lat,Math.max(9800,extent*3),p.roll,true,true));
      }
    }
-   const found=this.survey.update(p,now,online,r,(g,x,y)=>{
+   const survey=online&&coverage!=='etopo'&&(!probe||this.survey.body===id);
+   const found=this.survey.update(p,now,survey,r,(g,x,y)=>{
      const [u,v]=pixel(g,x,y),n=g.edge,k=tag(g,Math.floor(u/n),Math.floor(v/n));
      const tile=this.saved.get(k);
      return this.failed.has(k)||tile?.data[(Math.floor(v)%n)*n+Math.floor(u)%n]===VOID;
@@ -225,7 +242,7 @@ export class GroundStream{
    if(online&&extra)jobs.push(...jobsFor(extra,p.def,lat,extent,p.roll,active));
    if(online&&image)jobs.push(...jobsFor(image,p.def,lat,extent,p.roll,active));
    const midJobs=jobsFor(low,p.def,lat,extent,p.roll,active,true);
-   if(local&&(!win||this.failed.has(win.key)||active&&!wide))jobs.push(...midJobs);
+   if(local&&(!win||this.failed.has(win.key)||active&&!wide&&!probe))jobs.push(...midJobs);
    const keep=new Set(jobs.map(j=>j.k));
    const key=Array.from(keep).join('|');
    const dirty=this.keys!==key;

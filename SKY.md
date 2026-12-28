@@ -48,6 +48,6 @@ MAST 的名称解析与档案目录需要同源中转。主站 `/universe/observ
 
 ## 星球影像服务
 
-浏览器按视野中心、视距和覆盖范围访问公共地图。影像服务包括 `tiles.maps.eox.at`、`trek.nasa.gov`、`planetarymaps.usgs.gov`、`astro.arcgis.com` 和 `gibs.earthdata.nasa.gov`。地球的区域高程和航拍图来自 `tiles.mapterhorn.com`，极区高程来自 `www.ngdc.noaa.gov`。
+浏览器按视野中心、视距和覆盖范围访问公共地图。影像服务包括 `tiles.maps.eox.at`、`trek.nasa.gov`、`planetarymaps.usgs.gov`、`astro.arcgis.com` 和 `gibs.earthdata.nasa.gov`。地球的区域高程和航拍图来自 `tiles.mapterhorn.com`，极区和陆地瓦片空缺处的备用高程来自 `www.ngdc.noaa.gov`。
 
 月球与火星的全球高程按文件字节范围从 `asc-pds-services.s3.us-west-2.amazonaws.com` 读取。靠近时在 `stac.astrogeology.usgs.gov` 查询视野所在的小范围，再向 `astrogeo-ard.s3-us-west-2.amazonaws.com` 请求候选产品的索引与局部数据。服务可能获知浏览器的网络地址和正在查看的地图区域。应用不读取设备的 GPS 位置，地表请求不经过 MAST。覆盖范围和许可见[星球影像与实测地形](SURFACES.md)。

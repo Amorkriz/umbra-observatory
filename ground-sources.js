@@ -20,9 +20,10 @@ export const credits={
 export const grid=(body,id,z,w,h,edge,north=90,merc=false)=>({body,id,z,key:id+'/'+z,
   w,h,edge,north,merc,rate:id==='hrsc'?296.3735*360/106694:1,nx:Math.ceil(w/edge),ny:Math.ceil(h/edge),...credits[id==='etopo'?'earth':id]});
 export const overview=(body,quick=false)=>grid(body,body,quick?0:1,quick?720:2880,quick?360:1440,720);
+export const etopoGrid=()=>grid('earth','etopo',0,86400,43200,256);
 export function liveGrid(body,lat,range){
  if(body==='earth'){
-   if(Math.abs(lat)>84.5)return grid(body,'etopo',0,86400,43200,256);
+   if(Math.abs(lat)>84.5)return etopoGrid();
    const z=clamp(Math.round(Math.log2(40075017*Math.cos(lat*D)/Math.max(200,range*1.38))),4,12);
    const side=512*2**z;
    return grid(body,'terrain',z,side,side,512,85.0511287798,true);
@@ -208,8 +209,9 @@ export async function earthTile({g,x,y},signal){
    return g.photo?{data:new Uint8Array(values.buffer),factor:1}:terrarium(values);
  }finally{tile.close()}
 }
-// The polar caps are outside Web Mercator. Read ETOPO ice-surface
-// GeoTIFFs there, keeping the last 16 pixels of each 15-degree sheet.
+// The polar caps and some coastal or open-water cells have no Web
+// Mercator tile. Use the published ETOPO surface throughout those areas,
+// keeping the last 16 pixels of each 15-degree sheet.
 export function floatDirectory(buffer){
  const v=new DataView(buffer.buffer,buffer.byteOffset,buffer.byteLength);
  const i16=i=>v.getUint16(i,true),i32=i=>v.getUint32(i,true);
