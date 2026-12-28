@@ -14,7 +14,7 @@ const {surfaceLink}=await moduleFile('planet-view');
 const {metric}=await moduleFile('terrain');
 const {stereographic,layout,levelFor,approachPlan}=await moduleFile('planet-tiles');
 const {overview,liveGrid,decodeGrid,VOID,terrarium,indexLunar,section,projected,pixel,rangeBytes}=await moduleFile('ground-sources');
-const {windowAt,jobsFor,sampleField,sampleLayer}=await moduleFile('ground-stream');
+const {windowAt,jobsFor,sampleField,sampleLayer,earthCoverage}=await moduleFile('ground-stream');
 const {advance,pilotState,setHeight,steer,destination,pointOnGround}=await moduleFile('ground-flight');
 const {directory,decodeBlock}=await moduleFile('survey-cog');
 const {inSurvey,mask,score,queryBounds}=await moduleFile('survey-detail');
@@ -106,6 +106,16 @@ for(const id of ['earth','moon','mars']){
   assert(plot.jobs.length&&plot.jobs.length<=25&&plot.jobs.some(j=>j.key===plot.center));
   assert.deepEqual(destination(p,0,0).map(v=>+v.toFixed(6)),p.center);
 }
+// A missing offshore archive must not fan out into requests for a ring
+// of absent heights. A real zero elevation remains a valid observation.
+const coast=windowAt(liveGrid('earth',30.417089,3100),127.065676,30.417089);
+assert.equal(earthCoverage(coast,null,false),'probe');
+assert.equal(earthCoverage(coast,null,true),'etopo');
+const water={data:new Float32Array(coast.g.edge**2)};
+assert.equal(earthCoverage(coast,water,false),'normal');
+water.data.fill(VOID);
+assert.equal(earthCoverage(coast,water,false),'etopo');
+assert.equal(earthCoverage(windowAt(liveGrid('earth',87,700),1,87),null,true),'normal');
 const test=groundCoordinates('火星 137.487, -4.568',atlas);
 assert.equal(test.spot.lon,137.487);assert.equal(test.spot.lat,-4.568);
 assert.equal(groundCoordinates('地球 72.35W 23.6S',atlas).spot.lon,-72.35);
