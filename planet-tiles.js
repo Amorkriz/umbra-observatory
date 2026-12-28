@@ -109,10 +109,29 @@ export function layout(p,level){
  const jobs=[...cells.values()].sort((a,b)=>a.score-b.score);
  return {...level,ox,oy,jobs,center:tag(group,z,Math.floor(fx),Math.floor(fy))};
 }
+// When a link opens between the saved landmarks, a few tiles at a
+// wider scale keep the whole area visible during the finer requests.
+// Use exactly the same service/layer, projections and coverage bounds.
+export function overviewFor(p,level){
+ const {group}=level;
+ if(level.z<group.min+2||p.zoom<22)return;
+ let best;
+ for(let z=Math.max(group.min,level.z-3);z>=Math.max(group.min,level.z-4);z--){
+   const wide=layout(p,{group,z,n:2**z,k:group.id+'/'+z,overview:true,forKey:level.k});
+   if(wide.jobs.length&&wide.jobs.length<(best?.jobs.length??5))best=wide;
+   if(best?.jobs.length<=2)break;
+ }
+ return best;
+}
 async function loadTile(job,signal){
  const {group:g,z,x,y}=job;
  const r=await fetch(g.src(z,x,y),{credentials:'omit',mode:'cors',signal,referrerPolicy:'no-referrer'});
- if(!r.ok||!/^image\/(jpeg|jpg|png|webp)/.test(r.headers.get('Content-Type')||''))throw Error('tile');
+ if(!r.ok){
+   const e=Error('tile '+r.status);
+   e.temporary=[408,500,502,503,504].includes(r.status)&&!r.headers.has('Retry-After');
+   throw e;
+ }
+ if(!/^image\/(jpeg|jpg|png|webp)/.test(r.headers.get('Content-Type')||''))throw Error('tile');
  const b=await r.blob();
  if(b.size>2350000||signal.aborted)throw Error('size');
  let bitmap;
@@ -155,6 +174,13 @@ export class SurfaceTiles{
    }
    const a=this.front=layout(p,level);
    if(this.old)this.old=layout(p,this.old);
+   const hasPrevious=this.old&&!this.old.overview&&this.store.has(this.old.center);
+   if(!hasPrevious&&!p.patches?.some(c=>coveredBy(p,c))&&
+       (this.old?.overview||!this.store.has(a.center))){
+     const wide=this.old?.overview&&this.old.forKey===a.k&&this.old.jobs.length<=4?
+       this.old:overviewFor(p,a);
+     if(wide)this.old=wide;
+   }
    const keep=new Set(a.jobs.map(j=>j.key));
    if(this.old)for(const {key} of this.old.jobs)keep.add(key);
    this.pinned=keep;
@@ -186,7 +212,13 @@ export class SurfaceTiles{
      clearTimeout(this.timer);this.plan=[];
      for(const [key,ctrl] of this.waiting)if(!keep.has(key))ctrl.abort();
      this.timer=0;
-     if(stable&&pending)this.timer=setTimeout(()=>{this.timer=0;this.plan=a.jobs.slice();this.pump()},95);
+     if(stable&&pending)this.timer=setTimeout(()=>{
+       this.timer=0;
+       // Start one centre tile immediately, alongside a bounded overview.
+       const mid=this.old?.overview?this.old.jobs:[];
+       this.plan=mid.length?[a.jobs[0],...mid,...a.jobs.slice(1)]:a.jobs.slice();
+       this.pump();
+     },95);
    }
  }
  pump(){
@@ -205,8 +237,14 @@ export class SurfaceTiles{
          area+=tile.img.width**2;
          if(area>11e6&&!this.pinned.has(k)){tile.img.close?.();this.store.delete(k)}
        }
-     }).catch(()=>{
+     }).catch(error=>{
        if(!ctrl.signal.aborted||ctrl.timedOut){
+         // One attempt at the back of the visible queue for a transient
+         // failure. Don't retry bad coordinates, rate limits or invalid data.
+         if(!job.retried&&(ctrl.timedOut||error?.temporary||error?.name==='TypeError')&&
+             this.front&&this.waiting.get(key)===ctrl&&this.pinned.has(key)){
+           this.plan.push({...job,retried:true});return;
+         }
          this.failed.set(key,performance.now()+55000);
          if(this.failed.size>150)this.failed.delete(this.failed.keys().next().value);
        }

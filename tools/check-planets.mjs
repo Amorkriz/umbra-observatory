@@ -9,7 +9,7 @@ const {Atlas,dot,mag,sub}=await load('atlas');
 const {bodies,landmarksFor}=await load('planet-data');
 const {surfaceLink}=await load('planet-view');
 const {face,attitude,lens,ground,trace,projectSpot,wrap,pin,drag,revise,turn}=await load('planet-math');
-const {levelFor,groupAt,pointAt,sets}=await load('planet-tiles');
+const {levelFor,groupAt,pointAt,sets,overviewFor,SurfaceTiles}=await load('planet-tiles');
 const {maxAt}=await load('planet-regions');
 const {regions}=await load('region-index');
 const {readHeights,terrainSites,zoneAt,elevation}=await load('terrain');
@@ -96,12 +96,32 @@ for(const [body,lon,lat,key] of [['moon',23.47,.674,'apollo'],['moon',177.59,-45
   const b=bodies[body],p=lens(b,face(b,[lon,lat,0]),1360,840,b.limit);
   const layer=levelFor(p);assert.equal(layer.group.id,key);assert(layer.z<=sets[key].max);
 }
+const beijing=lens(bodies.earth,face(bodies.earth,[116.3913,39.9075,0]),1360,840,1780);
+const fine=levelFor(beijing),wide=overviewFor(beijing,fine);
+assert(wide&&wide.z<fine.z&&wide.group===fine.group&&wide.jobs.length<=4);
+assert(wide.jobs.some(j=>j.key===wide.center));
+assert(!overviewFor(beijing,{group:sets.earth,z:sets.earth.min}));
 assert(!groupAt('earth',0,89,1e7));assert(!groupAt('jupiter',0,0,1e7));
 for(const id of ['venus','pluto']){
   const params=new URL(sets[id].src(3,0,0)).searchParams;
   assert.equal(params.get('STYLES'),'');
   assert.equal(params.get('BBOX'),'-180,67.5,-157.5,90');
 }
+// Exercise errors without sending requests to third-party services.
+const original=globalThis.fetch;
+try{
+ for(const [status,expected] of [[503,2],[404,1],[429,1],[200,1]]){
+   let calls=0;
+   globalThis.fetch=async()=>{calls++;return new Response('not a tile',{status,headers:{'Content-Type':'text/xml'}})};
+   const job=wide.jobs[0];
+   const queue=new SurfaceTiles(()=>{});
+   queue.front=wide;queue.pinned=new Set([job.key]);queue.plan=[job];
+   queue.pump();
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(calls,expected,'requests after HTTP '+status);
+   assert(queue.failed.has(job.key));assert.equal(queue.waiting.size,0);queue.clear(true);
+ }
+}finally{globalThis.fetch=original}
 const metadata=json('region-sources.json');
 assert.equal(regions.length,metadata.length);
 assert.equal(Object.keys(outputs).filter(n=>n.startsWith('regions/')).length,regions.length+1);

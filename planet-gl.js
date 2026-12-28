@@ -69,7 +69,9 @@ vec3 sampleGrid(vec3 rgb,vec2 delta,vec4 desc,int offset){
  float a=min(1.,fract(slot)*1.25);
  vec2 rel=fract(xy)-.5;
  ivec2 side=ivec2(sign(rel));
- vec2 edge=smoothstep(vec2(.13),vec2(.5),abs(rel));
+ // A wide fade would hide the centre near a tile boundary, especially
+ // when the current overview occupies several screen widths.
+ vec2 edge=smoothstep(vec2(.465),vec2(.5),abs(rel));
  float l=weight(cell+ivec2(side.x,0),offset);
  float t=weight(cell+ivec2(0,side.y),offset);
  float c=weight(cell+side,offset);

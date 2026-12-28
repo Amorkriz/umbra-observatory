@@ -26,7 +26,7 @@ function patch(grid,u,v,c){
   const tx=Math.floor(x),ty=Math.floor(y),i=tx+COLS*ty,s=grid.cells[i];
   if(!s)return;
   const X=x-tx,Y=y-ty,dx=X<.5?-1:1,dy=Y<.5?-COLS:COLS;
-  const wx=blend(.13,.5,Math.abs(X-.5)),wy=blend(.13,.5,Math.abs(Y-.5));
+  const wx=blend(.465,.5,Math.abs(X-.5)),wy=blend(.465,.5,Math.abs(Y-.5));
   const valid=tx+dx>=0&&tx+dx<COLS;
   const alpha=Math.min(s.alpha,1-wx*(1-(valid&&grid.cells[i+dx]?.alpha||0)),
     1-wy*(1-(grid.cells[i+dy]?.alpha||0)),1-wx*wy*(1-(valid&&grid.cells[i+dx+dy]?.alpha||0)));
